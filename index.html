@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decodifica (by Sal&amp;Dom) — Laboratori Interattivi STEM</title>
+  <meta name="description" content="La realtà non è magia: è solo una formula che non hai ancora decodificato. Laboratori interattivi di Optoelettronica, Telecomunicazioni, Informatica e Biomedica." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: rgba(17, 24, 39, 0.74);
+      --surface-solid: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --cyan: #00E5FF;
+      --blue: #3B82F6;
+      --emerald: #10B981;
+      --violet: #8B5CF6;
+      --coral: #FF5A5F;
+      --teal: #14B8A6;
+      --amber: #F59E0B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.10), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(139, 92, 246, 0.08), transparent 34%),
+        radial-gradient(circle at 82% 88%, rgba(16, 185, 129, 0.08), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 22px;
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.10);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+    .nav-cta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #05101F;
+      background: linear-gradient(135deg, #00E5FF, #3B82F6);
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(26px, 4.5vw, 46px);
+      margin-bottom: 24px;
+      backdrop-filter: blur(14px);
+    }
+
+    #heroWave {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4.4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #00E5FF, #3B82F6, #10B981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: clamp(14.5px, 1.8vw, 17px);
+      color: #CBD5E1;
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pillar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+    }
+
+    .p-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat {
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* TOOLBAR FILTRI */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 28px 0 16px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(21px, 2.6vw, 28px);
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.65);
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover { color: #fff; border-color: rgba(255,255,255,0.22); }
+    .filter-btn.active {
+      color: #fff;
+      background: rgba(0, 229, 255, 0.16);
+      border-color: rgba(0, 229, 255, 0.55);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.18);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px 8px 34px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .search-box input:focus { border-color: var(--cyan); }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    /* LAB CARDS GRID */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lab-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--card-accent, var(--cyan)), transparent 85%);
+      opacity: 0.85;
+    }
+
+    .lab-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 229, 255, 0.38);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ep-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.10);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .b-opto { color: #67E8F9; background: rgba(0, 229, 255, 0.10); border-color: rgba(0, 229, 255, 0.28); }
+    .b-info { color: #6EE7B7; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.34); }
+    .b-bio  { color: #FDA4AF; background: rgba(255, 90, 95, 0.12); border-color: rgba(255, 90, 95, 0.34); }
+    .b-sig  { color: #DDD6FE; background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.36); }
+
+    .lab-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    .lab-hook {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .formula-preview {
+      background: rgba(2, 6, 23, 0.82);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.8px;
+      color: #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .formula-preview code { color: var(--cyan); font-weight: 600; }
+    .chap-ref { font-size: 11px; color: var(--muted); }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .btn-open {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #05101F;
+      background: linear-gradient(135deg, #00E5FF, #3B82F6);
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: filter 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-open:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-copy {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-copy:hover { color: #fff; border-color: var(--cyan); }
+    .btn-copy.copied { color: var(--emerald); border-color: var(--emerald); }
+
+    /* ROADMAP */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .roadmap-grid { grid-template-columns: 1fr; }
+    }
+
+    .road-card {
+      background: rgba(17, 24, 39, 0.45);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .road-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+    }
+
+    .road-card p { font-size: 13px; color: var(--muted); }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- NAVBAR -->
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Decodifica</span>
+        <span class="brand-sub">by Sal&amp;Dom</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#stagione-01">Stagione 01 (8 Lab)</a>
+        <a class="nav-link" href="#roadmap">Prossime Stagioni</a>
+        <a class="nav-cta" href="https://github.com/SalvatorePrevete" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <canvas id="heroWave"></canvas>
+      <div class="hero-inner">
+        <div class="eyebrow">● HUB INTERATTIVO STEM · UNIVERSITÀ "PARTHENOPE" (L-8 / LM-27)</div>
+        <h1>La realtà non è magia: è solo una <span>formula che non hai ancora decodificato.</span></h1>
+        <p class="hero-desc">
+          Ogni esame universitario trasformato in laboratori 2D/3D interattivi, Formula Viva in tempo reale e simulazioni pronte da rompere con gli slider — unendo tre mondi in un unico ecosistema.
+        </p>
+
+        <div class="pillars">
+          <span class="pillar"><span class="p-dot" style="background:var(--cyan);"></span> Onde &amp; Comunicazioni</span>
+          <span class="pillar"><span class="p-dot" style="background:var(--emerald);"></span> Codice, Reti &amp; Sicurezza</span>
+          <span class="pillar"><span class="p-dot" style="background:var(--coral);"></span> Biomedica &amp; Salute</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-num" style="color:var(--cyan);">08</div>
+            <div class="stat-lbl">Laboratori interattivi live</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" style="color:var(--emerald);">S1</div>
+            <div class="stat-lbl">Optoelettronica (Cap. 1–6)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" style="color:var(--violet);">9:16</div>
+            <div class="stat-lbl">Regia video 60fps integrata</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" style="color:var(--coral);">100%</div>
+            <div class="stat-lbl">Gratis &amp; Open su GitHub</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STAGIONE 1 -->
+    <section id="stagione-01">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Stagione 01 — Optoelettronica (Parte 1)</h2>
+          <p class="section-sub">Seleziona un episodio, muovi i parametri fisici e guarda la formula prendere vita. Ogni lab ha la Modalità Regia 9:16 integrata.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="filterBar">
+          <button class="filter-btn active" data-filter="all" type="button">Tutti (8)</button>
+          <button class="filter-btn" data-filter="opto" type="button">Onde &amp; Ottica</button>
+          <button class="filter-btn" data-filter="info" type="button">Ponte Reti / Chip</button>
+          <button class="filter-btn" data-filter="sig" type="button">Ponte Segnali</button>
+          <button class="filter-btn" data-filter="bio" type="button">Ponte Biomedica</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="search" id="searchInput" placeholder="Cerca formula, Brewster, VIRGO, 1310..." aria-label="Cerca laboratori" />
+        </div>
+      </div>
+
+      <div class="lab-grid" id="labGrid"></div>
+    </section>
+
+    <!-- ROADMAP PROSSIME STAGIONI -->
+    <section id="roadmap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Roadmap dell'Ecosistema</h2>
+          <p class="section-sub">Il percorso completo materia per materia tra Onde, Codice e Salute.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <article class="road-card">
+          <span class="badge b-opto" style="width:fit-content;">IN ARRIVO · STAGIONE 1B</span>
+          <h3>Optoelettronica Avanzata</h3>
+          <p>Fibre ottiche cilindriche, modi LP, dispersione modale e cromatica, LED, Laser a semiconduttore e Fotorivelatori (pp. 141–244).</p>
+        </article>
+        <article class="road-card">
+          <span class="badge b-bio" style="width:fit-content;">IN PROGRAMMA · STAGIONE 02</span>
+          <h3>Teoria dei Segnali &amp; Biomedica</h3>
+          <p>Trasformata di Fourier, filtraggio ECG/PPG, pulsossimetria (Beer-Lambert), campionamento di Nyquist e cancellazione del rumore.</p>
+        </article>
+        <article class="road-card">
+          <span class="badge b-info" style="width:fit-content;">IN PROGRAMMA · STAGIONE 03</span>
+          <h3>Reti &amp; Sicurezza Informatica</h3>
+          <p>Crittografia asimmetrica, firme digitali, integrità dei blocchi, protocolli TLS e architettura delle comunicazioni moderne.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span><strong>Decodifica (by Sal&amp;Dom)</strong> · Ingegneria delle Tecnologie dell'Informazione per le Comunicazioni e la Salute (Parthenope, Napoli)</span>
+      <a href="https://github.com/SalvatorePrevete" target="_blank" rel="noopener">github.com/SalvatorePrevete ↗</a>
+    </footer>
+  </div>
+
+  <script>
+    const LABS = [
+      {
+        ep: 'EP. 01',
+        title: 'Interference Coat Studio — ARC & Specchi DBR',
+        hook: 'Il silicio nudo spreca il 30,9% della luce: uno strato invisibile la cancella come cuffie ANC, mentre 8 coppie creano uno specchio al 99,9% senza metallo.',
+        formula: 'd = λ₀/(4n₂)  |  n₂ = √(n₁·n₃)',
+        chapter: 'Cap. 3',
+        file: './stagione-01/ep01-arc-dbr.html',
+        tags: ['opto'],
+        accent: '#00E5FF',
+        badges: [{ cls: 'b-opto', txt: 'Onde & Opto' }]
+      },
+      {
+        ep: 'EP. 02',
+        title: 'Polarization & Brewster 3D Lab',
+        hook: 'Perché gli occhiali polarizzati spengono il riflesso accecante sul mare (53,1°) e come una lamina λ/4 fa ruotare la luce a elica 3D.',
+        formula: 'tan θₚ = n₂/n₁  |  I(θ) = I₀ cos²θ',
+        chapter: 'Cap. 2 & 5',
+        file: './stagione-01/ep02-brewster-malus-pol.html',
+        tags: ['opto'],
+        accent: '#3B82F6',
+        badges: [{ cls: 'b-opto', txt: 'Onde & Opto' }]
+      },
+      {
+        ep: 'EP. 03',
+        title: 'Waveguide & Optical Tunneling Sandbox',
+        hook: 'Intrappolare la luce in un chip non basta: sopravvivono solo pochi modi discreti θₘ, e la coda evanescente può fare effetto tunnel (Beam Splitter 50/50).',
+        formula: 'k₁(2a cosθₘ) − φₘ = mπ  |  I ∝ e^(−2α₂d)',
+        chapter: 'Cap. 2, 3 & 6',
+        file: './stagione-01/ep03-waveguide-ftir.html',
+        tags: ['opto', 'info'],
+        accent: '#10B981',
+        badges: [{ cls: 'b-opto', txt: 'Onde & Opto' }, { cls: 'b-info', txt: 'Ponte Chip / Reti' }]
+      },
+      {
+        ep: 'EP. 04',
+        title: 'Fabry-Perot Resonance Chamber',
+        hook: 'Il paradosso degli specchi: due muri al 99% diventano trasparenti al 100% alla risonanza, amplificando l’energia interna fino a 400×!',
+        formula: 'T = (1−R)² / [(1−R)² + 4R sin²(kL)]',
+        chapter: 'Cap. 3',
+        file: './stagione-01/ep04-fabry-perot.html',
+        tags: ['opto'],
+        accent: '#00E5FF',
+        badges: [{ cls: 'b-opto', txt: 'Onde & Opto' }]
+      },
+      {
+        ep: 'EP. 05',
+        title: 'Michelson & Coherence Bench (VIRGO)',
+        hook: 'Come VIRGO misura 10⁻¹⁸ m (1.000× meno di un protone) e perché Lampada e LED perdono le frange appena ΔL supera la lunghezza di coerenza l_c.',
+        formula: 'I₀ = 4I cos²(πΔL/λ₀)  |  l_c ≈ λ₀²/Δλ',
+        chapter: 'Cap. 4',
+        file: './stagione-01/ep05-michelson-coherence.html',
+        tags: ['opto', 'sig'],
+        accent: '#8B5CF6',
+        badges: [{ cls: 'b-opto', txt: 'Onde & Opto' }, { cls: 'b-sig', txt: 'Ponte Segnali (Fourier)' }]
+      },
+      {
+        ep: 'EP. 06',
+        title: 'Mach-Zehnder & Faraday Chip',
+        hook: 'Scrivere 400 Gbit/s con 4 Volt (Pockels vs 9,1 kV di Kerr) spegnendo la luce con altra luce, e proteggere il laser col “senso unico” magnetico.',
+        formula: 'I_out = I_in cos²(πV / 2Vπ)  |  θ = ΘBL',
+        chapter: 'Cap. 6',
+        file: './stagione-01/ep06-mzi-faraday.html',
+        tags: ['opto', 'info'],
+        accent: '#10B981',
+        badges: [{ cls: 'b-opto', txt: 'Onde & Opto' }, { cls: 'b-info', txt: 'Ponte Reti / 400G' }]
+      },
+      {
+        ep: 'EP. 07',
+        title: 'Gaussian Beam & Rayleigh Explorer',
+        hook: 'Più stringi un bisturi laser, più diverge subito dopo (w₀·θ = cost). Scopri i modi TEMₙₘ e il limite fisico di fotocamere e microscopi biomedici.',
+        formula: 'w(z) = w₀√(1+(z/z₀)²)  |  Δθ = 1.22 λ/(nD)',
+        chapter: 'Cap. 1 & 4',
+        file: './stagione-01/ep07-gaussian-rayleigh.html',
+        tags: ['opto', 'bio'],
+        accent: '#FF5A5F',
+        badges: [{ cls: 'b-opto', txt: 'Onde & Opto' }, { cls: 'b-bio', txt: 'Ponte Biomedica' }]
+      },
+      {
+        ep: 'EP. 08',
+        title: 'Dipole Inertia & Wave Packet Lab (1310 nm)',
+        hook: 'Perché l’acqua ha ε_r = 80 ma n = 1,33 (colpa dell’inerzia!) e perché la fibra ottica azzera la dispersione proprio a 1310 nm.',
+        formula: 'n(ν) = √ε_r(ν)  |  N_g = n − λ₀(dn/dλ₀)',
+        chapter: 'Cap. 1',
+        file: './stagione-01/ep08-dipoles-groupindex.html',
+        tags: ['opto', 'sig', 'info'],
+        accent: '#00E5FF',
+        badges: [{ cls: 'b-opto', txt: 'Finale S1' }, { cls: 'b-sig', txt: 'Ponte TLC / Fibra' }]
+      }
+    ];
+
+    let activeFilter = 'all';
+    let searchTerm = '';
+
+    const grid = document.getElementById('labGrid');
+
+    function copyLabUrl(relFile, btn) {
+      const fullUrl = new URL(relFile, window.location.href).href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullUrl).then(() => markCopied(btn)).catch(() => fallbackCopy(fullUrl, btn));
+      } else {
+        fallbackCopy(fullUrl, btn);
+      }
+    }
+
+    function fallbackCopy(txt, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); markCopied(btn); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function markCopied(btn) {
+      const prev = btn.textContent;
+      btn.textContent = '✓ URL copiato';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
+    }
+
+    function renderLabs() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = LABS.filter(item => {
+        const matchTag = activeFilter === 'all' || item.tags.includes(activeFilter);
+        const hay = `${item.ep} ${item.title} ${item.hook} ${item.formula} ${item.chapter}`.toLowerCase();
+        return matchTag && (!q || hay.includes(q));
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">Nessun laboratorio trovato per "<strong>${searchTerm}</strong>". Prova con un'altra parola chiave o resetta il filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="lab-card" style="--card-accent: ${item.accent};">
+          <div class="card-top">
+            <span class="ep-tag">${item.ep}</span>
+            <div class="badges">
+              ${item.badges.map(b => `<span class="badge ${b.cls}">${b.txt}</span>`).join('')}
+            </div>
+          </div>
+          <h3 class="lab-title">${item.title}</h3>
+          <p class="lab-hook">${item.hook}</p>
+          <div class="formula-preview">
+            <code>${item.formula}</code>
+            <span class="chap-ref">${item.chapter}</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-open" href="${item.file}">Apri Simulatore →</a>
+            <button class="btn-copy" type="button" data-file="${item.file}" title="Copia link diretto per Google Sites">Copia URL</button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.btn-copy').forEach(btn => {
+        btn.addEventListener('click', () => copyLabUrl(btn.dataset.file, btn));
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderLabs();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderLabs();
+    });
+
+    renderLabs();
+
+    // Onde decorative leggere nell'Hero (3 colori = Onde, Codice, Battiti)
+    (function initHeroCanvas() {
+      const cv = document.getElementById('heroWave');
+      const ctx = cv.getContext('2d');
+      let t = 0;
+
+      function resize() {
+        const rect = cv.parentElement.getBoundingClientRect();
+        cv.width = Math.max(320, Math.floor(rect.width));
+        cv.height = Math.max(240, Math.floor(rect.height));
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function draw() {
+        t += 0.015;
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+
+        // Griglia sottile
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.07)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+        const waves = [
+          { col: 'rgba(0, 229, 255, 0.55)', amp: 26, k: 0.010, spd: 1.4, y: H * 0.72 },
+          { col: 'rgba(16, 185, 129, 0.42)', amp: 20, k: 0.014, spd: 1.9, y: H * 0.78 },
+          { col: 'rgba(255, 90, 95, 0.35)', amp: 15, k: 0.018, spd: 2.3, y: H * 0.84 }
+        ];
+
+        waves.forEach(w => {
+          ctx.strokeStyle = w.col;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 6) {
+            const y = w.y + Math.sin(x * w.k - t * w.spd) * w.amp * Math.cos(x * 0.002 + t * 0.4);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>
