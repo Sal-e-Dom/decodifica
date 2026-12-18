@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ep. 08 · Dipole Inertia &amp; Wave Packet Lab (1310 nm) | Decodifica by Sal&amp;Dom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --cyan: #00E5FF;
+      --blue: #3B82F6;
+      --coral: #FF5A5F;
+      --emerald: #10B981;
+      --violet: #8B5CF6;
+      --amber: #F59E0B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.09), transparent 36%),
+        radial-gradient(circle at 86% 84%, rgba(59, 130, 246, 0.11), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 34px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 2.5vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(59, 130, 246, 0.28));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-director {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(59, 130, 246, 0.26));
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-director:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.6);
+      color: var(--cyan);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #070B13;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.10);
+    }
+
+    .control { margin-bottom: 14px; }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .control-name { font-weight: 600; color: var(--text); }
+    .control-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #0B0F19;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
+      cursor: pointer;
+    }
+
+    .inline-tools { display: flex; gap: 8px; margin-top: 8px; }
+
+    .mini-btn {
+      flex: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover { background: rgba(0, 229, 255, 0.18); }
+
+    .mech-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .mech-pill {
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      text-align: center;
+    }
+
+    .mech-pill strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; margin-bottom: 2px; }
+    .mech-pill.on { border-color: rgba(16, 185, 129, 0.55); color: #6EE7B7; background: rgba(16, 185, 129, 0.10); }
+    .mech-pill.frozen { border-color: rgba(255, 90, 95, 0.35); color: #FDA4AF; background: rgba(255, 90, 95, 0.07); }
+    .mech-pill.na { opacity: 0.45; color: var(--muted); }
+
+    .formula-box {
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.85), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 13px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .formula-line {
+      font-size: 13.8px;
+      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tok {
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tok.lit {
+      background: rgba(0, 229, 255, 0.24);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+      border: 1px solid rgba(0, 229, 255, 0.65);
+    }
+
+    .formula-status {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .formula-status strong { color: var(--text); }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* DIRECTOR 9:16 MODAL */
+    .director-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .director-modal.open { display: flex; }
+
+    .director-shell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      max-width: 980px;
+      width: 100%;
+    }
+
+    .phone-frame {
+      height: min(86vh, 760px);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.16);
+      background: #0B0F19;
+    }
+
+    #directorCanvas { width: 100%; height: 100%; display: block; }
+
+    .director-panel {
+      width: 350px;
+      max-width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .director-panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .scene-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+
+    .scene-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .scene-item.active {
+      color: #fff;
+      background: rgba(0, 229, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    .dir-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .dir-btn.primary { background: linear-gradient(135deg, #00E5FF, #3B82F6); color: #05101F; }
+    .dir-btn.rec { background: linear-gradient(135deg, #FF5A5F, #E11D48); color: #fff; }
+    .dir-btn.ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
+
+    .rec-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--cyan);
+      min-height: 18px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="eyebrow"><span class="dot"></span> Decodifica (by Sal&amp;Dom) · Stagione 01 · Optoelettronica · Ep. 08 (Finale)</div>
+        <h1>Dipole Inertia &amp; Wave Packet Lab — Acqua, Silicio &amp; 1310 nm</h1>
+      </div>
+      <div class="actions">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn active" id="btnModeDip" type="button">Mistero Acqua ε_r(ν)</button>
+          <button class="mode-btn" id="btnModeGrp" type="button">Pacchetto d'Onda &amp; 1310 nm</button>
+        </div>
+        <button class="btn-director" id="openDirectorBtn" type="button">🎬 Regia &amp; Esporta 9:16</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- COLONNA SINISTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="mainTitle">Microscopio dei Dipoli · Inerzia di Molecole, Ioni ed Elettroni</div>
+            <span class="pill" id="mainBadge">VISIBILE · SOLO ELETTRONI ATTIVI</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mainCanvas" width="760" height="350"></canvas>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" id="kpi1Lbl">Permittività ε_r(ν)</div>
+              <div class="kpi-val" id="kpi1Val" style="color: var(--cyan);">1.77</div>
+              <div class="kpi-sub" id="kpi1Sub">vs ε_r(LF) = 80.0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi2Lbl">Indice n(ν) = √ε_r</div>
+              <div class="kpi-val" id="kpi2Val" style="color: var(--emerald);">1.33</div>
+              <div class="kpi-sub" id="kpi2Sub">Alla stessa frequenza!</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi3Lbl">Banda Spettrale</div>
+              <div class="kpi-val" id="kpi3Val" style="color: var(--amber);">500 THz</div>
+              <div class="kpi-sub" id="kpi3Sub">Luce Visibile (~600 nm)</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="chartTitle">Risposta Dielettrica ε_r(ν) · Crollo per Inerzia (Acqua vs Silicio)</div>
+            <span class="pill" id="chartBadge">log₁₀(ν) da 10⁶ a 10¹⁶ Hz</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="chartCanvas" width="760" height="235"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLONNA DESTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Controlli Fisici</div>
+            <span class="pill" id="ctrlPill">Domanda Cult d'Esame</span>
+          </div>
+
+          <!-- CONTROLLI DIPOLI -->
+          <div id="dipControls">
+            <div class="presets">
+              <button class="preset-btn active" data-mat="h2o" type="button">Acqua (H₂O)</button>
+              <button class="preset-btn" data-mat="si" type="button">Silicio (Si)</button>
+              <button class="preset-btn" data-mat="sio2" type="button">Silice (SiO₂)</button>
+              <button class="preset-btn" data-mat="gaas" type="button">GaAs (III-V)</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Frequenza campo elettrico ν (scala log)</span>
+                <span class="control-val" id="valFreq">5.0 × 10¹⁴ Hz (Visibile)</span>
+              </div>
+              <input type="range" id="slLogF" min="6.0" max="15.8" step="0.05" value="14.7" data-tok="freq" />
+            </div>
+
+            <div class="inline-tools">
+              <button class="mini-btn" id="btnBandMW" type="button">Microonde (2.4 GHz)</button>
+              <button class="mini-btn" id="btnBandIR" type="button">Infrarosso (10 THz)</button>
+              <button class="mini-btn" id="btnBandVis" type="button">Luce Visibile</button>
+            </div>
+
+            <div class="mech-list">
+              <div class="mech-pill" id="mOrient"><strong>Dipoli H₂O</strong><span>Congelati</span></div>
+              <div class="mech-pill" id="mIonic"><strong>Ioni Reticolo</strong><span>Congelati</span></div>
+              <div class="mech-pill" id="mElec"><strong>Elettroni</strong><span>Attivi ✓</span></div>
+            </div>
+          </div>
+
+          <!-- CONTROLLI INDICE DI GRUPPO & 1310 nm -->
+          <div id="grpControls" class="hidden">
+            <div class="presets">
+              <button class="preset-btn" data-win="850" type="button">1ª Finestra (850 nm)</button>
+              <button class="preset-btn active" data-win="1300" type="button">★ Zero-Disp. (1300 nm)</button>
+              <button class="preset-btn" data-win="1550" type="button">3ª Finestra (1550 nm)</button>
+              <button class="preset-btn" data-win="600" type="button">Visibile (600 nm)</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Lunghezza d'onda nella Silice λ₀</span>
+                <span class="control-val" id="valLamS">1300 nm</span>
+              </div>
+              <input type="range" id="slLamS" min="500" max="1900" step="5" value="1300" data-tok="lams" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Larghezza banda impulso Δλ (Dispersione)</span>
+                <span class="control-val" id="valSpread">10 nm</span>
+              </div>
+              <input type="range" id="slSpread" min="2" max="40" step="1" value="10" data-tok="spread" />
+            </div>
+
+            <div class="inline-tools">
+              <button class="mini-btn" id="btnSnapZero" type="button">Vai al Minimo di N_g (dN_g/dλ = 0)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FORMULA VIVA -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Formula Viva</div>
+            <span class="pill" id="formulaTag">Permittività Dinamica</span>
+          </div>
+
+          <div class="formula-box" id="formulaDip">
+            <div class="formula-line">
+              <span>n(</span>
+              <span class="tok" data-f="freq">ν=<b id="fFreq">500 THz</b></span>
+              <span>) = √[ ε_r(ν) ] = √</span>
+              <span class="tok" data-f="mat"><b id="fEps">1.77</b></span>
+              <span>= <b id="fNval" style="color:var(--emerald);">1.33</b></span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span>P = P_elettronica + P_ionica + P_orientazionale</span>
+            </div>
+            <div class="formula-status" id="statusDip">
+              <strong>Risolto il paradosso dell'acqua!</strong> La formula n = √ε_r vale SOLO alla stessa frequenza: a 500 THz le pesanti molecole H₂O non riescono a ruotare e si "congelano", lasciando attiva solo la nube elettronica (√1.77 ≈ 1.33)!
+            </div>
+          </div>
+
+          <div class="formula-box hidden" id="formulaGrp">
+            <div class="formula-line">
+              <span>N_g = n −</span>
+              <span class="tok" data-f="lams">λ₀(<b id="fLamS">1300</b>nm)</span>
+              <span>·(dn/dλ₀) = <b id="fNg" style="color:var(--cyan);">1.4622</b></span>
+              <span>&gt; n (<b id="fNph">1.4469</b>)</span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span>v_g = c/N_g = <b id="fVg" style="color:var(--emerald);">0.684c</b></span>
+              <span>&lt; v_p = <b id="fVp">0.691c</b></span>
+              <span>|</span>
+              <span>dN_g/dλ₀ = <b id="fDng" style="color:var(--amber);">0.000</b></span>
+            </div>
+            <div class="formula-status" id="statusGrp">
+              <strong>Zero-Dispersion Wavelength (≈1300 nm / 1310 nm):</strong> qui la curva n(λ₀) ha un flesso (d²n/dλ₀² = 0) e N_g tocca il suo minimo piatto (dN_g/dλ₀ = 0): tutti i colori dell'impulso viaggiano alla stessa v_g senza allargarsi!
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span><strong>Decodifica (by Sal&amp;Dom)</strong> · "La realtà non è magia: è solo una formula che non hai ancora decodificato."</span>
+      <a href="https://github.com/SalvatorePrevete" target="_blank" rel="noopener">github.com/SalvatorePrevete ↗</a>
+    </footer>
+  </div>
+
+  <!-- MODAL REGIA & EXPORT 9:16 -->
+  <div class="director-modal" id="directorModal">
+    <div class="director-shell">
+      <div class="phone-frame">
+        <canvas id="directorCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="director-panel">
+        <div class="eyebrow"><span class="dot"></span> Regia Faceless 9:16 · 1080×1920 · 60fps</div>
+        <h2>Esporta Video Ep. 08 (60s)</h2>
+
+        <label class="toggle-row">
+          <span><strong>Insert Pulito</strong> (nasconde i sottotitoli per montaggio Notebook)</span>
+          <input type="checkbox" id="chkCleanInsert" />
+        </label>
+
+        <div class="scene-list" id="sceneList">
+          <div class="scene-item" data-sc="0"><span>1. Hook · Acqua ε_r=80 ma n=1,33!</span><span>0:00–0:10</span></div>
+          <div class="scene-item" data-sc="1"><span>2. Inerzia · Microonde vs Luce</span><span>0:10–0:24</span></div>
+          <div class="scene-item" data-sc="2"><span>3. Pacchetto d'Onda · v_g &lt; v_p</span><span>0:24–0:36</span></div>
+          <div class="scene-item" data-sc="3"><span>4. Segreto 1310 nm · Minimo di N_g</span><span>0:36–0:48</span></div>
+          <div class="scene-item" data-sc="4"><span>5. Frase-Marchio Decodifica</span><span>0:48–0:54</span></div>
+          <div class="scene-item" data-sc="5"><span>6. CTA · GitHub Stagione 1</span><span>0:54–1:00</span></div>
+        </div>
+
+        <button class="dir-btn primary" id="btnPreviewDir" type="button">▶ Anteprima Regia (60s)</button>
+        <button class="dir-btn rec" id="btnRecordDir" type="button">⏺ Registra &amp; Scarica Video (.webm)</button>
+        <button class="dir-btn ghost" id="btnStopDir" type="button">⏹ Ferma</button>
+        <button class="dir-btn ghost" id="btnCloseDir" type="button">✕ Chiudi Regia</button>
+        <div class="rec-status" id="recStatus">Pronto. Premi "Registra" per scaricare il 9:16.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // MOTORE FISICO 1: POLARIZZAZIONE MICROSCOPICA ε_r(ν) (DATI REALI PDF)
+    // =========================================================================
+    const MATERIALS = {
+      h2o:  { name: 'Acqua (H₂O)',     epsLF: 80.0,  epsOpt: 1.77, hasOrient: true,  hasIonic: true,  dOrient: 74.5, dIonic: 3.73, desc: 'Liquido polare: dipoli permanenti H₂O attivi fino alle microonde (ε_r=80), congelati nel visibile (n=1.33).' },
+      si:   { name: 'Silicio (Si)',    epsLF: 11.9,  epsOpt: 11.9, hasOrient: false, hasIonic: false, dOrient: 0.0,  dIonic: 0.0,  desc: 'Cristallo covalente puro apolare: SOLO polarizzazione elettronica! Perciò n = √11.9 = 3.45 identico da 0 Hz all’ottico.' },
+      sio2: { name: 'Silice (SiO₂)',   epsLF: 3.84,  epsOpt: 2.13, hasOrient: false, hasIonic: true,  dOrient: 0.0,  dIonic: 1.71, desc: 'Base delle fibre ottiche: modesto contributo ionico Si-O a bassa frequenza (ε_r=3.84), spento nel visibile (n=1.46).' },
+      gaas: { name: 'GaAs (III-V)',    epsLF: 13.1,  epsOpt: 10.89,hasOrient: false, hasIonic: true,  dOrient: 0.0,  dIonic: 2.21, desc: 'Semiconduttore parzialmente ionico: gli ioni rispondono fino all’IR (√13.1=3.62), poi nel regime ottico resta n=3.30.' }
+    };
+
+    function sigmoidDrop(logF, fcLog, width) {
+      return 1 / (1 + Math.exp((logF - fcLog) / width));
+    }
+
+    function calcDielectric(matKey, logF) {
+      const m = MATERIALS[matKey];
+      const wOrient = m.hasOrient ? sigmoidDrop(logF, 10.1, 0.35) : 0;
+      const wIonic  = m.hasIonic  ? sigmoidDrop(logF, 13.0, 0.32) : 0;
+      const wElec   = sigmoidDrop(logF, 15.65, 0.25);
+      const eps = 1.0 + (m.epsOpt - 1.0) * wElec + m.dIonic * wIonic + m.dOrient * wOrient;
+      const n = Math.sqrt(Math.max(1, eps));
+      return { eps, n, wOrient, wIonic, wElec };
+    }
+
+    function formatBand(logF) {
+      const f = Math.pow(10, logF);
+      let txt = '', band = '';
+      if (logF < 9) { txt = `${(f / 1e6).toFixed(1)} MHz`; band = 'Radiofrequenza (RF)'; }
+      else if (logF < 11.4) { txt = `${(f / 1e9).toFixed(1)} GHz`; band = 'Microonde (Forno 2.4 GHz!)'; }
+      else if (logF < 14.55) { txt = `${(f / 1e12).toFixed(1)} THz`; band = 'Infrarosso (IR)'; }
+      else if (logF <= 14.92) { txt = `${(f / 1e12).toFixed(0)} THz`; band = 'Luce Visibile (400–700 nm)'; }
+      else { txt = `${(f / 1e15).toFixed(2)} PHz`; band = 'Ultravioletto (UV)'; }
+      return { txt, band };
+    }
+
+    // =========================================================================
+    // MOTORE FISICO 2: EQUAZIONE DI SELLMEIER ESATTA PER SILICE PURA (SiO₂)
+    // =========================================================================
+    function silicaN(lamNm) {
+      const l = lamNm / 1000; // um
+      const l2 = l * l;
+      const n2 = 1
+        + (0.6961663 * l2) / (l2 - 0.0684043 * 0.0684043)
+        + (0.4079426 * l2) / (l2 - 0.1162414 * 0.1162414)
+        + (0.8974794 * l2) / (l2 - 9.896161  * 9.896161);
+      return Math.sqrt(n2);
+    }
+
+    function calcSilicaGroup(lamNm) {
+      const h = 1.0; // nm
+      const n = silicaN(lamNm);
+      const dn = (silicaN(lamNm + h) - silicaN(lamNm - h)) / (2 * h);
+      const d2n = (silicaN(lamNm + h) - 2 * n + silicaN(lamNm - h)) / (h * h);
+      const Ng = n - lamNm * dn;
+      // dNg/dlam = -lam * d2n/dlam2 (come derivato nel PDF p. 29!)
+      const dNg = -lamNm * d2n; // in nm^-1
+      // Parametro dispersione materiale D_mat = -(lam/c) * d2n/dlam2 in ps/(nm*km)
+      const Dmat = -(lamNm * 1e-9 / 2.998e8) * (d2n * 1e18) * 1e12 * 1e-9 * 1e3; // ps/(nm*km)
+      return { n, Ng, dn, d2n, dNg, Dmat, vpC: 1 / n, vgC: 1 / Ng };
+    }
+
+    // Trova minimo esatto di Ng (Zero-Dispersion di materiale nella silice pura ~1276 nm)
+    const ZERO_DISP_NM = (() => {
+      let bestL = 1276, bestAbs = 999;
+      for (let l = 1200; l <= 1350; l += 0.5) {
+        const a = Math.abs(calcSilicaGroup(l).dNg);
+        if (a < bestAbs) { bestAbs = a; bestL = l; }
+      }
+      return Math.round(bestL);
+    })();
+
+    // =========================================================================
+    // STATO APPLICAZIONE
+    // =========================================================================
+    const state = {
+      mode: 'DIP', // 'DIP' | 'GRP'
+      mat: 'h2o',
+      logF: 14.7, // ~500 THz visibile
+      lamS: 1300,
+      spreadNm: 10,
+      litTimer: null,
+      t: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function highlightToken(tok) {
+      document.querySelectorAll('.tok').forEach(el => el.classList.toggle('lit', el.dataset.f === tok));
+      clearTimeout(state.litTimer);
+      state.litTimer = setTimeout(() => {
+        document.querySelectorAll('.tok').forEach(el => el.classList.remove('lit'));
+      }, 1400);
+    }
+
+    function syncUI() {
+      const isD = state.mode === 'DIP';
+      $('btnModeDip').classList.toggle('active', isD);
+      $('btnModeGrp').classList.toggle('active', !isD);
+      $('dipControls').classList.toggle('hidden', !isD);
+      $('grpControls').classList.toggle('hidden', isD);
+      $('formulaDip').classList.toggle('hidden', !isD);
+      $('formulaGrp').classList.toggle('hidden', isD);
+
+      $('slLogF').value = state.logF;
+      $('slLamS').value = state.lamS;
+      $('slSpread').value = state.spreadNm;
+
+      document.querySelectorAll('.preset-btn[data-mat]').forEach(b => b.classList.toggle('active', b.dataset.mat === state.mat));
+      document.querySelectorAll('.preset-btn[data-win]').forEach(b => b.classList.toggle('active', Math.abs(parseInt(b.dataset.win, 10) - state.lamS) <= 25));
+
+      if (isD) {
+        const d = calcDielectric(state.mat, state.logF);
+        const m = MATERIALS[state.mat];
+        const b = formatBand(state.logF);
+
+        $('mainTitle').textContent = `Microscopio dei Dipoli (${m.name}) · Inerzia vs Frequenza ν`;
+        $('chartTitle').textContent = 'Risposta Dielettrica ε_r(ν) · Acqua (crolla 80 → 1.77) vs Silicio (piatto!)';
+        $('chartBadge').textContent = 'n(ν) = √ε_r(ν) alla STESSA frequenza';
+        $('formulaTag').textContent = 'Permittività Dinamica';
+        $('ctrlPill').textContent = m.name;
+
+        $('valFreq').textContent = `${b.txt} (${b.band.split(' ')[0]})`;
+
+        $('kpi1Lbl').textContent = 'Permittività ε_r(ν)';
+        $('kpi1Val').textContent = d.eps.toFixed(2);
+        $('kpi1Val').style.color = d.eps > 20 ? 'var(--amber)' : 'var(--cyan)';
+        $('kpi1Sub').textContent = `Statica ε_r(LF) = ${m.epsLF}`;
+
+        $('kpi2Lbl').textContent = 'Indice n(ν) = √ε_r';
+        $('kpi2Val').textContent = d.n.toFixed(2);
+        $('kpi2Val').style.color = 'var(--emerald)';
+        $('kpi2Sub').textContent = `Ottico tabulato: ${Math.sqrt(m.epsOpt).toFixed(2)}`;
+
+        $('kpi3Lbl').textContent = 'Frequenza ν';
+        $('kpi3Val').textContent = b.txt;
+        $('kpi3Val').style.color = 'var(--violet)';
+        $('kpi3Sub').textContent = b.band;
+
+        // Pillole stato meccanismi
+        function setMech(el, exists, weight) {
+          el.className = 'mech-pill ' + (!exists ? 'na' : (weight > 0.35 ? 'on' : 'frozen'));
+          el.querySelector('span').textContent = !exists ? 'Assente' : (weight > 0.35 ? 'Attivo ✓' : 'Congelato ❄');
+        }
+        setMech($('mOrient'), m.hasOrient, d.wOrient);
+        setMech($('mIonic'),  m.hasIonic,  d.wIonic);
+        setMech($('mElec'),   true,        d.wElec);
+
+        if (state.mat === 'h2o' && state.logF > 14.3) {
+          $('mainBadge').textContent = 'H₂O VISIBILE: DIPOLI CONGELATI → n = 1.33';
+        } else if (state.mat === 'h2o' && state.logF < 10.3) {
+          $('mainBadge').textContent = 'H₂O MICROONDE: DIPOLI RUOTANO → ε_r ≈ 80';
+        } else if (state.mat === 'si') {
+          $('mainBadge').textContent = 'SILICIO PURO: SOLO ELETTRONI → n = √11.9 = 3.45';
+        } else {
+          $('mainBadge').textContent = `${m.name.toUpperCase()} · ε_r = ${d.eps.toFixed(2)}`;
+        }
+
+        $('fFreq').textContent = b.txt;
+        $('fEps').textContent = d.eps.toFixed(2);
+        $('fNval').textContent = d.n.toFixed(2);
+        $('statusDip').innerHTML = `<strong>${m.name}:</strong> ${m.desc}`;
+
+        drawDielectricChart($('chartCanvas'), state);
+      } else {
+        const s = calcSilicaGroup(state.lamS);
+        const nearZero = Math.abs(state.lamS - ZERO_DISP_NM) <= 35;
+
+        $('mainTitle').textContent = 'Pacchetto d’Onda nella Silice · Creste (v_p) vs Inviluppo (v_g) & Dispersione';
+        $('chartTitle').textContent = 'Curva Sperimentale della Silice (SiO₂) · n(λ₀) e Indice di Gruppo N_g(λ₀)';
+        $('chartBadge').textContent = 'Equazione di Sellmeier esatta (500–1900 nm)';
+        $('formulaTag').textContent = 'Velocità & Indice di Gruppo';
+        $('ctrlPill').textContent = nearZero ? '★ Finestra Zero-Dispersione!' : 'Dispersione Cromatica Attiva';
+
+        $('valLamS').textContent = `${state.lamS} nm`;
+        $('valSpread').textContent = `${state.spreadNm} nm`;
+
+        $('kpi1Lbl').textContent = 'Indice Fase n(λ₀)';
+        $('kpi1Val').textContent = s.n.toFixed(4);
+        $('kpi1Val').style.color = 'var(--coral)';
+        $('kpi1Sub').textContent = `v_p = c/n = ${(s.vpC).toFixed(3)}c`;
+
+        $('kpi2Lbl').textContent = 'Indice Gruppo N_g';
+        $('kpi2Val').textContent = s.Ng.toFixed(4);
+        $('kpi2Val').style.color = 'var(--cyan)';
+        $('kpi2Sub').textContent = `N_g > n ⇒ v_g = ${(s.vgC).toFixed(3)}c < v_p`;
+
+        $('kpi3Lbl').textContent = 'Dispersione D(λ₀)';
+        $('kpi3Val').textContent = `${s.Dmat.toFixed(1)}`;
+        $('kpi3Val').style.color = nearZero ? 'var(--emerald)' : 'var(--amber)';
+        $('kpi3Sub').textContent = 'ps/(nm·km) · Minimo a ~1300nm';
+
+        $('mainBadge').textContent = nearZero
+          ? '★ ZERO-DISPERSIONE (dN_g/dλ₀ ≈ 0) · IMPULSO INTATTO!'
+          : `DISPERSIONE ATTIVA (${s.Dmat > 0 ? 'Anomala' : 'Normale'}: ${s.Dmat.toFixed(0)} ps/nm·km)`;
+
+        $('fLamS').textContent = state.lamS;
+        $('fNg').textContent = s.Ng.toFixed(4);
+        $('fNph').textContent = s.n.toFixed(4);
+        $('fVg').textContent = `${s.vgC.toFixed(3)}c`;
+        $('fVp').textContent = `${s.vpC.toFixed(3)}c`;
+        $('fDng').textContent = `${(s.dNg * 1e6).toFixed(1)}e⁻⁶`;
+
+        if (nearZero) {
+          $('statusGrp').innerHTML = `<strong>Segreto della 2ª Finestra (1300–1310 nm):</strong> il flesso di n(λ₀) annulla la derivata dN_g/dλ₀ = −λ₀·d²n/dλ₀² = 0! Tutti i colori del pacchetto viaggiano alla stessa velocità di gruppo v_g e i bit restano nitidi per decine di km!`;
+        } else {
+          $('statusGrp').innerHTML = `<strong>Fuori da 1310 nm (λ₀ = ${state.lamS} nm):</strong> essendo dN_g/dλ₀ ≠ 0, il rosso e il blu dentro lo stesso impulso viaggiano a velocità di gruppo diverse e l'impulso si allarga lungo la fibra!`;
+        }
+
+        drawSilicaChart($('chartCanvas'), state);
+      }
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 1: MICROSCOPIO DEI DIPOLI (MOLECOLE H₂O, IONI, ELETTRONI)
+    // =========================================================================
+    function drawDipoleScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const d = calcDielectric(cfg.mat, cfg.logF);
+      const m = MATERIALS[cfg.mat];
+      // Velocità visiva proporzionale alla frequenza (compressa in modo fluido per l'occhio)
+      const visOmega = 1.6 + ((cfg.logF - 6.0) / 9.8) * 14.0;
+      const eField = Math.sin(time * visOmega);
+
+      // Sfondo onde campo elettrico oscillante E(t)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.14)';
+      ctx.lineWidth = 2;
+      for (let x = 40; x < W - 20; x += 64) {
+        const y1 = H * 0.5 - eField * 90;
+        const y2 = H * 0.5 + eField * 90;
+        ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+        // Punta freccia campo E
+        const dir = eField >= 0 ? 1 : -1;
+        ctx.beginPath();
+        ctx.moveTo(x - 6, y2 - dir * 10); ctx.lineTo(x, y2); ctx.lineTo(x + 6, y2 - dir * 10);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Tre colonne microscopiche: 1) Dipoli Orientazionali, 2) Ioni Reticolo, 3) Nube Elettronica
+      const cols = [
+        { x: W * 0.18, title: '1. DIPOLI PERMANENTI', sub: 'Molecole H₂O (< 10 GHz)', exists: m.hasOrient, w: d.wOrient, kind: 'orient' },
+        { x: W * 0.50, title: '2. POLARIZZ. IONICA', sub: 'Ioni pesanti (< 10 THz)',  exists: m.hasIonic,  w: d.wIonic,  kind: 'ionic'  },
+        { x: W * 0.82, title: '3. NUBE ELETTRONICA', sub: 'Elettroni leggeri (10¹⁵ Hz)', exists: true, w: d.wElec,   kind: 'elec'   }
+      ];
+
+      cols.forEach(c => {
+        const bx = c.x - 108, by = 46, bw = 216, bh = H - 72;
+        const active = c.exists && c.w > 0.35;
+        ctx.fillStyle = !c.exists ? 'rgba(15,23,42,0.45)' : (active ? 'rgba(16,185,129,0.08)' : 'rgba(255,90,95,0.06)');
+        ctx.strokeStyle = !c.exists ? 'rgba(148,163,184,0.18)' : (active ? 'rgba(16,185,129,0.55)' : 'rgba(255,90,95,0.42)');
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '700 11.5px "JetBrains Mono", monospace';
+        ctx.fillText(c.title, c.x, by + 24);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 10.5px "Inter", sans-serif';
+        ctx.fillText(c.sub, c.x, by + 42);
+
+        const cy = by + bh * 0.54;
+
+        if (!c.exists) {
+          ctx.fillStyle = '#64748B';
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.fillText('NON PRESENTE', c.x, cy - 4);
+          ctx.font = '500 11px "Inter", sans-serif';
+          ctx.fillText('(Legame covalente puro)', c.x, cy + 16);
+        } else if (c.kind === 'orient') {
+          // 4 molecole H2O a dipolo che ruotano seguendo E(t) con ampiezza c.w
+          const spots = [[-46, -34], [46, -34], [-46, 36], [46, 36]];
+          spots.forEach(([ox, oy], idx) => {
+            const baseRand = [0.6, -1.1, 2.2, -0.4][idx];
+            // Se c.w ~ 1, si allineano con eField; se c.w ~ 0, restano congelate con tremore minimo
+            const targetAng = eField * 1.15;
+            const ang = baseRand * (1 - c.w) + targetAng * c.w + Math.sin(time * 22 + idx) * 0.04 * (1 - c.w);
+            ctx.save();
+            ctx.translate(c.x + ox, cy + oy);
+            ctx.rotate(ang);
+            // Dipolo (O rosso -, 2 H ciano +)
+            ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(14, -12); ctx.moveTo(0, 0); ctx.lineTo(-14, -12); ctx.stroke();
+            ctx.fillStyle = '#FF5A5F';
+            ctx.beginPath(); ctx.arc(0, 4, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#00E5FF';
+            ctx.beginPath(); ctx.arc(14, -12, 6.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(-14, -12, 6.5, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          });
+        } else if (c.kind === 'ionic') {
+          // Coppie catione (+) e anione (-) su molle che si spostano in opposizione con c.w
+          const shift = eField * 22 * c.w;
+          for (const dy of [-32, 32]) {
+            const yP = cy + dy + shift * 0.6;
+            const yM = cy + dy - shift * 0.6;
+            ctx.strokeStyle = 'rgba(148,163,184,0.5)';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(c.x - 36, yP); ctx.lineTo(c.x + 36, yM); ctx.stroke();
+            // Catione +
+            ctx.fillStyle = '#F59E0B';
+            ctx.beginPath(); ctx.arc(c.x - 36, yP, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0B0F19'; ctx.font = '700 14px "JetBrains Mono", monospace'; ctx.fillText('+', c.x - 36, yP + 5);
+            // Anione -
+            ctx.fillStyle = '#8B5CF6';
+            ctx.beginPath(); ctx.arc(c.x + 36, yM, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FFFFFF'; ctx.fillText('−', c.x + 36, yM + 5);
+          }
+        } else {
+          // Atomo con nucleo centrale + e nube elettronica leggerissima che oscilla istantaneamente!
+          const shift = -eField * 26 * c.w;
+          ctx.save();
+          const eg = ctx.createRadialGradient(c.x, cy + shift, 8, c.x, cy + shift, 56);
+          eg.addColorStop(0, 'rgba(0, 229, 255, 0.55)');
+          eg.addColorStop(1, 'rgba(0, 229, 255, 0.05)');
+          ctx.fillStyle = eg;
+          ctx.beginPath(); ctx.arc(c.x, cy + shift, 54, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#00E5FF';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+
+          // Nucleo fisso
+          ctx.fillStyle = '#FF5A5F';
+          ctx.beginPath(); ctx.arc(c.x, cy, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 14px "JetBrains Mono", monospace';
+          ctx.fillText('+', c.x, cy + 5);
+        }
+
+        // Badge in fondo alla card
+        if (c.exists) {
+          ctx.fillStyle = active ? '#10B981' : '#FF5A5F';
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.fillText(active ? '● RISPONDE AL CAMPO' : '❄ CONGELATO (INERZIA)', c.x, by + bh - 16);
+        }
+      });
+
+      // Intestazione campo E(t) in alto
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText(`CAMPO E(t) OSCILLANTE · ${formatBand(cfg.logF).txt} · ε_r = ${d.eps.toFixed(2)} → n = ${d.n.toFixed(2)}`, 18, 26);
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 2: PACCHETTO D'ONDA (v_p vs v_g) & DISPERSIONE IN FIBRA
+    // =========================================================================
+    function drawWavePacketScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const s = calcSilicaGroup(cfg.lamS);
+      const nearZero = Math.abs(cfg.lamS - ZERO_DISP_NM) <= 35;
+
+      // Parte alta: Pacchetto d'onda live (Portante v_p vs Inviluppo v_g < v_p!)
+      const yTop = H * 0.32;
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText(`1) PACCHETTO D'ONDA: CRESTE A v_p = ${(s.vpC).toFixed(3)}c  >  INVILUPPO (BIT) A v_g = ${(s.vgC).toFixed(3)}c`, 18, 26);
+
+      // Calcola velocità visiva amplificando la differenza relativa tra vp e vg per vederla scorrere!
+      const vEnv = 78; // px/s
+      const ratioDiff = (s.Ng - s.n) / s.n; // ~1-2%, amplificato visivamente così le creste superano l'inviluppo!
+      const vPhase = vEnv * (1 + Math.max(0.35, ratioDiff * 42));
+      const xCenter = ((time * vEnv) % (W + 180)) - 90;
+      const sigma = 72;
+
+      // Inviluppo tratteggiato ± (viaggia a v_g)
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.85)';
+      ctx.lineWidth = 2.2;
+      for (const sgn of [-1, 1]) {
+        ctx.beginPath();
+        for (let x = 16; x <= W - 16; x += 3) {
+          const dx = x - xCenter;
+          const env = Math.exp(-(dx * dx) / (2 * sigma * sigma));
+          const y = yTop + sgn * env * 58;
+          if (x === 16) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Portante rapida dentro l'inviluppo (creste viaggiano a v_p > v_g!)
+      ctx.save();
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 2.8;
+      ctx.shadowColor = '#10B981';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      for (let x = 16; x <= W - 16; x += 2) {
+        const dx = x - xCenter;
+        const env = Math.exp(-(dx * dx) / (2 * sigma * sigma));
+        const y = yTop + env * Math.cos(0.24 * (x - time * vPhase)) * 56;
+        if (x === 16) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Marker vetta inviluppo (v_g)
+      if (xCenter > 20 && xCenter < W - 20) {
+        ctx.fillStyle = '#00E5FF';
+        ctx.beginPath(); ctx.arc(xCenter, yTop - 60, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText('v_g (Informazione)', xCenter + 10, yTop - 56);
+      }
+
+      // Separatore
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.beginPath(); ctx.moveTo(16, H * 0.56); ctx.lineTo(W - 16, H * 0.56); ctx.stroke();
+
+      // Parte bassa: Gara di 3 colori dello stesso impulso in fibra (Blu, Centro, Rosso) dopo 20 km!
+      const yBot = H * 0.78;
+      ctx.fillStyle = nearZero ? '#10B981' : '#FCD34D';
+      ctx.fillText(
+        nearZero
+          ? `2) SEGRETO DEI 1310 nm: TUTTI I COLORI ARRIVANO INSIEME (ALLARGAMENTO ≈ ZERO!)`
+          : `2) DISPERSIONE A ${cfg.lamS} nm (Δλ = ${cfg.spreadNm} nm): I COLORI SI SEPARANO E ALLARGANO IL BIT!`,
+        18, H * 0.63
+      );
+
+      // Calcola ritardo relativo tra lambda-spread e lambda+spread proporzionale a Dmat * spreadNm
+      const dispPx = Math.max(-135, Math.min(135, (s.Dmat * cfg.spreadNm) * 0.14));
+      const baseX = W * 0.50;
+      const comps = [
+        { dx: -dispPx, col: 'rgba(59, 130, 246, 0.85)', lbl: 'λ−Δλ' },
+        { dx: 0,       col: 'rgba(0, 229, 255, 0.90)',  lbl: 'λ₀' },
+        { dx: dispPx,  col: 'rgba(255, 90, 95, 0.85)',  lbl: 'λ+Δλ' }
+      ];
+
+      // Impulso somma risultante (inviluppo allargato)
+      ctx.save();
+      ctx.beginPath();
+      for (let x = 24; x <= W - 24; x += 3) {
+        let sum = 0;
+        for (const c of comps) {
+          const ddx = x - (baseX + c.dx);
+          sum += Math.exp(-(ddx * ddx) / (2 * 24 * 24));
+        }
+        const y = yBot + 34 - (sum / 3) * 76;
+        if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = nearZero ? '#10B981' : '#F59E0B';
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Singole componenti cromatiche
+      comps.forEach(c => {
+        ctx.save();
+        ctx.strokeStyle = c.col;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        for (let x = 24; x <= W - 24; x += 3) {
+          const ddx = x - (baseX + c.dx);
+          const y = yBot + 34 - Math.exp(-(ddx * ddx) / (2 * 20 * 20)) * 56;
+          if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.fillText(nearZero ? '✓ Impulso nitido (Zero ISI)' : `⚠ Impulso allargato (|D| = ${Math.abs(s.Dmat).toFixed(0)} ps/nm·km)`, W - 290, H - 14);
+    }
+
+    // =========================================================================
+    // GRAFICO 1: CURVA ε_r(ν) LOGARITMICA (ACQUA vs SILICIO)
+    // =========================================================================
+    function drawDielectricChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 50, r: 22, t: 22, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const fMin = 6.0, fMax = 15.8;
+      const xOf = (lf) => pad.l + ((lf - fMin) / (fMax - fMin)) * pw;
+      // Scala Y log10(eps) da 0 (eps=1) a 2 (eps=100) per far vedere bene sia 80 che 11.9 che 1.77!
+      const yOf = (eps) => pad.t + ph * (1 - Math.log10(Math.max(1, eps)) / 2.0);
+
+      // Bande spettrali leggere
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.08)';
+      ctx.fillRect(xOf(9.0), pad.t, xOf(11.0) - xOf(9.0), ph);
+      ctx.fillStyle = 'rgba(0, 229, 255, 0.11)';
+      ctx.fillRect(xOf(14.6), pad.t, xOf(14.9) - xOf(14.6), ph);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (const eVal of [1, 2, 10, 40, 80]) {
+        const y = yOf(eVal);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`ε=${eVal}`, 4, y + 4);
+      }
+      for (const [lf, lbl] of [[6, '10⁶'], [9, 'GHz'], [12, 'THz'], [14.7, 'VIS'], [15.6, 'UV']]) {
+        ctx.fillText(lbl, xOf(lf) - 10, pad.t + ph + 22);
+      }
+
+      // Curva Silicio (riferimento piatto smeraldo)
+      ctx.save();
+      ctx.strokeStyle = cfg.mat === 'si' ? '#10B981' : 'rgba(16, 185, 129, 0.45)';
+      ctx.lineWidth = cfg.mat === 'si' ? 3.2 : 1.8;
+      if (cfg.mat !== 'si') ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const lf = fMin + (i / 200) * (fMax - fMin);
+        const eps = calcDielectric('si', lf).eps;
+        if (i === 0) ctx.moveTo(xOf(lf), yOf(eps)); else ctx.lineTo(xOf(lf), yOf(eps));
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Curva materiale attivo (Ciano glow)
+      if (cfg.mat !== 'si') {
+        ctx.save();
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 3.2;
+        ctx.shadowColor = '#00E5FF';
+        ctx.shadowBlur = 9;
+        ctx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const lf = fMin + (i / 200) * (fMax - fMin);
+          const eps = calcDielectric(cfg.mat, lf).eps;
+          if (i === 0) ctx.moveTo(xOf(lf), yOf(eps)); else ctx.lineTo(xOf(lf), yOf(eps));
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Cursore frequenza corrente
+      const cur = calcDielectric(cfg.mat, cfg.logF);
+      const xC = xOf(cfg.logF), yC = yOf(cur.eps);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath(); ctx.moveTo(xC, pad.t); ctx.lineTo(xC, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(xC, yC, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#00E5FF'; ctx.lineWidth = 2.5; ctx.stroke();
+
+      ctx.fillStyle = '#00E5FF'; ctx.fillText(`— ${MATERIALS[cfg.mat].name}`, pad.l + 10, pad.t + 16);
+      ctx.fillStyle = '#6EE7B7'; ctx.fillText('--- Silicio (11.9 costante)', pad.l + 150, pad.t + 16);
+      ctx.fillStyle = '#FCD34D'; ctx.fillText('Microonde', xOf(9.2), pad.t + ph - 8);
+      ctx.fillStyle = '#67E8F9'; ctx.fillText('VIS', xOf(14.62), pad.t + ph - 8);
+    }
+
+    // =========================================================================
+    // GRAFICO 2: SILICE PURA n(λ₀) & N_g(λ₀) (FIG. 1.8 DEL PDF!)
+    // =========================================================================
+    function drawSilicaChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 54, r: 22, t: 22, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const lMin = 500, lMax = 1900;
+      const yMin = 1.435, yMax = 1.490;
+      const xOf = (l) => pad.l + ((l - lMin) / (lMax - lMin)) * pw;
+      const yOf = (v) => pad.t + ph * (1 - (v - yMin) / (yMax - yMin));
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let v = 1.44; v <= 1.491; v += 0.01) {
+        const y = yOf(v);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(v.toFixed(2), 6, y + 4);
+      }
+      for (let l = 500; l <= 1900; l += 200) {
+        ctx.fillText(`${l}`, xOf(l) - 12, pad.t + ph + 22);
+      }
+
+      // Linea verticale minimo Zero-Dispersione (~1276/1300 nm)
+      const xZ = xOf(ZERO_DISP_NM);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(xZ, pad.t); ctx.lineTo(xZ, pad.t + ph); ctx.stroke();
+      ctx.restore();
+
+      // Curva n(λ₀) (Corallo)
+      ctx.strokeStyle = '#FF5A5F';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      for (let l = lMin; l <= lMax; l += 10) {
+        const n = silicaN(l);
+        if (l === lMin) ctx.moveTo(xOf(l), yOf(n)); else ctx.lineTo(xOf(l), yOf(n));
+      }
+      ctx.stroke();
+
+      // Curva N_g(λ₀) ad "U" (Ciano glow)
+      ctx.save();
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 3.2;
+      ctx.shadowColor = '#00E5FF';
+      ctx.shadowBlur = 9;
+      ctx.beginPath();
+      for (let l = lMin; l <= lMax; l += 10) {
+        const Ng = calcSilicaGroup(l).Ng;
+        if (l === lMin) ctx.moveTo(xOf(l), yOf(Ng)); else ctx.lineTo(xOf(l), yOf(Ng));
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Pallino minimo di N_g
+      const sZero = calcSilicaGroup(ZERO_DISP_NM);
+      ctx.fillStyle = '#10B981';
+      ctx.beginPath(); ctx.arc(xZ, yOf(sZero.Ng), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(`Minimo N_g (~1300 nm · dN_g/dλ=0)`, xZ - 76, yOf(sZero.Ng) - 14);
+
+      // Cursore λ₀ corrente
+      const cur = calcSilicaGroup(cfg.lamS);
+      const xC = xOf(cfg.lamS);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath(); ctx.moveTo(xC, pad.t); ctx.lineTo(xC, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#00E5FF'; ctx.beginPath(); ctx.arc(xC, yOf(cur.Ng), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FF5A5F'; ctx.beginPath(); ctx.arc(xC, yOf(cur.n), 5.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#00E5FF'; ctx.fillText('— N_g(λ₀) Indice di Gruppo', pad.l + 10, pad.t + 16);
+      ctx.fillStyle = '#FF5A5F'; ctx.fillText('— n(λ₀) Indice di Fase', pad.l + 205, pad.t + 16);
+    }
+
+    // =========================================================================
+    // EVENTI UI
+    // =========================================================================
+    $('btnModeDip').onclick = () => { state.mode = 'DIP'; syncUI(); };
+    $('btnModeGrp').onclick = () => { state.mode = 'GRP'; syncUI(); };
+
+    document.querySelectorAll('.preset-btn[data-mat]').forEach(btn => {
+      btn.onclick = () => { state.mat = btn.dataset.mat; highlightToken('mat'); syncUI(); };
+    });
+
+    document.querySelectorAll('.preset-btn[data-win]').forEach(btn => {
+      btn.onclick = () => {
+        const w = parseInt(btn.dataset.win, 10);
+        state.lamS = w === 1300 ? ZERO_DISP_NM : w;
+        highlightToken('lams');
+        syncUI();
+      };
+    });
+
+    ['slLogF', 'slLamS', 'slSpread'].forEach(id => {
+      $(id).addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (id === 'slLogF') state.logF = v;
+        if (id === 'slLamS') state.lamS = v;
+        if (id === 'slSpread') state.spreadNm = v;
+        highlightToken(e.target.dataset.tok);
+        syncUI();
+      });
+    });
+
+    $('btnBandMW').onclick  = () => { state.logF = 9.38; highlightToken('freq'); syncUI(); };
+    $('btnBandIR').onclick  = () => { state.logF = 13.0; highlightToken('freq'); syncUI(); };
+    $('btnBandVis').onclick = () => { state.logF = 14.7; highlightToken('freq'); syncUI(); };
+    $('btnSnapZero').onclick = () => { state.lamS = ZERO_DISP_NM; highlightToken('lams'); syncUI(); };
+
+    function mainLoop() {
+      state.t += 0.016;
+      if (state.mode === 'DIP') drawDipoleScene($('mainCanvas'), state, state.t);
+      else drawWavePacketScene($('mainCanvas'), state, state.t);
+      requestAnimationFrame(mainLoop);
+    }
+    syncUI();
+    mainLoop();
+
+    // =========================================================================
+    // MOTORE REGIA & EXPORT VIDEO 9:16 (1080×1920 · 60 SECONDI · 60 FPS)
+    // =========================================================================
+    const TOTAL_DUR = 60.0;
+    const dir = { running: false, recording: false, startPerf: 0, raf: null, recorder: null, chunks: [] };
+    const offMain = document.createElement('canvas'); offMain.width = 960; offMain.height = 460;
+    const offChart = document.createElement('canvas'); offChart.width = 960; offChart.height = 310;
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeOut = (x) => { const t = clamp01(x); return 1 - Math.pow(1 - t, 3); };
+    const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+
+    function wrapText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(' ');
+      let line = '', yy = y;
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lineH; }
+        else line = test;
+      }
+      if (line) ctx.fillText(line, x, yy);
+    }
+
+    function drawDirectorFrame(sec) {
+      const cv = $('directorCanvas');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      const cleanInsert = $('chkCleanInsert').checked;
+
+      const bg = ctx.createRadialGradient(W*0.2, H*0.14, 40, W*0.5, H*0.5, H*0.85);
+      bg.addColorStop(0, '#0F2440');
+      bg.addColorStop(0.55, '#0B0F19');
+      bg.addColorStop(1, '#06080F');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('● DECODIFICA · EP. 08 (FINALE S1) · OPTO', 60, 86);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(60, 108, W - 120, 6);
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillRect(60, 108, (W - 120) * clamp01(sec / TOTAL_DUR), 6);
+
+      let scIdx = 0;
+      if (sec < 10) scIdx = 0;
+      else if (sec < 24) scIdx = 1;
+      else if (sec < 36) scIdx = 2;
+      else if (sec < 48) scIdx = 3;
+      else if (sec < 54) scIdx = 4;
+      else scIdx = 5;
+      document.querySelectorAll('.scene-item').forEach((el, i) => el.classList.toggle('active', i === scIdx));
+
+      let simCfg = { mode: 'DIP', mat: 'h2o', logF: 9.38, lamS: 850, spreadNm: 14 };
+      let headline = '', subline = '', formulaTxt = '', formulaLit = '';
+
+      if (sec < 10) {
+        // SCENA 1: HOOK PARADOSSO ACQUA (80 vs 1.33)
+        simCfg.mat = 'h2o';
+        simCfg.logF = sec < 5 ? 9.38 : 14.7;
+        headline = 'IL MISTERO DELL’ACQUA: ε_r = 80 MA n = 1,33!';
+        subline = 'Se n = √ε_r, perché l’acqua non ha n = √80 = 8,94 ma appena 1,33 — mentre nel Silicio √11,9 fa ESATTAMENTE 3,45?';
+        formulaTxt = 'H₂O: √80 = 8.94 ≠ 1.33   |   Si: √11.9 = 3.45 ✓';
+        formulaLit = 'La domanda cult d’esame che svela il segreto della materia!';
+      } else if (sec < 24) {
+        // SCENA 2: INERZIA DEI DIPOLI (Microonde -> Luce)
+        simCfg.mat = 'h2o';
+        const p = easeOut((sec - 10.8) / 10.5);
+        simCfg.logF = lerp(9.0, 14.75, p);
+        const d = calcDielectric('h2o', simCfg.logF);
+        headline = 'COLPA DELL’INERZIA: I DIPOLI SI CONGELANO!';
+        subline = 'Alle microonde le molecole H₂O ruotano (ε_r=80). A 500 THz sono troppo pesanti: rispondono solo gli elettroni (√1,77 = 1,33)!';
+        formulaTxt = `n(ν) = √ε_r(ν) = √${d.eps.toFixed(2)} = ${d.n.toFixed(2)}`;
+        formulaLit = `${formatBand(simCfg.logF).txt} · ${formatBand(simCfg.logF).band}`;
+      } else if (sec < 36) {
+        // SCENA 3: PACCHETTO D'ONDA (v_g < v_p)
+        simCfg.mode = 'GRP';
+        simCfg.lamS = 850;
+        simCfg.spreadNm = 16;
+        const s = calcSilicaGroup(850);
+        headline = 'I BIT NON VIAGGIANO ALLA VELOCITÀ DI FASE';
+        subline = 'Un impulso è un pacchetto d’onda: l’informazione viaggia alla velocità di gruppo v_g = c/N_g, più lenta delle creste (N_g > n)!';
+        formulaTxt = `N_g = n − λ₀·(dn/dλ₀) = ${s.Ng.toFixed(4)} > n`;
+        formulaLit = `In dispersione normale (dn/dλ₀ < 0): v_g = ${s.vgC.toFixed(3)}c < v_p = ${s.vpC.toFixed(3)}c`;
+      } else if (sec < 48) {
+        // SCENA 4: SEGRETO DEI 1310 nm (Minimo di Ng!)
+        simCfg.mode = 'GRP';
+        const p = easeOut((sec - 36.8) / 7.5);
+        simCfg.lamS = Math.round(lerp(650, ZERO_DISP_NM, p));
+        simCfg.spreadNm = 16;
+        const s = calcSilicaGroup(simCfg.lamS);
+        headline = 'IL SEGRETO DEI 1310 NM IN FIBRA OTTICA';
+        subline = 'Intorno a 1300–1310 nm la curva N_g(λ₀) tocca il suo minimo piatto (dN_g/dλ₀ = 0): tutti i colori viaggiano insieme, dispersione zero!';
+        formulaTxt = `λ₀ = ${simCfg.lamS} nm   ⇒   D = ${s.Dmat.toFixed(1)} ps/(nm·km)`;
+        formulaLit = Math.abs(simCfg.lamS - ZERO_DISP_NM) < 35 ? '★ ZERO-DISPERSION WAVELENGTH · 2ª Finestra TLC!' : 'Avvicinandosi a 1300 nm l’impulso si ricompatta…';
+      }
+
+      if (sec < 48) {
+        if (!cleanInsert) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 47px "Space Grotesk", sans-serif';
+          ctx.textAlign = 'left';
+          wrapText(ctx, headline, 60, 200, W - 120, 55);
+        }
+
+        const topY = cleanInsert ? 210 : 325;
+        if (simCfg.mode === 'DIP') {
+          drawDipoleScene(offMain, simCfg, sec * 1.4);
+          drawDielectricChart(offChart, simCfg);
+        } else {
+          drawWavePacketScene(offMain, simCfg, sec * 1.45);
+          drawSilicaChart(offChart, simCfg);
+        }
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(0,229,255,0.38)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, topY, 960, 460, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offMain, 60, topY);
+        ctx.restore();
+
+        const chartY = topY + 495;
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, chartY, 960, 310, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offChart, 60, chartY);
+        ctx.restore();
+
+        const formY = chartY + 345;
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.90)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(60, formY, 960, 195, 22); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('FORMULA VIVA', 94, formY + 46);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText(formulaTxt, 94, formY + 106);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 25px "Inter", sans-serif';
+        ctx.fillText(formulaLit, 94, formY + 158);
+
+        if (!cleanInsert) {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(60, 1405, 960, 260, 22); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 37px "Inter", sans-serif';
+          wrapText(ctx, subline, 96, 1478, 888, 52);
+        }
+      } else if (sec < 54) {
+        // SCENA 5: FRASE-MARCHIO UFFICIALE
+        const p = easeOut((sec - 48) / 1.4);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let x = 60; x <= W - 60; x += 8) {
+          const y = 700 + Math.sin(x * 0.015 - sec * 3.2) * 44;
+          if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText('DECODIFICA · BY SAL&DOM', W / 2, 790);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 62px "Space Grotesk", sans-serif';
+        wrapText(ctx, '“La realtà non è magia:', W / 2, 910, 920, 78);
+        ctx.fillStyle = '#00E5FF';
+        wrapText(ctx, 'è solo una formula che non hai ancora decodificato.”', W / 2, 1005, 920, 78);
+        ctx.restore();
+      } else {
+        // SCENA 6: CTA GITHUB (FINALE STAGIONE 1!)
+        const p = easeOut((sec - 54) / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = 'rgba(17, 24, 39, 0.9)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(90, 560, W - 180, 720, 34); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = '700 28px "JetBrains Mono", monospace';
+        ctx.fillText('TUTTI GLI 8 LAB DI STAGIONE 1 GRATIS', W / 2, 665);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 58px "Space Grotesk", sans-serif';
+        wrapText(ctx, 'Tocca con mano la formula', W / 2, 775, 800, 72);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '500 34px "Inter", sans-serif';
+        wrapText(ctx, 'Congela i dipoli dell’acqua e scopri il minimo di dispersione a 1310 nm sul nostro GitHub:', W / 2, 895, 780, 48);
+
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(150, 1065, W - 300, 108, 20); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText('github.com/SalvatorePrevete', W / 2, 1132);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 28px "Inter", sans-serif';
+        ctx.fillText('Link in bio · Stagione 1 Completata', W / 2, 1230);
+        ctx.restore();
+      }
+
+      // Watermark fisso
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+      ctx.font = '600 26px "JetBrains Mono", monospace';
+      ctx.fillText('Decodifica · by Sal&Dom  |  github.com/SalvatorePrevete', W / 2, H - 62);
+    }
+
+    function stopDirector() {
+      dir.running = false;
+      cancelAnimationFrame(dir.raf);
+      if (dir.recording && dir.recorder && dir.recorder.state !== 'inactive') dir.recorder.stop();
+      dir.recording = false;
+    }
+
+    function startDirector(recordMode) {
+      stopDirector();
+      dir.running = true;
+      dir.recording = recordMode;
+      dir.startPerf = performance.now();
+      dir.chunks = [];
+
+      if (recordMode) {
+        try {
+          const stream = $('directorCanvas').captureStream(60);
+          const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+          dir.recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+          dir.recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) dir.chunks.push(e.data); };
+          dir.recorder.onstop = () => {
+            if (!dir.chunks.length) return;
+            const blob = new Blob(dir.chunks, { type: mime || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'decodifica-ep08-dipoles-1310nm-9x16.webm';
+            a.click();
+            $('recStatus').textContent = '✓ Video scaricato (decodifica-ep08-dipoles-1310nm-9x16.webm)!';
+          };
+          dir.recorder.start();
+          $('recStatus').textContent = '⏺ Registrazione 9:16 in corso (0 / 60s)...';
+        } catch (err) {
+          dir.recording = false;
+          $('recStatus').textContent = 'Avvio anteprima (usa Chrome/Edge in locale per scaricare).';
+        }
+      } else {
+        $('recStatus').textContent = '▶ Anteprima Regia in riproduzione...';
+      }
+
+      function tick(now) {
+        if (!dir.running) return;
+        const sec = (now - dir.startPerf) / 1000;
+        drawDirectorFrame(Math.min(sec, TOTAL_DUR));
+        if (dir.recording) $('recStatus').textContent = `⏺ Registrazione 9:16: ${sec.toFixed(1)}s / ${TOTAL_DUR}s`;
+        if (sec >= TOTAL_DUR) {
+          stopDirector();
+          if (!recordMode) $('recStatus').textContent = '✓ Anteprima terminata.';
+          return;
+        }
+        dir.raf = requestAnimationFrame(tick);
+      }
+      dir.raf = requestAnimationFrame(tick);
+    }
+
+    $('openDirectorBtn').onclick = () => { $('directorModal').classList.add('open'); drawDirectorFrame(0); };
+    $('btnPreviewDir').onclick = () => startDirector(false);
+    $('btnRecordDir').onclick = () => startDirector(true);
+    $('btnStopDir').onclick = () => { stopDirector(); $('recStatus').textContent = '⏹ Regia fermata.'; };
+    $('btnCloseDir').onclick = () => { stopDirector(); $('directorModal').classList.remove('open'); };
+  </script>
+</body>
+</html>

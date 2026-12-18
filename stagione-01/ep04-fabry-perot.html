@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ep. 04 · Fabry-Perot Resonance Chamber | Decodifica by Sal&amp;Dom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --cyan: #00E5FF;
+      --blue: #3B82F6;
+      --coral: #FF5A5F;
+      --emerald: #10B981;
+      --violet: #8B5CF6;
+      --amber: #F59E0B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 14% 10%, rgba(0, 229, 255, 0.09), transparent 36%),
+        radial-gradient(circle at 86% 85%, rgba(139, 92, 246, 0.09), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 34px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 2.5vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(59, 130, 246, 0.28));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-director {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(59, 130, 246, 0.26));
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-director:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.6);
+      color: var(--cyan);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #070B13;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .mode-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chip-mode {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.10);
+      color: #6EE7B7;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-mode:hover, .chip-mode.active {
+      background: rgba(16, 185, 129, 0.28);
+      color: #fff;
+      border-color: #10B981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .chip-mode.anti {
+      border-color: rgba(255, 90, 95, 0.45);
+      background: rgba(255, 90, 95, 0.10);
+      color: #FDA4AF;
+    }
+
+    .chip-mode.anti:hover {
+      background: rgba(255, 90, 95, 0.28);
+      color: #fff;
+    }
+
+    .control { margin-bottom: 14px; }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .control-name { font-weight: 600; color: var(--text); }
+    .control-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #0B0F19;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
+      cursor: pointer;
+    }
+
+    .formula-box {
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.85), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 13px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .formula-line {
+      font-size: 13.8px;
+      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tok {
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tok.lit {
+      background: rgba(0, 229, 255, 0.24);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+      border: 1px solid rgba(0, 229, 255, 0.65);
+    }
+
+    .formula-status {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .formula-status strong { color: var(--text); }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* DIRECTOR 9:16 MODAL */
+    .director-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .director-modal.open { display: flex; }
+
+    .director-shell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      max-width: 980px;
+      width: 100%;
+    }
+
+    .phone-frame {
+      height: min(86vh, 760px);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.16);
+      background: #0B0F19;
+    }
+
+    #directorCanvas { width: 100%; height: 100%; display: block; }
+
+    .director-panel {
+      width: 350px;
+      max-width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .director-panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .scene-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+
+    .scene-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .scene-item.active {
+      color: #fff;
+      background: rgba(0, 229, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    .dir-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .dir-btn.primary { background: linear-gradient(135deg, #00E5FF, #3B82F6); color: #05101F; }
+    .dir-btn.rec { background: linear-gradient(135deg, #FF5A5F, #E11D48); color: #fff; }
+    .dir-btn.ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
+
+    .rec-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--cyan);
+      min-height: 18px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="eyebrow"><span class="dot"></span> Decodifica (by Sal&amp;Dom) · Stagione 01 · Optoelettronica · Ep. 04</div>
+        <h1>Fabry-Perot Resonance Chamber — Il Paradosso del 100%</h1>
+      </div>
+      <div class="actions">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn active" id="btnModeSym" type="button">Cavità &amp; Funzione di Airy</button>
+          <button class="mode-btn" id="btnModeAmp" type="button">Asimmetria &amp; Boost 400×</button>
+        </div>
+        <button class="btn-director" id="openDirectorBtn" type="button">🎬 Regia &amp; Esporta 9:16</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- COLONNA SINISTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="mainTitle">Cavità Risonante Fabry-Perot · Onda Stazionaria &amp; Trasparenza Indotta</div>
+            <span class="pill" id="mainBadge">✓ RISONANZA m = 4 · T = 100.0%</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mainCanvas" width="760" height="350"></canvas>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Trasmittanza T</div>
+              <div class="kpi-val" id="kpiT" style="color: var(--emerald);">100.0%</div>
+              <div class="kpi-sub" id="kpiTSub">Specchio singolo: 10.0%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Finesse ℱ</div>
+              <div class="kpi-val" id="kpiF" style="color: var(--cyan);">29.8</div>
+              <div class="kpi-sub" id="kpiFSub">Selettività ν_f / δν_m</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Picco Interno I_max</div>
+              <div class="kpi-val" id="kpiBoost" style="color: var(--amber);">38.0×</div>
+              <div class="kpi-sub" id="kpiBoostSub">Energia nei ventri / I_inc</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="chartTitle">Spettro di Trasmissione · Funzione di Airy T(ν) e Free Spectral Range</div>
+            <span class="pill" id="chartBadge">Confronto R attuale vs R = 0.40</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="chartCanvas" width="760" height="235"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLONNA DESTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Parametri della Cavità</div>
+            <span class="pill" id="ctrlPill">λ₀ = 500 nm · Aria (n=1)</span>
+          </div>
+
+          <div class="presets">
+            <button class="preset-btn" data-preset="paradox99" type="button">Paradosso R=99% (400×)</button>
+            <button class="preset-btn" data-preset="anti99" type="button">Antirisonanza (0%)</button>
+            <button class="preset-btn" data-preset="lowR" type="button">Bassa Finesse (R=0.40)</button>
+            <button class="preset-btn" data-preset="asym" type="button">Specchi Asimmetrici</button>
+          </div>
+
+          <!-- CONTROLLO LUNGHEZZA CAVITÀ L -->
+          <div class="control">
+            <div class="control-top">
+              <span class="control-name">Distanza tra gli specchi L</span>
+              <span class="control-val" id="valL">1000.0 nm (m = 4.00)</span>
+            </div>
+            <input type="range" id="slL" min="250" max="2100" step="0.5" value="1000" data-tok="L" />
+          </div>
+
+          <!-- CONTROLLO SIMMETRICO vs ASIMMETRICO -->
+          <div id="symControls">
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Riflettanza specchi M₁ = M₂ (R)</span>
+                <span class="control-val" id="valR">90.0%</span>
+              </div>
+              <input type="range" id="slR" min="0.20" max="0.99" step="0.01" value="0.90" data-tok="R" />
+            </div>
+          </div>
+
+          <div id="asymControls" class="hidden">
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Riflettanza specchio ingresso M₁ (R₁)</span>
+                <span class="control-val" id="valR1">95.0%</span>
+              </div>
+              <input type="range" id="slR1" min="0.20" max="0.99" step="0.01" value="0.95" data-tok="R1" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Riflettanza specchio uscita M₂ (R₂)</span>
+                <span class="control-val" id="valR2">70.0%</span>
+              </div>
+              <input type="range" id="slR2" min="0.20" max="0.99" step="0.01" value="0.70" data-tok="R2" />
+            </div>
+          </div>
+
+          <div class="control">
+            <div class="control-top">
+              <span class="control-name">Lunghezza d'onda incidente λ₀</span>
+              <span class="control-val" id="valLam">500 nm</span>
+            </div>
+            <input type="range" id="slLam" min="400" max="700" step="2" value="500" data-tok="lam" />
+          </div>
+
+          <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">Aggancia modo stazionario esatto (L = m · λ₀/2):</div>
+          <div class="mode-chips">
+            <button class="chip-mode" data-m="1" type="button">m=1</button>
+            <button class="chip-mode" data-m="2" type="button">m=2</button>
+            <button class="chip-mode" data-m="4" type="button">m=4</button>
+            <button class="chip-mode" data-m="8" type="button">m=8</button>
+            <button class="chip-mode anti" data-m="anti" type="button">✕ Antirisonanza</button>
+          </div>
+        </section>
+
+        <!-- FORMULA VIVA -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Formula Viva</div>
+            <span class="pill" id="formulaTag">Funzione di Airy</span>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-line">
+              <span>T = (1−</span>
+              <span class="tok" data-f="R">R=<b id="fR1">0.90</b></span>
+              <span>)² / [(1−R)² + 4R·sin²(2π</span>
+              <span class="tok" data-f="L">L=<b id="fL">1000</b></span>
+              <span>/</span>
+              <span class="tok" data-f="lam">λ₀=<b id="fLam">500</b></span>
+              <span>)]</span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span>ℱ = π√R/(1−R) = <b id="fFin" style="color:var(--cyan);">29.8</b></span>
+              <span>|</span>
+              <span>I_max ≈ <b id="fImax" style="color:var(--amber);">38.0×</b> I_inc</span>
+            </div>
+            <div class="formula-status" id="statusFP">
+              <strong>Trasparenza indotta alla risonanza:</strong> anche con due specchi quasi impenetrabili, in riflessione su M₁ le onde si cancellano (interferenza distruttiva) e tutta l'energia attraversa la cavità al 100%!
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span><strong>Decodifica (by Sal&amp;Dom)</strong> · "La realtà non è magia: è solo una formula che non hai ancora decodificato."</span>
+      <a href="https://github.com/SalvatorePrevete" target="_blank" rel="noopener">github.com/SalvatorePrevete ↗</a>
+    </footer>
+  </div>
+
+  <!-- MODAL REGIA & EXPORT 9:16 -->
+  <div class="director-modal" id="directorModal">
+    <div class="director-shell">
+      <div class="phone-frame">
+        <canvas id="directorCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="director-panel">
+        <div class="eyebrow"><span class="dot"></span> Regia Faceless 9:16 · 1080×1920 · 60fps</div>
+        <h2>Esporta Video Ep. 04 (60s)</h2>
+
+        <label class="toggle-row">
+          <span><strong>Insert Pulito</strong> (nasconde i sottotitoli per montaggio Notebook)</span>
+          <input type="checkbox" id="chkCleanInsert" />
+        </label>
+
+        <div class="scene-list" id="sceneList">
+          <div class="scene-item" data-sc="0"><span>1. Hook · Paradosso dei 2 muri 99%</span><span>0:00–0:10</span></div>
+          <div class="scene-item" data-sc="1"><span>2. Risonanza · Onda stazionaria m</span><span>0:10–0:24</span></div>
+          <div class="scene-item" data-sc="2"><span>3. Funzione di Airy &amp; Finesse ℱ</span><span>0:24–0:36</span></div>
+          <div class="scene-item" data-sc="3"><span>4. Twist · Amplificazione 400×</span><span>0:36–0:48</span></div>
+          <div class="scene-item" data-sc="4"><span>5. Frase-Marchio Decodifica</span><span>0:48–0:54</span></div>
+          <div class="scene-item" data-sc="5"><span>6. CTA · GitHub Lab</span><span>0:54–1:00</span></div>
+        </div>
+
+        <button class="dir-btn primary" id="btnPreviewDir" type="button">▶ Anteprima Regia (60s)</button>
+        <button class="dir-btn rec" id="btnRecordDir" type="button">⏺ Registra &amp; Scarica Video (.webm)</button>
+        <button class="dir-btn ghost" id="btnStopDir" type="button">⏹ Ferma</button>
+        <button class="dir-btn ghost" id="btnCloseDir" type="button">✕ Chiudi Regia</button>
+        <div class="rec-status" id="recStatus">Pronto. Premi "Registra" per scaricare il 9:16.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // MOTORE FISICO ESATTO: FABRY-PEROT (AIRY, FINESSE, ONDE STAZIONARIE I(z))
+    // =========================================================================
+    function calcFP(Lnm, lamNm, R1, R2) {
+      const kL = (2 * Math.PI * Lnm) / lamNm;
+      const s = Math.sin(kL);
+      const rEff = Math.sqrt(R1 * R2);
+      const num = (1 - R1) * (1 - R2);
+      const den = Math.pow(1 - rEff, 2) + 4 * rEff * s * s;
+      const T = Math.min(1, Math.max(0, num / den));
+      const Tmax = num / Math.pow(1 - rEff, 2);
+      const Rtot = 1 - T;
+      const finesse = (Math.PI * Math.sqrt(rEff)) / Math.max(1e-6, 1 - rEff);
+      const mCont = (2 * Lnm) / lamNm;
+      const mNear = Math.max(1, Math.round(mCont));
+      const boostMax = T * Math.pow(1 + Math.sqrt(R2), 2) / Math.max(1e-6, 1 - R2);
+      const boostMin = T * Math.pow(1 - Math.sqrt(R2), 2) / Math.max(1e-6, 1 - R2);
+      const fsrTHz = (2.998e8 / (2 * Lnm * 1e-9)) / 1e12;
+      return { kL, T, Tmax, Rtot, finesse, mCont, mNear, boostMax, boostMin, fsrTHz, rEff };
+    }
+
+    function wavelengthToRGB(wl) {
+      let r = 0, g = 0, b = 0;
+      if (wl >= 380 && wl < 440) { r = -(wl - 440) / 60; b = 1; }
+      else if (wl >= 440 && wl < 490) { g = (wl - 440) / 50; b = 1; }
+      else if (wl >= 490 && wl < 510) { g = 1; b = -(wl - 510) / 20; }
+      else if (wl >= 510 && wl < 580) { r = (wl - 510) / 70; g = 1; }
+      else if (wl >= 580 && wl < 645) { r = 1; g = -(wl - 645) / 65; }
+      else if (wl >= 645 && wl <= 750) { r = 1; }
+      return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+    }
+
+    // =========================================================================
+    // STATO APPLICAZIONE
+    // =========================================================================
+    const state = {
+      mode: 'SYM', // 'SYM' | 'AMP'
+      L: 1000.0,
+      lam: 500,
+      R: 0.90,
+      R1: 0.95,
+      R2: 0.70,
+      litTimer: null,
+      t: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function activeR(cfg) {
+      return cfg.mode === 'SYM' ? [cfg.R, cfg.R] : [cfg.R1, cfg.R2];
+    }
+
+    function highlightToken(tok) {
+      document.querySelectorAll('.tok').forEach(el => el.classList.toggle('lit', el.dataset.f === tok));
+      clearTimeout(state.litTimer);
+      state.litTimer = setTimeout(() => {
+        document.querySelectorAll('.tok').forEach(el => el.classList.remove('lit'));
+      }, 1400);
+    }
+
+    function syncUI() {
+      const isSym = state.mode === 'SYM';
+      $('btnModeSym').classList.toggle('active', isSym);
+      $('btnModeAmp').classList.toggle('active', !isSym);
+      $('symControls').classList.toggle('hidden', !isSym);
+      $('asymControls').classList.toggle('hidden', isSym);
+
+      $('slL').value = state.L;
+      $('slR').value = state.R;
+      $('slR1').value = state.R1;
+      $('slR2').value = state.R2;
+      $('slLam').value = state.lam;
+
+      const [r1, r2] = activeR(state);
+      const fp = calcFP(state.L, state.lam, r1, r2);
+
+      $('valL').textContent = `${state.L.toFixed(1)} nm (m = ${fp.mCont.toFixed(2)})`;
+      $('valR').textContent = `${(state.R * 100).toFixed(0)}%`;
+      $('valR1').textContent = `${(state.R1 * 100).toFixed(0)}%`;
+      $('valR2').textContent = `${(state.R2 * 100).toFixed(0)}%`;
+      $('valLam').textContent = `${state.lam} nm`;
+      $('ctrlPill').textContent = `λ₀ = ${state.lam} nm · FSR = ${fp.fsrTHz.toFixed(0)} THz`;
+
+      $('kpiT').textContent = `${(fp.T * 100).toFixed(1)}%`;
+      $('kpiT').style.color = fp.T > 0.85 ? 'var(--emerald)' : (fp.T < 0.08 ? 'var(--coral)' : 'var(--amber)');
+      $('kpiTSub').textContent = isSym
+        ? `1 solo specchio passa ${((1 - r1) * 100).toFixed(0)}%`
+        : `T_max asimmetrica = ${(fp.Tmax * 100).toFixed(1)}%`;
+
+      $('kpiF').textContent = fp.finesse.toFixed(1);
+      $('kpiFSub').textContent = `FWHM = ${(fp.fsrTHz / fp.finesse).toFixed(1)} THz`;
+
+      $('kpiBoost').textContent = `${fp.boostMax.toFixed(1)}×`;
+      $('kpiBoost').style.color = fp.boostMax > 50 ? 'var(--amber)' : 'var(--cyan)';
+      $('kpiBoostSub').textContent = `Picco nei ventri (4/(1−R₂))`;
+
+      if (fp.T > 0.96) {
+        $('mainBadge').textContent = `✓ RISONANZA m = ${fp.mNear} · T = 100%`;
+      } else if (Math.abs(fp.mCont - fp.mNear) < 0.03 && !isSym) {
+        $('mainBadge').textContent = `RISONANZA ASIMMETRICA · T = ${(fp.T * 100).toFixed(1)}%`;
+      } else if (fp.T < 0.05) {
+        $('mainBadge').textContent = `✕ ANTIRISONANZA · BLOCCATA (${(fp.T * 100).toFixed(1)}%)`;
+      } else {
+        $('mainBadge').textContent = `FUORI PICCO · T = ${(fp.T * 100).toFixed(1)}%`;
+      }
+
+      if (isSym) {
+        $('mainTitle').textContent = 'Cavità Risonante Fabry-Perot · Onda Stazionaria & Trasparenza Indotta';
+        $('chartTitle').textContent = 'Spettro di Trasmissione · Funzione di Airy T(ν) e Free Spectral Range';
+        $('chartBadge').textContent = `R = ${(r1 * 100).toFixed(0)}% vs R = 40%`;
+        $('formulaTag').textContent = 'Funzione di Airy';
+      } else {
+        $('mainTitle').textContent = 'Cavità Asimmetrica (R₁ ≠ R₂) & Profilo Intensità Interna I(z)';
+        $('chartTitle').textContent = 'Amplificazione Interna nei Ventri · I(z) / I_inc lungo la cavità';
+        $('chartBadge').textContent = `Picco = ${fp.boostMax.toFixed(1)}× I_inc`;
+        $('formulaTag').textContent = 'Asimmetria & Boost';
+      }
+
+      $('fR1').textContent = isSym ? r1.toFixed(2) : `√(${r1.toFixed(2)}·${r2.toFixed(2)})`;
+      $('fL').textContent = state.L.toFixed(0);
+      $('fLam').textContent = state.lam;
+      $('fFin').textContent = fp.finesse.toFixed(1);
+      $('fImax').textContent = `${fp.boostMax.toFixed(1)}×`;
+
+      if (isSym && fp.T > 0.96 && r1 >= 0.95) {
+        $('statusFP').innerHTML = `<strong>Paradosso attivo (R = ${(r1*100).toFixed(0)}%):</strong> ciascuno specchio lascerebbe passare solo l'<b>${((1-r1)*100).toFixed(0)}%</b>, ma alla risonanza le onde riflesse su M₁ si cancellano e passa il <b>100%</b>, mentre dentro i ventri l'intensità esplode a <b>${fp.boostMax.toFixed(0)}×</b>!`;
+      } else if (!isSym && Math.abs(r1 - r2) > 0.03) {
+        $('statusFP').innerHTML = `<strong>Specchi asimmetrici (R₁ ≠ R₂):</strong> il picco massimo scende a <b>${(fp.Tmax*100).toFixed(1)}%</b> — la trasparenza perfetta al 100% esiste solo se M₁ e M₂ hanno la stessa riflettanza!`;
+      } else if (fp.T < 0.05) {
+        $('statusFP').innerHTML = `<strong>Antirisonanza (filtro ottico):</strong> il ritardo di andata e ritorno è un multiplo dispari di π. L'energia non riesce ad accumularsi in cavità e rimbalza indietro quasi al 100%.`;
+      } else {
+        $('statusFP').innerHTML = `<strong>Risonatore selettivo:</strong> alza R verso il 99% per stringere i picchi di Airy (alta Finesse ℱ) e amplificare l'intensità stazionaria dentro la cavità.`;
+      }
+
+      if (isSym) drawAiryChart($('chartCanvas'), state);
+      else drawInternalIntensityChart($('chartCanvas'), state);
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA PRINCIPALE: CAVITÀ FABRY-PEROT + ONDA STAZIONARIA LIVE
+    // =========================================================================
+    function drawCavityScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      // Griglia sottile
+      ctx.strokeStyle = 'rgba(148,163,184,0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 38) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 38) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      const [r1, r2] = activeR(cfg);
+      const fp = calcFP(cfg.L, cfg.lam, r1, r2);
+      const [lr, lg, lb] = wavelengthToRGB(cfg.lam);
+      const beamCol = `rgb(${lr},${lg},${lb})`;
+
+      // Geometria specchi M1 e M2 (larghezza cavità varia leggermente con L)
+      const cavW = Math.round(210 + ((cfg.L - 250) / 1850) * 185);
+      const m1X = Math.round(W * 0.50 - cavW / 2);
+      const m2X = m1X + cavW;
+      const mTop = 58, mBot = H - 52;
+      const cy = (mTop + mBot) * 0.50;
+
+      // Alone energetico dentro la cavità proporzionale al boost (scala log per visibilità fluida)
+      const energyVis = Math.min(1, Math.log10(1 + fp.boostMax) / 2.65);
+      if (energyVis > 0.04) {
+        const cavG = ctx.createLinearGradient(m1X, 0, m2X, 0);
+        cavG.addColorStop(0, `rgba(${lr},${lg},${lb}, ${energyVis * 0.16})`);
+        cavG.addColorStop(0.5, `rgba(0, 229, 255, ${energyVis * 0.28})`);
+        cavG.addColorStop(1, `rgba(${lr},${lg},${lb}, ${energyVis * 0.16})`);
+        ctx.fillStyle = cavG;
+        ctx.fillRect(m1X, mTop, cavW, mBot - mTop);
+      }
+
+      // Helper onda
+      function drawWave(x1, x2, y0, amp, freq, phase, color, lw = 2.6, glow = false) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 12; }
+        ctx.beginPath();
+        const dir = x2 >= x1 ? 1 : -1;
+        const dist = Math.abs(x2 - x1);
+        for (let s = 0; s <= dist; s += 3) {
+          const x = x1 + dir * s;
+          const y = y0 + Math.sin(s * freq - phase) * amp;
+          if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const spd = time * 4.8;
+      const kVis = 0.085;
+
+      // 1. Fascio Incidente (sinistra -> M1)
+      drawWave(18, m1X - 8, cy - 36, 17, kVis, spd, beamCol, 3, true);
+      ctx.fillStyle = beamCol;
+      ctx.font = '600 11.5px "Inter", sans-serif';
+      ctx.fillText('Luce incidente (100%) →', 16, cy - 64);
+
+      // 2. Fascio Riflesso totale verso sinistra (sparisce al 100% di trasparenza!)
+      const ampRef = 17 * Math.sqrt(fp.Rtot);
+      if (fp.Rtot > 0.004) {
+        drawWave(m1X - 8, 18, cy + 44, ampRef, kVis, spd, '#FF5A5F', 2.8, true);
+      } else {
+        ctx.save();
+        ctx.setLineDash([4, 5]);
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(18, cy + 44); ctx.lineTo(m1X - 10, cy + 44); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = fp.Rtot < 0.02 ? '#10B981' : '#FF5A5F';
+      ctx.font = '700 11.5px "JetBrains Mono", monospace';
+      ctx.fillText(fp.Rtot < 0.02 ? '← RIFLESSA: 0.0% (Cancellata!)' : `← RIFLESSA: ${(fp.Rtot * 100).toFixed(1)}%`, 16, cy + 78);
+
+      // 3. Onda Stazionaria Interna (tra M1 e M2)
+      const halfCycles = Math.max(0.5, fp.mCont);
+      const maxAmpStand = Math.min(82, 16 + energyVis * 68);
+      const envOsc = Math.cos(time * 5.2);
+
+      // Inviluppo stazionario ± (mostra chiaramente nodi e antinodi!)
+      ctx.save();
+      ctx.strokeStyle = `rgba(0, 229, 255, ${0.22 + energyVis * 0.45})`;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 4]);
+      for (const sgn of [-1, 1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const u = i / 140;
+          const px = m1X + 8 + u * (cavW - 16);
+          const env = Math.abs(Math.sin(u * halfCycles * Math.PI));
+          const py = cy + sgn * env * maxAmpStand;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Onda stazionaria animata
+      ctx.save();
+      ctx.strokeStyle = fp.T > 0.7 ? '#00E5FF' : '#F59E0B';
+      ctx.lineWidth = 2.6 + energyVis * 2.0;
+      ctx.shadowColor = fp.T > 0.7 ? '#00E5FF' : '#F59E0B';
+      ctx.shadowBlur = 10 + energyVis * 16;
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const u = i / 160;
+        const px = m1X + 8 + u * (cavW - 16);
+        const yStand = Math.sin(u * halfCycles * Math.PI) * maxAmpStand * envOsc;
+        if (i === 0) ctx.moveTo(px, cy + yStand); else ctx.lineTo(px, cy + yStand);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Etichetta amplificazione interna
+      ctx.textAlign = 'center';
+      ctx.fillStyle = fp.boostMax > 50 ? '#FCD34D' : '#67E8F9';
+      ctx.font = '700 13px "JetBrains Mono", monospace';
+      ctx.fillText(`INTERNO: ${fp.boostMax.toFixed(1)}× I_inc  (${fp.mCont.toFixed(2)}·λ₀/2)`, (m1X + m2X) / 2, mTop - 16);
+
+      // 4. Fascio Trasmesso (M2 -> destra)
+      const ampT = 17 * Math.sqrt(fp.T);
+      if (fp.T > 0.005) {
+        drawWave(m2X + 8, W - 18, cy, ampT, kVis, spd, '#10B981', 3.2, fp.T > 0.5);
+      } else {
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+        ctx.beginPath(); ctx.moveTo(m2X + 10, cy); ctx.lineTo(W - 18, cy); ctx.stroke();
+      }
+      ctx.textAlign = 'left';
+      ctx.fillStyle = fp.T > 0.5 ? '#10B981' : '#94A3B8';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText(`TRASMESSA: ${(fp.T * 100).toFixed(1)}% →`, m2X + 14, cy - 30);
+
+      // 5. Disegno Specchi M1 e M2 (spessore visivo / luminosità proporzionali a R)
+      function drawMirror(mx, rVal, label) {
+        const mw = 12;
+        const mg = ctx.createLinearGradient(mx - mw/2, mTop, mx + mw/2, mBot);
+        mg.addColorStop(0, `rgba(226, 232, 240, ${0.4 + rVal * 0.55})`);
+        mg.addColorStop(0.5, `rgba(0, 229, 255, ${0.35 + rVal * 0.65})`);
+        mg.addColorStop(1, `rgba(148, 163, 184, ${0.4 + rVal * 0.55})`);
+        ctx.fillStyle = mg;
+        ctx.fillRect(mx - mw/2, mTop, mw, mBot - mTop);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(mx - mw/2, mTop, mw, mBot - mTop);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillText(`${label} (${(rVal * 100).toFixed(0)}%)`, mx, mBot + 24);
+      }
+
+      drawMirror(m1X, r1, 'M₁');
+      drawMirror(m2X, r2, 'M₂');
+
+      // Quota L sotto la cavità
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(m1X + 10, mBot + 20); ctx.lineTo(m2X - 10, mBot + 20); ctx.stroke();
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '600 12px "JetBrains Mono", monospace';
+      ctx.fillText(`L = ${cfg.L.toFixed(1)} nm`, (m1X + m2X) / 2, mBot + 38);
+      ctx.textAlign = 'left';
+    }
+
+    // =========================================================================
+    // GRAFICO 1: FUNZIONE DI AIRY T(ν) CON SAMPLING ESATTO SUI PICCHI
+    // =========================================================================
+    function drawAiryChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 48, r: 22, t: 22, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const [r1, r2] = activeR(cfg);
+      const fp = calcFP(cfg.L, cfg.lam, r1, r2);
+      const rEff = fp.rEff;
+
+      // Mostra finestra di 3 Free Spectral Range centrata intorno al modo più vicino
+      const mCenter = Math.max(1, Math.round(fp.mCont));
+      const mMin = mCenter - 1.5;
+      const mMax = mCenter + 1.5;
+      const xOf = (m) => pad.l + ((m - mMin) / (mMax - mMin)) * pw;
+      const yOf = (val) => pad.t + ph * (1 - val);
+
+      // Griglia Y
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let p = 0; p <= 100; p += 25) {
+        const y = yOf(p / 100);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`${p}%`, 8, y + 4);
+      }
+
+      // Curva di confronto tratteggiata a bassa riflettanza (R = 0.40, come Fig 2.1 PDF!)
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 300; i++) {
+        const m = mMin + (i / 300) * (mMax - mMin);
+        const s = Math.sin(m * Math.PI);
+        const Tlow = 0.36 / (0.36 + 1.6 * s * s);
+        const x = xOf(m), y = yOf(Tlow);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Costruisci array ordinato di punti m includendo i picchi esatti e il punto corrente (zero aliasing!)
+      const pts = [];
+      const N = 420;
+      for (let i = 0; i <= N; i++) pts.push(mMin + (i / N) * (mMax - mMin));
+      for (let mi = Math.ceil(mMin); mi <= Math.floor(mMax); mi++) {
+        pts.push(mi - 0.002, mi - 0.0005, mi, mi + 0.0005, mi + 0.002);
+      }
+      pts.push(fp.mCont);
+      pts.sort((a, b) => a - b);
+
+      // Curva Airy attuale (Ciano glow)
+      ctx.save();
+      ctx.beginPath();
+      let first = true;
+      for (const m of pts) {
+        const s = Math.sin(m * Math.PI);
+        const T = ((1 - r1) * (1 - r2)) / (Math.pow(1 - rEff, 2) + 4 * rEff * s * s);
+        const x = xOf(m), y = yOf(T);
+        if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#00E5FF';
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.lineTo(pad.l + pw, pad.t + ph);
+      ctx.lineTo(pad.l, pad.t + ph);
+      ctx.closePath();
+      const fg = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
+      fg.addColorStop(0, 'rgba(0, 229, 255, 0.26)');
+      fg.addColorStop(1, 'rgba(0, 229, 255, 0.01)');
+      ctx.fillStyle = fg;
+      ctx.fill();
+      ctx.restore();
+
+      // Etichette modi ν_{m-1}, ν_m, ν_{m+1} e freccia FSR
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#CBD5E1';
+      for (let mi = Math.ceil(mMin); mi <= Math.floor(mMax); mi++) {
+        const xm = xOf(mi);
+        ctx.fillText(`ν_${mi}`, xm, pad.t + ph + 22);
+      }
+
+      // Freccia FSR tra mCenter e mCenter+1
+      const xa = xOf(mCenter), xb = xOf(mCenter + 1);
+      if (xb <= pad.l + pw) {
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(xa, pad.t + 16); ctx.lineTo(xb, pad.t + 16); ctx.stroke();
+        ctx.fillStyle = '#FCD34D';
+        ctx.fillText(`FSR ν_f = c/2L (${fp.fsrTHz.toFixed(0)} THz)`, (xa + xb) / 2, pad.t + 12);
+      }
+
+      // Cursore posizione corrente
+      const xCur = xOf(fp.mCont);
+      const yCur = yOf(fp.T);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(xCur, pad.t); ctx.lineTo(xCur, pad.t + ph); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(xCur, yCur, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2.5; ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#00E5FF'; ctx.fillText(`— R = ${(rEff * 100).toFixed(0)}% (ℱ=${fp.finesse.toFixed(1)})`, pad.l + 10, pad.t + 20);
+      ctx.fillStyle = '#94A3B8'; ctx.fillText('--- Rif. R = 40%', pad.l + 10, pad.t + 36);
+    }
+
+    // =========================================================================
+    // GRAFICO 2: PROFILO INTENSITÀ STAZIONARIA INTERNA I(z) / I_inc
+    // =========================================================================
+    function drawInternalIntensityChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 56, r: 22, t: 24, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const [r1, r2] = activeR(cfg);
+      const fp = calcFP(cfg.L, cfg.lam, r1, r2);
+      const yMax = Math.max(5, Math.ceil(fp.boostMax * 1.15));
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let i = 0; i <= 4; i++) {
+        const val = (yMax * i) / 4;
+        const y = pad.t + ph * (1 - i / 4);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`${val.toFixed(0)}×`, 6, y + 4);
+      }
+
+      // Linea riferimento I_inc = 1×
+      const y1 = pad.t + ph * (1 - 1 / yMax);
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+      ctx.beginPath(); ctx.moveTo(pad.l, y1); ctx.lineTo(pad.l + pw, y1); ctx.stroke();
+      ctx.restore();
+
+      // Curva I(z) / I_inc (Eq. 2.17 PDF!)
+      ctx.save();
+      ctx.beginPath();
+      const k = (2 * Math.PI) / cfg.lam;
+      for (let i = 0; i <= 260; i++) {
+        const u = i / 260;
+        const z = u * cfg.L;
+        const Irel = fp.T * (1 + r2 - 2 * Math.sqrt(r2) * Math.cos(2 * k * (cfg.L - z))) / Math.max(1e-6, 1 - r2);
+        const x = pad.l + u * pw;
+        const y = pad.t + ph * (1 - Math.min(yMax, Irel) / yMax);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#F59E0B';
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.lineTo(pad.l + pw, pad.t + ph);
+      ctx.lineTo(pad.l, pad.t + ph);
+      ctx.closePath();
+      const fg = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
+      fg.addColorStop(0, 'rgba(245, 158, 11, 0.30)');
+      fg.addColorStop(1, 'rgba(245, 158, 11, 0.02)');
+      ctx.fillStyle = fg;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillText('z = 0 (Specchio M₁)', pad.l, pad.t + ph + 22);
+      ctx.textAlign = 'right';
+      ctx.fillText(`z = L (${cfg.L.toFixed(0)} nm, M₂)`, pad.l + pw, pad.t + ph + 22);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FCD34D';
+      ctx.fillText(`Antinodi: fino a ${fp.boostMax.toFixed(1)}× I_inc`, pad.l + 10, pad.t + 16);
+    }
+
+    // =========================================================================
+    // EVENTI UI
+    // =========================================================================
+    $('btnModeSym').onclick = () => { state.mode = 'SYM'; syncUI(); };
+    $('btnModeAmp').onclick = () => { state.mode = 'AMP'; syncUI(); };
+
+    ['slL', 'slR', 'slR1', 'slR2', 'slLam'].forEach(id => {
+      $(id).addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (id === 'slL') state.L = v;
+        if (id === 'slR') state.R = v;
+        if (id === 'slR1') state.R1 = v;
+        if (id === 'slR2') state.R2 = v;
+        if (id === 'slLam') state.lam = v;
+        highlightToken(e.target.dataset.tok === 'R1' || e.target.dataset.tok === 'R2' ? 'R' : e.target.dataset.tok);
+        syncUI();
+      });
+    });
+
+    document.querySelectorAll('.chip-mode').forEach(btn => {
+      btn.onclick = () => {
+        const m = btn.dataset.m;
+        if (m === 'anti') {
+          const nearM = Math.max(1, Math.round((2 * state.L) / state.lam));
+          state.L = (nearM + 0.5) * (state.lam / 2);
+        } else {
+          state.L = parseInt(m, 10) * (state.lam / 2);
+        }
+        highlightToken('L');
+        syncUI();
+      };
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        const p = btn.dataset.preset;
+        if (p === 'paradox99') { state.mode = 'SYM'; state.lam = 500; state.L = 1000; state.R = 0.99; }
+        if (p === 'anti99') { state.mode = 'SYM'; state.lam = 500; state.L = 1125; state.R = 0.99; }
+        if (p === 'lowR') { state.mode = 'SYM'; state.lam = 500; state.L = 1000; state.R = 0.40; }
+        if (p === 'asym') { state.mode = 'AMP'; state.lam = 500; state.L = 1000; state.R1 = 0.95; state.R2 = 0.70; }
+        syncUI();
+      };
+    });
+
+    function mainLoop() {
+      state.t += 0.016;
+      drawCavityScene($('mainCanvas'), state, state.t);
+      requestAnimationFrame(mainLoop);
+    }
+    syncUI();
+    mainLoop();
+
+    // =========================================================================
+    // MOTORE REGIA & EXPORT VIDEO 9:16 (1080×1920 · 60 SECONDI · 60 FPS)
+    // =========================================================================
+    const TOTAL_DUR = 60.0;
+    const dir = { running: false, recording: false, startPerf: 0, raf: null, recorder: null, chunks: [] };
+    const offMain = document.createElement('canvas'); offMain.width = 960; offMain.height = 460;
+    const offChart = document.createElement('canvas'); offChart.width = 960; offChart.height = 310;
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeOut = (x) => { const t = clamp01(x); return 1 - Math.pow(1 - t, 3); };
+    const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+
+    function wrapText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(' ');
+      let line = '', yy = y;
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lineH; }
+        else line = test;
+      }
+      if (line) ctx.fillText(line, x, yy);
+    }
+
+    function drawDirectorFrame(sec) {
+      const cv = $('directorCanvas');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      const cleanInsert = $('chkCleanInsert').checked;
+
+      const bg = ctx.createRadialGradient(W*0.2, H*0.14, 40, W*0.5, H*0.5, H*0.85);
+      bg.addColorStop(0, '#0F2440');
+      bg.addColorStop(0.55, '#0B0F19');
+      bg.addColorStop(1, '#06080F');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('● DECODIFICA · EP. 04 · OPTOELETTRONICA', 60, 86);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(60, 108, W - 120, 6);
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillRect(60, 108, (W - 120) * clamp01(sec / TOTAL_DUR), 6);
+
+      let scIdx = 0;
+      if (sec < 10) scIdx = 0;
+      else if (sec < 24) scIdx = 1;
+      else if (sec < 36) scIdx = 2;
+      else if (sec < 48) scIdx = 3;
+      else if (sec < 54) scIdx = 4;
+      else scIdx = 5;
+      document.querySelectorAll('.scene-item').forEach((el, i) => el.classList.toggle('active', i === scIdx));
+
+      let simCfg = { mode: 'SYM', L: 1125, lam: 500, R: 0.99, R1: 0.99, R2: 0.99 };
+      let headline = '', subline = '', formulaTxt = '', formulaLit = '';
+
+      if (sec < 10) {
+        // SCENA 1: HOOK PARADOSSO 99% -> 100%
+        const p = easeOut((sec - 4.2) / 3.8);
+        simCfg.R = 0.95;
+        simCfg.L = lerp(1125, 1000, p);
+        const fp = calcFP(simCfg.L, 500, simCfg.R, simCfg.R);
+        headline = 'DUE SPECCHI AL 99% DIVENTANO TRASPARENTI AL 100%';
+        subline = 'Un solo specchio blocca il 99% della luce. Mettine due uno davanti all’altro… e alla risonanza passa TUTTO!';
+        formulaTxt = `R = 95%  →  T = ${(fp.T * 100).toFixed(1)}%`;
+        formulaLit = fp.T > 0.9 ? 'Paradosso Fabry-Perot: riflessione cancellata!' : 'Fuori risonanza: la luce rimbalza indietro';
+      } else if (sec < 24) {
+        // SCENA 2: RISONANZA & ONDE STAZIONARIE (m = 1, 2, 4)
+        simCfg.R = 0.85;
+        if (sec < 14.5) simCfg.L = 250;
+        else if (sec < 19.0) simCfg.L = 500;
+        else simCfg.L = 1000;
+        const mNow = Math.round(2 * simCfg.L / 500);
+        headline = 'SOLO LE FREQUENZE “GIUSTE” PASSANO';
+        subline = 'La distanza L deve contenere un numero intero di mezze lunghezze d’onda: nascono i modi stazionari m.';
+        formulaTxt = `L = m · (λ₀/2)   ⇒   m = ${mNow} antinodi`;
+        formulaLit = `L = ${simCfg.L} nm · In riflessione su M₁ interferenza distruttiva (T=100%)`;
+      } else if (sec < 36) {
+        // SCENA 3: FUNZIONE DI AIRY & FINESSE
+        const p = easeOut((sec - 25.0) / 8.5);
+        simCfg.L = 1000;
+        simCfg.R = lerp(0.40, 0.96, p);
+        const fp = calcFP(1000, 500, simCfg.R, simCfg.R);
+        headline = 'LA FINESSE: UN FILTRO OTTICO ULTRA-STRETTO';
+        subline = 'Più alzi R, più i picchi della Funzione di Airy diventano aghi affilati: passa un solo colore alla volta.';
+        formulaTxt = `T = (1−R)² / [(1−R)² + 4R·sin²(kL)]`;
+        formulaLit = `R = ${(simCfg.R * 100).toFixed(0)}%  ⇒  Finesse ℱ = π√R/(1−R) = ${fp.finesse.toFixed(1)}`;
+      } else if (sec < 48) {
+        // SCENA 4: TWIST AMPLIFICAZIONE 400× NEI VENTRI
+        simCfg.mode = 'AMP';
+        const p = easeOut((sec - 36.8) / 8.0);
+        simCfg.L = 1000;
+        simCfg.R1 = lerp(0.80, 0.99, p);
+        simCfg.R2 = simCfg.R1;
+        const fp = calcFP(1000, 500, simCfg.R1, simCfg.R2);
+        headline = 'COLPO DI SCENA: ENERGIA AMPLIFICATA 400 VOLTE!';
+        subline = 'Con specchi al 99%, i fotoni rimbalzano centinaia di volte prima di uscire: nei ventri l’intensità tocca 400×!';
+        formulaTxt = `I_max ≈ [ 4 / (1 − R) ] · I_inc = ${fp.boostMax.toFixed(0)}×`;
+        formulaLit = `R = ${(simCfg.R1 * 100).toFixed(0)}% · Il cuore dei laser e dei bracci di VIRGO!`;
+      }
+
+      if (sec < 48) {
+        if (!cleanInsert) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 47px "Space Grotesk", sans-serif';
+          ctx.textAlign = 'left';
+          wrapText(ctx, headline, 60, 200, W - 120, 55);
+        }
+
+        const topY = cleanInsert ? 210 : 325;
+        drawCavityScene(offMain, simCfg, sec * 1.45);
+        if (simCfg.mode === 'SYM') drawAiryChart(offChart, simCfg);
+        else drawInternalIntensityChart(offChart, simCfg);
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(0,229,255,0.38)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, topY, 960, 460, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offMain, 60, topY);
+        ctx.restore();
+
+        const chartY = topY + 495;
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, chartY, 960, 310, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offChart, 60, chartY);
+        ctx.restore();
+
+        const formY = chartY + 345;
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.90)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(60, formY, 960, 195, 22); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('FORMULA VIVA', 94, formY + 46);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText(formulaTxt, 94, formY + 106);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 25px "Inter", sans-serif';
+        ctx.fillText(formulaLit, 94, formY + 158);
+
+        if (!cleanInsert) {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(60, 1405, 960, 260, 22); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 37px "Inter", sans-serif';
+          wrapText(ctx, subline, 96, 1478, 888, 52);
+        }
+      } else if (sec < 54) {
+        // SCENA 5: FRASE-MARCHIO UFFICIALE
+        const p = easeOut((sec - 48) / 1.4);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let x = 60; x <= W - 60; x += 8) {
+          const y = 700 + Math.sin(x * 0.015 - sec * 3.2) * 44;
+          if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText('DECODIFICA · BY SAL&DOM', W / 2, 790);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 62px "Space Grotesk", sans-serif';
+        wrapText(ctx, '“La realtà non è magia:', W / 2, 910, 920, 78);
+        ctx.fillStyle = '#00E5FF';
+        wrapText(ctx, 'è solo una formula che non hai ancora decodificato.”', W / 2, 1005, 920, 78);
+        ctx.restore();
+      } else {
+        // SCENA 6: CTA GITHUB
+        const p = easeOut((sec - 54) / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = 'rgba(17, 24, 39, 0.9)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(90, 560, W - 180, 720, 34); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = '700 28px "JetBrains Mono", monospace';
+        ctx.fillText('LAB INTERATTIVO GRATUITO', W / 2, 665);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 58px "Space Grotesk", sans-serif';
+        wrapText(ctx, 'Tocca con mano la formula', W / 2, 775, 800, 72);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '500 34px "Inter", sans-serif';
+        wrapText(ctx, 'Accendi la risonanza, testa il paradosso del 100% e spingi la cavità a 400× sul nostro GitHub:', W / 2, 895, 780, 48);
+
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(150, 1065, W - 300, 108, 20); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText('github.com/SalvatorePrevete', W / 2, 1132);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 28px "Inter", sans-serif';
+        ctx.fillText('Link in bio · Salva per il ripasso', W / 2, 1230);
+        ctx.restore();
+      }
+
+      // Watermark fisso
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+      ctx.font = '600 26px "JetBrains Mono", monospace';
+      ctx.fillText('Decodifica · by Sal&Dom  |  github.com/SalvatorePrevete', W / 2, H - 62);
+    }
+
+    function stopDirector() {
+      dir.running = false;
+      cancelAnimationFrame(dir.raf);
+      if (dir.recording && dir.recorder && dir.recorder.state !== 'inactive') dir.recorder.stop();
+      dir.recording = false;
+    }
+
+    function startDirector(recordMode) {
+      stopDirector();
+      dir.running = true;
+      dir.recording = recordMode;
+      dir.startPerf = performance.now();
+      dir.chunks = [];
+
+      if (recordMode) {
+        try {
+          const stream = $('directorCanvas').captureStream(60);
+          const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+          dir.recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+          dir.recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) dir.chunks.push(e.data); };
+          dir.recorder.onstop = () => {
+            if (!dir.chunks.length) return;
+            const blob = new Blob(dir.chunks, { type: mime || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'decodifica-ep04-fabry-perot-9x16.webm';
+            a.click();
+            $('recStatus').textContent = '✓ Video scaricato (decodifica-ep04-fabry-perot-9x16.webm)!';
+          };
+          dir.recorder.start();
+          $('recStatus').textContent = '⏺ Registrazione 9:16 in corso (0 / 60s)...';
+        } catch (err) {
+          dir.recording = false;
+          $('recStatus').textContent = 'Avvio anteprima (usa Chrome/Edge in locale per scaricare).';
+        }
+      } else {
+        $('recStatus').textContent = '▶ Anteprima Regia in riproduzione...';
+      }
+
+      function tick(now) {
+        if (!dir.running) return;
+        const sec = (now - dir.startPerf) / 1000;
+        drawDirectorFrame(Math.min(sec, TOTAL_DUR));
+        if (dir.recording) $('recStatus').textContent = `⏺ Registrazione 9:16: ${sec.toFixed(1)}s / ${TOTAL_DUR}s`;
+        if (sec >= TOTAL_DUR) {
+          stopDirector();
+          if (!recordMode) $('recStatus').textContent = '✓ Anteprima terminata.';
+          return;
+        }
+        dir.raf = requestAnimationFrame(tick);
+      }
+      dir.raf = requestAnimationFrame(tick);
+    }
+
+    $('openDirectorBtn').onclick = () => { $('directorModal').classList.add('open'); drawDirectorFrame(0); };
+    $('btnPreviewDir').onclick = () => startDirector(false);
+    $('btnRecordDir').onclick = () => startDirector(true);
+    $('btnStopDir').onclick = () => { stopDirector(); $('recStatus').textContent = '⏹ Regia fermata.'; };
+    $('btnCloseDir').onclick = () => { stopDirector(); $('directorModal').classList.remove('open'); };
+  </script>
+</body>
+</html>

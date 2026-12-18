@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ep. 06 · Mach-Zehnder &amp; Faraday Chip | Decodifica by Sal&amp;Dom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --cyan: #00E5FF;
+      --blue: #3B82F6;
+      --coral: #FF5A5F;
+      --emerald: #10B981;
+      --violet: #8B5CF6;
+      --amber: #F59E0B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 84%, rgba(16, 185, 129, 0.10), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 34px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 2.5vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(16, 185, 129, 0.28));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-director {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(59, 130, 246, 0.26));
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-director:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.6);
+      color: var(--cyan);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #070B13;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.10);
+    }
+
+    .control { margin-bottom: 14px; }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .control-name { font-weight: 600; color: var(--text); }
+    .control-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #0B0F19;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
+      cursor: pointer;
+    }
+
+    .inline-tools { display: flex; gap: 8px; margin-top: 8px; }
+
+    .mini-btn {
+      flex: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover { background: rgba(0, 229, 255, 0.18); }
+    .mini-btn.active {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: var(--emerald);
+      color: #6EE7B7;
+    }
+
+    .formula-box {
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.85), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 13px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .formula-line {
+      font-size: 13.8px;
+      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tok {
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tok.lit {
+      background: rgba(0, 229, 255, 0.24);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+      border: 1px solid rgba(0, 229, 255, 0.65);
+    }
+
+    .formula-status {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .formula-status strong { color: var(--text); }
+
+    .compare-pill {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 12px;
+      color: #FDE68A;
+    }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* DIRECTOR 9:16 MODAL */
+    .director-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .director-modal.open { display: flex; }
+
+    .director-shell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      max-width: 980px;
+      width: 100%;
+    }
+
+    .phone-frame {
+      height: min(86vh, 760px);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.16);
+      background: #0B0F19;
+    }
+
+    #directorCanvas { width: 100%; height: 100%; display: block; }
+
+    .director-panel {
+      width: 350px;
+      max-width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .director-panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .scene-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+
+    .scene-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .scene-item.active {
+      color: #fff;
+      background: rgba(0, 229, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    .dir-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .dir-btn.primary { background: linear-gradient(135deg, #00E5FF, #3B82F6); color: #05101F; }
+    .dir-btn.rec { background: linear-gradient(135deg, #FF5A5F, #E11D48); color: #fff; }
+    .dir-btn.ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
+
+    .rec-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--cyan);
+      min-height: 18px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="eyebrow"><span class="dot"></span> Decodifica (by Sal&amp;Dom) · Stagione 01 · Optoelettronica · Ep. 06</div>
+        <h1>Mach-Zehnder &amp; Faraday Chip — 400 Gbit/s &amp; Senso Unico Ottico</h1>
+      </div>
+      <div class="actions">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn active" id="btnModeMZI" type="button">Modulatore MZI (Pockels)</button>
+          <button class="mode-btn" id="btnModeFaraday" type="button">Isolatore Faraday (Senso Unico)</button>
+        </div>
+        <button class="btn-director" id="openDirectorBtn" type="button">🎬 Regia &amp; Esporta 9:16</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- COLONNA SINISTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="mainTitle">Modulatore Mach-Zehnder Integrato su LiNbO₃ (Push-Pull)</div>
+            <span class="pill" id="mainBadge">STATO ON · BIT 1 (100%)</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mainCanvas" width="760" height="350"></canvas>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" id="kpi1Lbl">Uscita Ottica I_out</div>
+              <div class="kpi-val" id="kpi1Val" style="color: var(--emerald);">100.0%</div>
+              <div class="kpi-sub" id="kpi1Sub">BIT 1 · Costruttiva</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi2Lbl">Sfasamento Δφ_tot</div>
+              <div class="kpi-val" id="kpi2Val" style="color: var(--cyan);">0°</div>
+              <div class="kpi-sub" id="kpi2Sub">Braccio A +0° / B −0°</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi3Lbl">Tensione Vπ (LiNbO₃)</div>
+              <div class="kpi-val" id="kpi3Val" style="color: var(--amber);">4.0 V</div>
+              <div class="kpi-sub" id="kpi3Sub">vs 9.100 V (Kerr vetro!)</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="chartTitle">Caratteristica I_out(V) = I_in · cos²(πV / 2Vπ) · Punto di Quadratura</div>
+            <span class="pill" id="chartBadge">LiNbO₃ integrato · 400 Gbit/s</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="chartCanvas" width="760" height="235"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLONNA DESTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Controlli Chip &amp; Magnete</div>
+            <span class="pill" id="ctrlPill">Ponte TLC ↔ Informatica</span>
+          </div>
+
+          <!-- CONTROLLI MZI -->
+          <div id="mziControls">
+            <div class="presets">
+              <button class="preset-btn" data-preset="mzi_on" type="button">BIT 1 (V = 0 V)</button>
+              <button class="preset-btn" data-preset="mzi_quad" type="button">Quadratura (Vπ/2)</button>
+              <button class="preset-btn" data-preset="mzi_off" type="button">BIT 0 (V = Vπ)</button>
+              <button class="preset-btn" data-preset="mzi_stream" type="button">⚡ Stream Bit Live</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Tensione elettrodo centrale V(t)</span>
+                <span class="control-val" id="valV">0.00 V</span>
+              </div>
+              <input type="range" id="slV" min="0" max="8.0" step="0.05" value="0" data-tok="volt" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Tensione di mezza onda Vπ (L/d)</span>
+                <span class="control-val" id="valVpi">4.0 V</span>
+              </div>
+              <input type="range" id="slVpi" min="2.0" max="8.0" step="0.2" value="4.0" data-tok="vpi" />
+            </div>
+
+            <div class="inline-tools">
+              <button class="mini-btn" id="btnToggleStream" type="button">▶ Trasmetti `10110100`</button>
+              <button class="mini-btn" id="btnToggleKerrView" type="button">Confronto Pockels vs Kerr</button>
+            </div>
+
+            <div class="compare-pill">
+              <strong>Perché il LiNbO₃ vince sul vetro:</strong> effetto Pockels lineare (porta socchiusa) in guida lunga/sottile → <b>4 V</b>. Effetto Kerr quadratico nel vetro (sbarra d'acciaio) → <b>9,1 kV</b>!
+            </div>
+          </div>
+
+          <!-- CONTROLLI FARADAY -->
+          <div id="faradayControls" class="hidden">
+            <div class="presets">
+              <button class="preset-btn" data-preset="far_45" type="button">Isolatore 45° (Perfetto)</button>
+              <button class="preset-btn" data-preset="far_off" type="button">Magnete OFF (B = 0)</button>
+              <button class="preset-btn" data-preset="far_recip" type="button">✕ Test Reciproco (Fallisce!)</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Rotazione Faraday θ = Θ·B·L (Campo B)</span>
+                <span class="control-val" id="valThetaF">45.0° (π/4)</span>
+              </div>
+              <input type="range" id="slThetaF" min="0" max="90" step="1" value="45" data-tok="thetaf" />
+            </div>
+
+            <div class="inline-tools">
+              <button class="mini-btn active" id="btnNonRecip" type="button">Faraday (Non-Reciproco)</button>
+              <button class="mini-btn" id="btnRecip" type="button">Attività Ottica (Reciproco)</button>
+            </div>
+
+            <div class="compare-pill">
+              <strong>Domanda cult d'esame:</strong> in un rotatore reciproco il ritorno si annulla (45° − 45° = 0°) e rientra nel laser! Nell'effetto Faraday la rotazione segue B, quindi <b>raddoppia: 45° + 45° = 90° → Bloccato!</b>
+            </div>
+          </div>
+        </section>
+
+        <!-- FORMULA VIVA -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Formula Viva</div>
+            <span class="pill" id="formulaTag">Modulatore MZI</span>
+          </div>
+
+          <div class="formula-box" id="formulaMZI">
+            <div class="formula-line">
+              <span>I_out = I_in · cos²( (π/2) ·</span>
+              <span class="tok" data-f="volt">V=<b id="fV">0.0</b>V</span>
+              <span>/</span>
+              <span class="tok" data-f="vpi">Vπ=<b id="fVpi">4.0</b>V</span>
+              <span>) = <b id="fIout" style="color:var(--emerald);">100%</b></span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span>Push-Pull: Δφ_A = +<b id="fPhiA">0°</b> · Δφ_B = −<b id="fPhiB">0°</b> ⇒ Δφ = <b id="fPhiTot" style="color:var(--cyan);">0°</b></span>
+            </div>
+            <div class="formula-status" id="statusMZI">
+              <strong>Interferenza costruttiva (BIT 1):</strong> le onde nei due bracci arrivano in fase all'Y-combiner e si sommano nel modo guidato d'uscita trasmettendo il 100% della potenza.
+            </div>
+          </div>
+
+          <div class="formula-box hidden" id="formulaFaraday">
+            <div class="formula-line">
+              <span class="tok" data-f="thetaf">θ = Θ·B·L = <b id="fThF">45°</b></span>
+              <span>|</span>
+              <span>Ritorno: <b id="fBackAng" style="color:var(--coral);">45° + 45° = 90°</b></span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span>Andata (Pol 2): <b id="fFwdP" style="color:var(--emerald);">100%</b></span>
+              <span>·</span>
+              <span>Ritorno al Laser (Pol 1): <b id="fBackP" style="color:var(--coral);">0.0%</b></span>
+            </div>
+            <div class="formula-status" id="statusFaraday">
+              <strong>Diodo Ottico perfetto!</strong> L'andata ruota a +45° e attraversa il Polarizzatore 2 al 100%; la riflessione ruota di altri +45° (totale 90°) e per la Legge di Malus (cos²90° = 0) viene estinta dal Polarizzatore 1!
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span><strong>Decodifica (by Sal&amp;Dom)</strong> · "La realtà non è magia: è solo una formula che non hai ancora decodificato."</span>
+      <a href="https://github.com/SalvatorePrevete" target="_blank" rel="noopener">github.com/SalvatorePrevete ↗</a>
+    </footer>
+  </div>
+
+  <!-- MODAL REGIA & EXPORT 9:16 -->
+  <div class="director-modal" id="directorModal">
+    <div class="director-shell">
+      <div class="phone-frame">
+        <canvas id="directorCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="director-panel">
+        <div class="eyebrow"><span class="dot"></span> Regia Faceless 9:16 · 1080×1920 · 60fps</div>
+        <h2>Esporta Video Ep. 06 (60s)</h2>
+
+        <label class="toggle-row">
+          <span><strong>Insert Pulito</strong> (nasconde i sottotitoli per montaggio Notebook)</span>
+          <input type="checkbox" id="chkCleanInsert" />
+        </label>
+
+        <div class="scene-list" id="sceneList">
+          <div class="scene-item" data-sc="0"><span>1. Hook · Scrivere 400 Gbit/s con 4V</span><span>0:00–0:10</span></div>
+          <div class="scene-item" data-sc="1"><span>2. Pockels (4V) vs Kerr (9.1 kV)</span><span>0:10–0:22</span></div>
+          <div class="scene-item" data-sc="2"><span>3. Mach-Zehnder Push-Pull &amp; Bit</span><span>0:22–0:35</span></div>
+          <div class="scene-item" data-sc="3"><span>4. Twist · Senso Unico di Faraday</span><span>0:35–0:48</span></div>
+          <div class="scene-item" data-sc="4"><span>5. Frase-Marchio Decodifica</span><span>0:48–0:54</span></div>
+          <div class="scene-item" data-sc="5"><span>6. CTA · GitHub Lab</span><span>0:54–1:00</span></div>
+        </div>
+
+        <button class="dir-btn primary" id="btnPreviewDir" type="button">▶ Anteprima Regia (60s)</button>
+        <button class="dir-btn rec" id="btnRecordDir" type="button">⏺ Registra &amp; Scarica Video (.webm)</button>
+        <button class="dir-btn ghost" id="btnStopDir" type="button">⏹ Ferma</button>
+        <button class="dir-btn ghost" id="btnCloseDir" type="button">✕ Chiudi Regia</button>
+        <div class="rec-status" id="recStatus">Pronto. Premi "Registra" per scaricare il 9:16.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // MOTORE FISICO: MZI PUSH-PULL, POCKELS VS KERR E ISOLATORE DI FARADAY
+    // =========================================================================
+    const DEG = Math.PI / 180;
+    const BITS = [1, 0, 1, 1, 0, 1, 0, 0];
+
+    function calcMZI(V, Vpi) {
+      const dPhiRad = Math.PI * (V / Math.max(0.1, Vpi));
+      const dPhiDeg = (dPhiRad / DEG) % 360;
+      const Iout = Math.pow(Math.cos(dPhiRad / 2), 2);
+      return { dPhiRad, dPhiDeg, Iout };
+    }
+
+    function calcFaraday(thetaDeg, nonReciprocal) {
+      // Polarizzatore 1 fisso a 0°, Polarizzatore 2 fisso a +45°
+      const fwdAngle = thetaDeg;
+      const fwdPass = Math.pow(Math.cos((fwdAngle - 45) * DEG), 2);
+      // Ritorno parte da Pol 2 (+45°): se non-reciproco ruota di +thetaDeg, se reciproco ruota di -thetaDeg
+      const backAngle = nonReciprocal ? (45 + thetaDeg) : (45 - thetaDeg);
+      const backLeak = Math.pow(Math.cos(backAngle * DEG), 2);
+      return { fwdAngle, fwdPass, backAngle, backLeak };
+    }
+
+    // =========================================================================
+    // STATO APPLICAZIONE
+    // =========================================================================
+    const state = {
+      mode: 'MZI', // 'MZI' | 'FARADAY'
+      V: 0.0,
+      Vpi: 4.0,
+      streamOn: false,
+      kerrChart: false,
+      thetaF: 45,
+      nonRecip: true,
+      litTimer: null,
+      t: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function highlightToken(tok) {
+      document.querySelectorAll('.tok').forEach(el => el.classList.toggle('lit', el.dataset.f === tok));
+      clearTimeout(state.litTimer);
+      state.litTimer = setTimeout(() => {
+        document.querySelectorAll('.tok').forEach(el => el.classList.remove('lit'));
+      }, 1400);
+    }
+
+    function syncUI() {
+      const isM = state.mode === 'MZI';
+      $('btnModeMZI').classList.toggle('active', isM);
+      $('btnModeFaraday').classList.toggle('active', !isM);
+      $('mziControls').classList.toggle('hidden', !isM);
+      $('faradayControls').classList.toggle('hidden', isM);
+      $('formulaMZI').classList.toggle('hidden', !isM);
+      $('formulaFaraday').classList.toggle('hidden', isM);
+
+      $('slV').value = state.V;
+      $('slVpi').value = state.Vpi;
+      $('slThetaF').value = state.thetaF;
+      $('btnToggleStream').classList.toggle('active', state.streamOn);
+      $('btnToggleKerrView').classList.toggle('active', state.kerrChart);
+      $('btnNonRecip').classList.toggle('active', state.nonRecip);
+      $('btnRecip').classList.toggle('active', !state.nonRecip);
+
+      if (isM) {
+        const m = calcMZI(state.V, state.Vpi);
+        $('mainTitle').textContent = 'Modulatore Mach-Zehnder Integrato su LiNbO₃ (Push-Pull)';
+        $('chartTitle').textContent = state.kerrChart
+          ? 'Confronto Pockels (LiNbO₃ · 4 V) vs Kerr (Vetro · 9.100 V!)'
+          : 'Caratteristica I_out(V) = I_in · cos²(πV / 2Vπ) · Stato ON / OFF';
+        $('chartBadge').textContent = state.kerrChart ? 'Δn ∝ E vs Δn ∝ E²' : 'Push-Pull · 400 Gbit/s';
+        $('formulaTag').textContent = 'Modulatore MZI';
+        $('ctrlPill').textContent = state.streamOn ? '⚡ Stream Bit Attivo' : 'LiNbO₃ · L/d ≈ 10⁴';
+
+        $('valV').textContent = `${state.V.toFixed(2)} V`;
+        $('valVpi').textContent = `${state.Vpi.toFixed(1)} V`;
+
+        $('kpi1Lbl').textContent = 'Uscita Ottica I_out';
+        $('kpi1Val').textContent = `${(m.Iout * 100).toFixed(1)}%`;
+        $('kpi1Val').style.color = m.Iout > 0.7 ? 'var(--emerald)' : (m.Iout < 0.15 ? 'var(--coral)' : 'var(--amber)');
+        $('kpi1Sub').textContent = m.Iout > 0.7 ? 'BIT 1 · Costruttiva' : (m.Iout < 0.15 ? 'BIT 0 · Distruttiva' : 'Regione lineare');
+
+        $('kpi2Lbl').textContent = 'Sfasamento Δφ_tot';
+        $('kpi2Val').textContent = `${Math.round(m.dPhiDeg)}°`;
+        $('kpi2Val').style.color = 'var(--cyan)';
+        $('kpi2Sub').textContent = `A: +${Math.round(m.dPhiDeg/2)}° / B: −${Math.round(m.dPhiDeg/2)}°`;
+
+        $('kpi3Lbl').textContent = 'Tensione Vπ (LiNbO₃)';
+        $('kpi3Val').textContent = `${state.Vpi.toFixed(1)} V`;
+        $('kpi3Val').style.color = 'var(--amber)';
+        $('kpi3Sub').textContent = 'vs 9.100 V (Kerr vetro!)';
+
+        $('mainBadge').textContent = m.Iout > 0.8
+          ? `✓ STATO ON · BIT 1 (${(m.Iout*100).toFixed(0)}%)`
+          : (m.Iout < 0.12 ? `● STATO OFF · BIT 0 (IRRADIATA)` : `MODULAZIONE LINEARE (${(m.Iout*100).toFixed(0)}%)`);
+
+        $('fV').textContent = state.V.toFixed(1);
+        $('fVpi').textContent = state.Vpi.toFixed(1);
+        $('fIout').textContent = `${(m.Iout * 100).toFixed(0)}%`;
+        $('fPhiA').textContent = `${Math.round(m.dPhiDeg / 2)}°`;
+        $('fPhiB').textContent = `${Math.round(m.dPhiDeg / 2)}°`;
+        $('fPhiTot').textContent = `${Math.round(m.dPhiDeg)}°`;
+
+        if (m.Iout < 0.08) {
+          $('statusMZI').innerHTML = `<strong>Interferenza distruttiva (BIT 0 · V = Vπ):</strong> Braccio A (+90°) e Braccio B (−90°) arrivano in opposizione di fase (180°). L'onda forma un modo non guidato che si disperde nel substrato: luce spenta in picosecondi senza parti mobili!`;
+        } else if (m.Iout > 0.92) {
+          $('statusMZI').innerHTML = `<strong>Interferenza costruttiva (BIT 1 · Δφ = 0°):</strong> i due corridori arrivano sul traguardo sullo stesso piede e si ricombinano al 100% nella guida d'uscita verso la fibra ottica.`;
+        } else {
+          $('statusMZI').innerHTML = `<strong>Punto di Quadratura (I = 50%):</strong> qui la curva cos² ha pendenza massima e risposta lineare, ideale per modulare segnali analogici o formati avanzati (PAM4 / QAM).`;
+        }
+
+        if (state.kerrChart) drawPockelsKerrChart($('chartCanvas'), state);
+        else drawMZIChart($('chartCanvas'), state);
+      } else {
+        const f = calcFaraday(state.thetaF, state.nonRecip);
+        $('mainTitle').textContent = 'Isolatore Ottico di Faraday · Il "Senso Unico" per la Luce';
+        $('chartTitle').textContent = 'Confronto Trasmissione Andata vs Ritorno al Laser (Legge di Malus)';
+        $('chartBadge').textContent = state.nonRecip ? 'Non-Reciproco: 45°+45°=90°' : 'Reciproco: 45°−45°=0° (FALLISCE)';
+        $('formulaTag').textContent = 'Effetto Faraday';
+        $('ctrlPill').textContent = state.nonRecip ? 'Diodo Ottico Attivo' : '⚠ Rotatore Reciproco';
+
+        $('valThetaF').textContent = `${state.thetaF}°${state.thetaF === 45 ? ' (π/4)' : ''}`;
+
+        $('kpi1Lbl').textContent = 'Andata → Fibra';
+        $('kpi1Val').textContent = `${(f.fwdPass * 100).toFixed(0)}%`;
+        $('kpi1Val').style.color = f.fwdPass > 0.9 ? 'var(--emerald)' : 'var(--amber)';
+        $('kpi1Sub').textContent = `Esce a +${f.fwdAngle}° su Pol 2 (45°)`;
+
+        $('kpi2Lbl').textContent = 'Ritorno → Laser';
+        $('kpi2Val').textContent = `${(f.backLeak * 100).toFixed(1)}%`;
+        $('kpi2Val').style.color = f.backLeak < 0.02 ? 'var(--emerald)' : 'var(--coral)';
+        $('kpi2Sub').textContent = f.backLeak < 0.02 ? '✓ Laser protetto!' : '⚠ Optical feedback!';
+
+        $('kpi3Lbl').textContent = 'Angolo Ritorno';
+        $('kpi3Val').textContent = `${f.backAngle}°`;
+        $('kpi3Val').style.color = Math.abs(f.backAngle) === 90 ? 'var(--cyan)' : 'var(--coral)';
+        $('kpi3Sub').textContent = state.nonRecip ? `45° + ${state.thetaF}°` : `45° − ${state.thetaF}°`;
+
+        $('mainBadge').textContent = f.backLeak < 0.02 && f.fwdPass > 0.95
+          ? '✓ SENSO UNICO ATTIVO · RITORNO BLOCCATO'
+          : (f.backLeak > 0.8 ? '✕ PERICOLO: LUCE RIENTRA NEL LASER!' : `ISOLAMENTO PARZIALE (${(f.backLeak*100).toFixed(0)}%)`);
+
+        $('fThF').textContent = `${state.thetaF}°`;
+        $('fBackAng').textContent = state.nonRecip ? `45° + ${state.thetaF}° = ${f.backAngle}°` : `45° − ${state.thetaF}° = ${f.backAngle}°`;
+        $('fFwdP').textContent = `${(f.fwdPass * 100).toFixed(0)}%`;
+        $('fBackP').textContent = `${(f.backLeak * 100).toFixed(1)}%`;
+
+        if (state.nonRecip && state.thetaF === 45) {
+          $('statusFaraday').innerHTML = `<strong>Senso unico perfetto!</strong> Il campo magnetico B fissa il verso di rotazione nello spazio: andando avanti la luce ruota di +45° e passa Pol 2; tornando indietro ruota di altri +45° (totale 90°) e si schianta su Pol 1 (cos²90° = 0)!`;
+        } else if (!state.nonRecip) {
+          $('statusFaraday').innerHTML = `<strong>Ecco perché un cristallo normale non basta:</strong> in un materiale reciproco, al ritorno la rotazione si inverte (45° − 45° = 0°), quindi la luce torna dritta nel laser destabilizzandolo!`;
+        } else {
+          $('statusFaraday').innerHTML = `<strong>Taratura campo magnetico B:</strong> regola θ = Θ·B·L esattamente a <b>45°</b> per ottenere 100% in andata e 0% di ritorno parassita verso il laser.`;
+        }
+
+        drawFaradayChart($('chartCanvas'), state);
+      }
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 1: MODULATORE INTEGRATO MACH-ZEHNDER (PUSH-PULL)
+    // =========================================================================
+    function drawMZIScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const m = calcMZI(cfg.V, cfg.Vpi);
+      const cy = H * 0.50;
+      const armOffset = 68;
+      const xIn = 34, xSplit = 155, xArm1 = 235, xArm2 = 525, xComb = 605, xOut = W - 34;
+
+      // Substrato chip LiNbO3
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.20)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(105, 34, W - 210, H - 68, 16); ctx.fill(); ctx.stroke();
+
+      // Elettrodi coplanari Push-Pull (GND sopra, +V al centro, GND sotto)
+      const vNorm = Math.min(1, cfg.V / Math.max(0.1, cfg.Vpi));
+      // GND Top
+      ctx.fillStyle = 'rgba(100, 116, 139, 0.25)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.fillRect(xArm1 + 10, cy - armOffset - 50, xArm2 - xArm1 - 20, 26);
+      ctx.strokeRect(xArm1 + 10, cy - armOffset - 50, xArm2 - xArm1 - 20, 26);
+      // +V(t) Centrale
+      ctx.fillStyle = `rgba(245, 158, 11, ${0.18 + 0.42 * vNorm})`;
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 2;
+      ctx.fillRect(xArm1 + 10, cy - 22, xArm2 - xArm1 - 20, 44);
+      ctx.strokeRect(xArm1 + 10, cy - 22, xArm2 - xArm1 - 20, 44);
+      // GND Bottom
+      ctx.fillStyle = 'rgba(100, 116, 139, 0.25)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(xArm1 + 10, cy + armOffset + 24, xArm2 - xArm1 - 20, 26);
+      ctx.strokeRect(xArm1 + 10, cy + armOffset + 24, xArm2 - xArm1 - 20, 26);
+
+      // Frecce campo elettrico Ea opposto nei due bracci!
+      if (vNorm > 0.04) {
+        ctx.strokeStyle = `rgba(252, 211, 77, ${0.35 + 0.65 * vNorm})`;
+        ctx.lineWidth = 2;
+        for (let fx = xArm1 + 48; fx <= xArm2 - 48; fx += 64) {
+          // Verso l'alto su Braccio A (+Ea)
+          ctx.beginPath(); ctx.moveTo(fx, cy - 24); ctx.lineTo(fx, cy - armOffset - 22); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(fx - 5, cy - armOffset - 14); ctx.lineTo(fx, cy - armOffset - 22); ctx.lineTo(fx + 5, cy - armOffset - 14); ctx.stroke();
+          // Verso il basso su Braccio B (-Ea)
+          ctx.beginPath(); ctx.moveTo(fx, cy + 24); ctx.lineTo(fx, cy + armOffset + 22); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(fx - 5, cy + armOffset + 14); ctx.lineTo(fx, cy + armOffset + 22); ctx.lineTo(fx + 5, cy + armOffset + 14); ctx.stroke();
+        }
+      }
+
+      // Guide d'onda a Y (canali scuri con bordo ciano)
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      function strokeWG(col, w) {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        // Ingresso
+        ctx.moveTo(xIn, cy); ctx.lineTo(xSplit, cy);
+        // Braccio A (sopra)
+        ctx.moveTo(xSplit, cy); ctx.lineTo(xArm1, cy - armOffset); ctx.lineTo(xArm2, cy - armOffset); ctx.lineTo(xComb, cy);
+        // Braccio B (sotto)
+        ctx.moveTo(xSplit, cy); ctx.lineTo(xArm1, cy + armOffset); ctx.lineTo(xArm2, cy + armOffset); ctx.lineTo(xComb, cy);
+        // Uscita
+        ctx.moveTo(xComb, cy); ctx.lineTo(xOut, cy);
+        ctx.stroke();
+      }
+      strokeWG('rgba(0, 229, 255, 0.25)', 18);
+      strokeWG('#0B1220', 12);
+
+      // Helper onda ottica dentro i canali
+      function drawChanWave(x1, x2, y0, amp, freq, phase, col, lw = 2.6, glow = true) {
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = lw;
+        if (glow) { ctx.shadowColor = col; ctx.shadowBlur = 10; }
+        ctx.beginPath();
+        for (let x = x1; x <= x2; x += 3) {
+          const y = y0 + Math.sin((x - x1) * freq - phase) * amp;
+          if (x === x1) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const spd = time * 6.0;
+      const k = 0.12;
+      // Ingresso continuo (Laser CW 100%)
+      drawChanWave(xIn, xSplit, cy, 8, k, spd, '#00E5FF', 2.6, true);
+
+      // Braccio A (+DeltaPhi/2) e Braccio B (-DeltaPhi/2)
+      const halfPhi = m.dPhiRad / 2;
+      drawChanWave(xArm1, xArm2, cy - armOffset, 7.5, k, spd - halfPhi, '#38BDF8', 2.4, true);
+      drawChanWave(xArm1, xArm2, cy + armOffset, 7.5, k, spd + halfPhi, '#A78BFA', 2.4, true);
+
+      // Uscita (ampiezza proporzionale a sqrt(Iout))
+      const outAmp = 9.5 * Math.sqrt(m.Iout);
+      if (m.Iout > 0.02) {
+        drawChanWave(xComb, xOut, cy, outAmp, k, spd, '#10B981', 3.0, true);
+      } else {
+        ctx.strokeStyle = 'rgba(255, 90, 95, 0.4)';
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath(); ctx.moveTo(xComb, cy); ctx.lineTo(xOut, cy); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Se interferenza distruttiva (BIT 0), mostra radiazione dispersa nel substrato all'Y-combiner!
+      const loss = 1 - m.Iout;
+      if (loss > 0.12) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 90, 95, ${0.25 + 0.7 * loss})`;
+        ctx.lineWidth = 2;
+        for (const sgn of [-1, 1]) {
+          ctx.beginPath();
+          for (let s = 0; s <= 75; s += 4) {
+            const px = xComb + s;
+            const py = cy + sgn * (12 + s * 0.65) + Math.sin(s * 0.25 - spd) * 4 * loss;
+            if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Etichette tecniche
+      ctx.font = '700 11.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText('GND', (xArm1 + xArm2) / 2, cy - armOffset - 33);
+      ctx.fillText('GND', (xArm1 + xArm2) / 2, cy + armOffset + 41);
+
+      ctx.fillStyle = '#FCD34D';
+      ctx.fillText(`ELETTRODO +V = ${cfg.V.toFixed(1)} V  (Push-Pull)`, (xArm1 + xArm2) / 2, cy + 4);
+
+      ctx.fillStyle = '#38BDF8';
+      ctx.fillText(`Braccio A (+${Math.round(m.dPhiDeg/2)}°)`, (xArm1 + xArm2) / 2, cy - armOffset - 13);
+      ctx.fillStyle = '#C4B5FD';
+      ctx.fillText(`Braccio B (−${Math.round(m.dPhiDeg/2)}°)`, (xArm1 + xArm2) / 2, cy + armOffset + 20);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillText('LASER CW →', 20, cy - 22);
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText('Substrato LiNbO₃ (Pockels)', 120, 56);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = m.Iout > 0.5 ? '#10B981' : '#FF5A5F';
+      ctx.font = '700 13px "JetBrains Mono", monospace';
+      ctx.fillText(m.Iout > 0.6 ? `BIT 1 · ${(m.Iout*100).toFixed(0)}% →` : (m.Iout < 0.2 ? 'BIT 0 · OFF (Dispersa)' : `I_out = ${(m.Iout*100).toFixed(0)}%`), W - 18, cy - 24);
+      ctx.textAlign = 'left';
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 2: ISOLATORE OTTICO DI FARADAY ("SENSO UNICO")
+    // =========================================================================
+    function drawFaradayScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const f = calcFaraday(cfg.thetaF, cfg.nonRecip);
+      const yFwd = H * 0.36; // Corsia andata (verde/ciano)
+      const yBck = H * 0.68; // Corsia ritorno (corallo)
+      const xLaser = 72, xP1 = 205, xFarL = 300, xFarR = 465, xP2 = 560, xFib = W - 70;
+
+      // Griglia
+      ctx.strokeStyle = 'rgba(148,163,184,0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 38) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 38) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // Magnete / Cristallo Faraday (YIG/TGG)
+      const fg = ctx.createLinearGradient(xFarL, 60, xFarR, H - 60);
+      fg.addColorStop(0, 'rgba(139, 92, 246, 0.24)');
+      fg.addColorStop(1, 'rgba(59, 130, 246, 0.28)');
+      ctx.fillStyle = fg;
+      ctx.strokeStyle = cfg.nonRecip ? '#8B5CF6' : '#F59E0B';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.roundRect(xFarL, 68, xFarR - xFarL, H - 136, 14); ctx.fill(); ctx.stroke();
+
+      // Freccia campo magnetico B ->
+      ctx.strokeStyle = '#C4B5FD';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(xFarL + 22, 92); ctx.lineTo(xFarR - 22, 92); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xFarR - 32, 86); ctx.lineTo(xFarR - 22, 92); ctx.lineTo(xFarR - 32, 98); ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#DDD6FE';
+      ctx.font = '700 11.5px "JetBrains Mono", monospace';
+      ctx.fillText(cfg.nonRecip ? `FARADAY (B →)` : `RECIPROCO (NO B)`, (xFarL + xFarR) / 2, 56);
+      ctx.fillText(`θ = ${cfg.thetaF}°`, (xFarL + xFarR) / 2, H - 46);
+
+      // Polarizzatore 1 (0° Vert.) e Polarizzatore 2 (+45°)
+      function drawPol(x, lbl, sub) {
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.16)';
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 2;
+        ctx.fillRect(x - 10, 62, 20, H - 124);
+        ctx.strokeRect(x - 10, 62, 20, H - 124);
+        ctx.fillStyle = '#67E8F9';
+        ctx.fillText(lbl, x, 46);
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText(sub, x, H - 42);
+      }
+      drawPol(xP1, 'POL 1', '0° Vert.');
+      drawPol(xP2, 'POL 2', '+45°');
+
+      // Laser & Fibra/Riflettore
+      ctx.fillStyle = '#1E293B';
+      ctx.strokeStyle = f.backLeak > 0.1 ? '#FF5A5F' : '#10B981';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.roundRect(18, H/2 - 42, 96, 84, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('LASER', 66, H/2 - 6);
+      ctx.fillStyle = f.backLeak > 0.1 ? '#FF5A5F' : '#10B981';
+      ctx.fillText(f.backLeak > 0.1 ? '⚠ DANNO!' : '✓ SALVO', 66, H/2 + 16);
+
+      ctx.fillStyle = '#1E293B';
+      ctx.strokeStyle = '#3B82F6';
+      ctx.beginPath(); ctx.roundRect(xFib - 30, H/2 - 42, 86, 84, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#93C5FD';
+      ctx.fillText('FIBRA /', xFib + 13, H/2 - 6);
+      ctx.fillText('RIFL.', xFib + 13, H/2 + 14);
+
+      // Helper indicatore angolo polarizzazione (mini-quadrante)
+      function drawPolIcon(x, y, angDeg, col) {
+        const r = 16;
+        ctx.save();
+        ctx.fillStyle = '#0B1220';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        const rad = angDeg * DEG;
+        const dx = Math.sin(rad) * (r - 4);
+        const dy = -Math.cos(rad) * (r - 4);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(x - dx, y - dy); ctx.lineTo(x + dx, y + dy); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 1. FASCIO IN AVANTI (Da sinistra a destra, verde/ciano)
+      ctx.save();
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 3.5;
+      ctx.shadowColor = '#10B981';
+      ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.moveTo(114, yFwd); ctx.lineTo(xP2, yFwd); ctx.stroke();
+      if (f.fwdPass > 0.03) {
+        ctx.strokeStyle = `rgba(16, 185, 129, ${0.25 + 0.75 * f.fwdPass})`;
+        ctx.lineWidth = 1.5 + 3.0 * f.fwdPass;
+        ctx.beginPath(); ctx.moveTo(xP2, yFwd); ctx.lineTo(xFib - 30, yFwd); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Fotone andata
+      const pf = (time * 0.75) % 1;
+      const pfx = 114 + (xFib - 30 - 114) * pf;
+      if (pfx < xP2 || f.fwdPass > 0.1) {
+        ctx.fillStyle = '#6EE7B7';
+        ctx.beginPath(); ctx.arc(pfx, yFwd, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      drawPolIcon((xP1 + xFarL) / 2, yFwd - 28, 0, '#10B981');
+      drawPolIcon((xFarR + xP2) / 2, yFwd - 28, f.fwdAngle, '#10B981');
+      ctx.fillStyle = '#6EE7B7';
+      ctx.fillText(`ANDATA: 0° → +${f.fwdAngle}° → PASSA ${(f.fwdPass*100).toFixed(0)}% →`, (xFarL + xFarR) / 2, yFwd - 14);
+
+      // 2. FASCIO DI RITORNO (Da destra a sinistra, corallo)
+      ctx.save();
+      ctx.strokeStyle = '#FF5A5F';
+      ctx.lineWidth = 3.2;
+      ctx.shadowColor = '#FF5A5F';
+      ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.moveTo(xFib - 30, yBck); ctx.lineTo(xP1, yBck); ctx.stroke();
+
+      if (f.backLeak > 0.02) {
+        // Passa oltre Pol 1 verso il laser!
+        ctx.strokeStyle = `rgba(255, 90, 95, ${0.35 + 0.65 * f.backLeak})`;
+        ctx.lineWidth = 1.5 + 3.2 * f.backLeak;
+        ctx.beginPath(); ctx.moveTo(xP1, yBck); ctx.lineTo(114, yBck); ctx.stroke();
+      } else {
+        // Simbolo X BLOCCATO su Pol 1!
+        ctx.strokeStyle = '#FF5A5F';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(xP1 - 12, yBck - 12); ctx.lineTo(xP1 + 12, yBck + 12);
+        ctx.moveTo(xP1 + 12, yBck - 12); ctx.lineTo(xP1 - 12, yBck + 12);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Fotone ritorno
+      const pb = (time * 0.75) % 1;
+      const pbx = (xFib - 30) - (xFib - 30 - 114) * pb;
+      if (pbx > xP1 || f.backLeak > 0.05) {
+        ctx.fillStyle = '#FDA4AF';
+        ctx.beginPath(); ctx.arc(pbx, yBck, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      drawPolIcon((xFarR + xP2) / 2, yBck + 30, 45, '#FF5A5F');
+      drawPolIcon((xP1 + xFarL) / 2, yBck + 30, f.backAngle, f.backLeak < 0.05 ? '#10B981' : '#FF5A5F');
+
+      ctx.fillStyle = f.backLeak < 0.05 ? '#10B981' : '#FDA4AF';
+      ctx.fillText(
+        f.backLeak < 0.05
+          ? `← RITORNO: 45° → ${f.backAngle}° → BLOCCATO (0%)!`
+          : `← RITORNO: 45° → ${f.backAngle}° → RIENTRA ${(f.backLeak*100).toFixed(0)}%!`,
+        (xFarL + xFarR) / 2, yBck + 20
+      );
+      ctx.textAlign = 'left';
+    }
+
+    // =========================================================================
+    // GRAFICO 1: CARATTERISTICA MZI cos²(πV / 2Vπ)
+    // =========================================================================
+    function drawMZIChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 48, r: 22, t: 22, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const vMax = 8.0;
+      const xOf = (v) => pad.l + (v / vMax) * pw;
+      const yOf = (val) => pad.t + ph * (1 - val);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let p = 0; p <= 100; p += 25) {
+        const y = yOf(p / 100);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`${p}%`, 8, y + 4);
+      }
+      for (let v = 0; v <= vMax; v += 1) {
+        ctx.fillText(`${v}V`, xOf(v) - 8, pad.t + ph + 22);
+      }
+
+      // Curva cos²
+      ctx.save();
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#00E5FF';
+      ctx.shadowBlur = 9;
+      ctx.beginPath();
+      for (let i = 0; i <= 240; i++) {
+        const v = (i / 240) * vMax;
+        const val = calcMZI(v, cfg.Vpi).Iout;
+        const x = xOf(v), y = yOf(val);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Marker Vpi (BIT 0) e Vpi/2 (Quadratura)
+      if (cfg.Vpi <= vMax) {
+        const xP = xOf(cfg.Vpi);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#FF5A5F';
+        ctx.beginPath(); ctx.moveTo(xP, pad.t); ctx.lineTo(xP, pad.t + ph); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#FDA4AF';
+        ctx.fillText(`Vπ=${cfg.Vpi.toFixed(1)}V (OFF)`, xP + 6, pad.t + ph - 8);
+      }
+
+      const xQ = xOf(cfg.Vpi / 2);
+      ctx.fillStyle = '#F59E0B';
+      ctx.beginPath(); ctx.arc(xQ, yOf(0.5), 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText('Q (Lineare)', xQ + 8, yOf(0.5) - 6);
+
+      // Cursore corrente
+      const cur = calcMZI(cfg.V, cfg.Vpi);
+      const xC = xOf(Math.min(vMax, cfg.V)), yC = yOf(cur.Iout);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(xC, yC, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2.5; ctx.stroke();
+    }
+
+    // =========================================================================
+    // GRAFICO 2: CONFRONTO POCKELS (4V) vs KERR (9.100 V) — BARRE LOGARITMICHE
+    // =========================================================================
+    function drawPockelsKerrChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.font = '700 12.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillText('TENSIONE NECESSARIA PER SPEGNERE LA LUCE (Vπ · Δφ = π) — SCALA LOG', 20, 28);
+
+      const items = [
+        { lbl: 'MZI Integrato LiNbO₃ (Pockels, L/d ≈ 10⁴)', val: cfg.Vpi, txt: `${cfg.Vpi.toFixed(1)} V`, col: '#10B981' },
+        { lbl: 'Cella Pockels Bulk LiNbO₃ (Esercizio PDF)', val: 24, txt: '24 V', col: '#00E5FF' },
+        { lbl: 'Cella di Kerr in Vetro SiO₂ (Esercizio PDF)', val: 9100, txt: '9.100 V (9.1 kV!)', col: '#FF5A5F' }
+      ];
+
+      items.forEach((it, idx) => {
+        const y = 60 + idx * 54;
+        const logFrac = Math.log10(Math.max(1, it.val)) / Math.log10(12000);
+        const maxW = W - 260;
+        const bw = Math.max(16, logFrac * maxW);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 12px "Inter", sans-serif';
+        ctx.fillText(it.lbl, 20, y - 6);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.beginPath(); ctx.roundRect(20, y, maxW, 24, 6); ctx.fill();
+
+        ctx.save();
+        ctx.fillStyle = it.col;
+        ctx.shadowColor = it.col;
+        ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.roundRect(20, y, bw, 24, 6); ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = it.col;
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.fillText(it.txt, 32 + bw, y + 17);
+      });
+    }
+
+    // =========================================================================
+    // GRAFICO 3: TRASMISSIONE FARADAY ANDATA vs RITORNO AL VARIARE DI θ
+    // =========================================================================
+    function drawFaradayChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 48, r: 22, t: 22, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const xOf = (d) => pad.l + (d / 90) * pw;
+      const yOf = (v) => pad.t + ph * (1 - v);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let p = 0; p <= 100; p += 25) {
+        const y = yOf(p / 100);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`${p}%`, 8, y + 4);
+      }
+      for (let d = 0; d <= 90; d += 15) ctx.fillText(`${d}°`, xOf(d) - 8, pad.t + ph + 22);
+
+      // Curva Andata (Smeraldo)
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let d = 0; d <= 90; d += 1) {
+        const f = calcFaraday(d, cfg.nonRecip);
+        if (d === 0) ctx.moveTo(xOf(d), yOf(f.fwdPass)); else ctx.lineTo(xOf(d), yOf(f.fwdPass));
+      }
+      ctx.stroke();
+
+      // Curva Ritorno al Laser (Corallo)
+      ctx.strokeStyle = '#FF5A5F';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let d = 0; d <= 90; d += 1) {
+        const f = calcFaraday(d, cfg.nonRecip);
+        if (d === 0) ctx.moveTo(xOf(d), yOf(f.backLeak)); else ctx.lineTo(xOf(d), yOf(f.backLeak));
+      }
+      ctx.stroke();
+
+      // Cursore θF
+      const cur = calcFaraday(cfg.thetaF, cfg.nonRecip);
+      const xC = xOf(cfg.thetaF);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath(); ctx.moveTo(xC, pad.t); ctx.lineTo(xC, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.arc(xC, yOf(cur.fwdPass), 5.5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#FF5A5F'; ctx.beginPath(); ctx.arc(xC, yOf(cur.backLeak), 5.5, 0, Math.PI*2); ctx.fill();
+
+      ctx.fillStyle = '#10B981'; ctx.fillText('— Andata verso Fibra', pad.l + 10, pad.t + 16);
+      ctx.fillStyle = '#FF5A5F'; ctx.fillText('— Ritorno verso Laser (0% a 45°!)', pad.l + 10, pad.t + 34);
+    }
+
+    // =========================================================================
+    // EVENTI UI
+    // =========================================================================
+    $('btnModeMZI').onclick = () => { state.mode = 'MZI'; syncUI(); };
+    $('btnModeFaraday').onclick = () => { state.mode = 'FARADAY'; state.streamOn = false; syncUI(); };
+
+    ['slV', 'slVpi', 'slThetaF'].forEach(id => {
+      $(id).addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (id === 'slV') { state.V = v; state.streamOn = false; }
+        if (id === 'slVpi') state.Vpi = v;
+        if (id === 'slThetaF') state.thetaF = v;
+        highlightToken(e.target.dataset.tok);
+        syncUI();
+      });
+    });
+
+    $('btnToggleStream').onclick = () => { state.streamOn = !state.streamOn; syncUI(); };
+    $('btnToggleKerrView').onclick = () => { state.kerrChart = !state.kerrChart; syncUI(); };
+    $('btnNonRecip').onclick = () => { state.nonRecip = true; syncUI(); };
+    $('btnRecip').onclick = () => { state.nonRecip = false; syncUI(); };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        const p = btn.dataset.preset;
+        state.streamOn = false;
+        if (p === 'mzi_on') { state.mode = 'MZI'; state.V = 0; }
+        if (p === 'mzi_quad') { state.mode = 'MZI'; state.V = state.Vpi / 2; }
+        if (p === 'mzi_off') { state.mode = 'MZI'; state.V = state.Vpi; }
+        if (p === 'mzi_stream') { state.mode = 'MZI'; state.streamOn = true; }
+        if (p === 'far_45') { state.mode = 'FARADAY'; state.nonRecip = true; state.thetaF = 45; }
+        if (p === 'far_off') { state.mode = 'FARADAY'; state.nonRecip = true; state.thetaF = 0; }
+        if (p === 'far_recip') { state.mode = 'FARADAY'; state.nonRecip = false; state.thetaF = 45; }
+        syncUI();
+      };
+    });
+
+    function mainLoop() {
+      state.t += 0.016;
+      if (state.mode === 'MZI' && state.streamOn) {
+        const idx = Math.floor(state.t * 1.35) % BITS.length;
+        const targetV = BITS[idx] === 1 ? 0 : state.Vpi;
+        state.V += (targetV - state.V) * 0.22;
+        syncUI();
+      }
+      if (state.mode === 'MZI') drawMZIScene($('mainCanvas'), state, state.t);
+      else drawFaradayScene($('mainCanvas'), state, state.t);
+      requestAnimationFrame(mainLoop);
+    }
+    syncUI();
+    mainLoop();
+
+    // =========================================================================
+    // MOTORE REGIA & EXPORT VIDEO 9:16 (1080×1920 · 60 SECONDI · 60 FPS)
+    // =========================================================================
+    const TOTAL_DUR = 60.0;
+    const dir = { running: false, recording: false, startPerf: 0, raf: null, recorder: null, chunks: [] };
+    const offMain = document.createElement('canvas'); offMain.width = 960; offMain.height = 460;
+    const offChart = document.createElement('canvas'); offChart.width = 960; offChart.height = 310;
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeOut = (x) => { const t = clamp01(x); return 1 - Math.pow(1 - t, 3); };
+    const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+
+    function wrapText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(' ');
+      let line = '', yy = y;
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lineH; }
+        else line = test;
+      }
+      if (line) ctx.fillText(line, x, yy);
+    }
+
+    function drawDirectorFrame(sec) {
+      const cv = $('directorCanvas');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      const cleanInsert = $('chkCleanInsert').checked;
+
+      const bg = ctx.createRadialGradient(W*0.2, H*0.14, 40, W*0.5, H*0.5, H*0.85);
+      bg.addColorStop(0, '#0F2440');
+      bg.addColorStop(0.55, '#0B0F19');
+      bg.addColorStop(1, '#06080F');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('● DECODIFICA · EP. 06 · OPTOELETTRONICA', 60, 86);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(60, 108, W - 120, 6);
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillRect(60, 108, (W - 120) * clamp01(sec / TOTAL_DUR), 6);
+
+      let scIdx = 0;
+      if (sec < 10) scIdx = 0;
+      else if (sec < 22) scIdx = 1;
+      else if (sec < 35) scIdx = 2;
+      else if (sec < 48) scIdx = 3;
+      else if (sec < 54) scIdx = 4;
+      else scIdx = 5;
+      document.querySelectorAll('.scene-item').forEach((el, i) => el.classList.toggle('active', i === scIdx));
+
+      let simCfg = { mode: 'MZI', V: 0, Vpi: 4.0, kerrChart: false, thetaF: 45, nonRecip: true };
+      let headline = '', subline = '', formulaTxt = '', formulaLit = '';
+
+      if (sec < 10) {
+        // SCENA 1: HOOK 400 Gbit/s
+        const b = BITS[Math.floor(sec * 1.4) % BITS.length];
+        simCfg.V = b === 1 ? 0 : 4.0;
+        headline = 'COME SI SCRIVONO 400 GBIT/S SULLA LUCE?';
+        subline = 'Nessun laser si accende così in fretta! Il laser resta sempre acceso: un chip da 4 Volt spegne la luce… con altra luce.';
+        formulaTxt = `BIT = ${b}   |   V(t) = ${simCfg.V.toFixed(1)} V   →   I_out = ${b ? '100%' : '0%'}`;
+        formulaLit = 'Interferometro Mach-Zehnder integrato su Niobato di Litio (LiNbO₃)';
+      } else if (sec < 22) {
+        // SCENA 2: POCKELS (4V) vs KERR (9.1 kV)
+        simCfg.kerrChart = true;
+        simCfg.V = lerp(0, 4.0, easeOut((sec - 11.0) / 7.5));
+        headline = 'POCKELS (4 VOLT) VS KERR (9.100 VOLT!)';
+        subline = 'Nel vetro serve l’effetto Kerr quadratico (9,1 kV!). Nel LiNbO₃ non centrosimmetrico vale Pockels lineare: bastano 4 Volt!';
+        formulaTxt = 'Pockels: Δn ∝ E (4 V)   vs   Kerr: Δn = λKE² (9.1 kV)';
+        formulaLit = 'Guida lunga e sottile (L/d ≫ 1): ∆φ = (2π/λ₀)·n₀³·r₂₂·(L/d)·V';
+      } else if (sec < 35) {
+        // SCENA 3: MACH-ZEHNDER PUSH-PULL
+        simCfg.kerrChart = false;
+        const p = clamp01((sec - 23.0) / 9.0);
+        simCfg.V = Math.sin(p * Math.PI) * 4.0;
+        const m = calcMZI(simCfg.V, 4.0);
+        headline = 'MODULATORE MACH-ZEHNDER PUSH-PULL';
+        subline = 'Un braccio accelera (+Δφ/2), l’altro rallenta (−Δφ/2): a V = Vπ arrivano in opposizione e il fascio si spegne (BIT 0)!';
+        formulaTxt = `I_out(V) = I_in · cos²(π·V / 2Vπ) = ${(m.Iout*100).toFixed(0)}%`;
+        formulaLit = `V = ${simCfg.V.toFixed(1)} V · Sfasamento netto Δφ = ${Math.round(m.dPhiDeg)}°`;
+      } else if (sec < 48) {
+        // SCENA 4: SENSO UNICO DI FARADAY
+        simCfg.mode = 'FARADAY';
+        simCfg.thetaF = 45;
+        simCfg.nonRecip = sec >= 40.5;
+        headline = 'IL “SENSO UNICO” MAGNETICO PER LA LUCE';
+        subline = simCfg.nonRecip
+          ? 'Nell’effetto Faraday (non reciproco) il ritorno ruota 45° + 45° = 90° e viene bloccato al 100%: laser salvo!'
+          : 'Un cristallo normale è reciproco (45° − 45° = 0°): il riflesso torna dritto nel laser e lo destabilizza!';
+        formulaTxt = simCfg.nonRecip ? 'θ = Θ·B·L = 45°  ⇒  Ritorno: 45° + 45° = 90° (0%)' : 'Reciproco: 45° − 45° = 0°  ⇒  Ritorno: 100% ⚠';
+        formulaLit = 'Isolatore di Faraday: il diodo ottico che protegge ogni laser di rete!';
+      }
+
+      if (sec < 48) {
+        if (!cleanInsert) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 47px "Space Grotesk", sans-serif';
+          ctx.textAlign = 'left';
+          wrapText(ctx, headline, 60, 200, W - 120, 55);
+        }
+
+        const topY = cleanInsert ? 210 : 325;
+        if (simCfg.mode === 'MZI') {
+          drawMZIScene(offMain, simCfg, sec * 1.45);
+          if (simCfg.kerrChart) drawPockelsKerrChart(offChart, simCfg);
+          else drawMZIChart(offChart, simCfg);
+        } else {
+          drawFaradayScene(offMain, simCfg, sec * 1.45);
+          drawFaradayChart(offChart, simCfg);
+        }
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(0,229,255,0.38)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, topY, 960, 460, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offMain, 60, topY);
+        ctx.restore();
+
+        const chartY = topY + 495;
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, chartY, 960, 310, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offChart, 60, chartY);
+        ctx.restore();
+
+        const formY = chartY + 345;
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.90)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(60, formY, 960, 195, 22); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('FORMULA VIVA', 94, formY + 46);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 32px "JetBrains Mono", monospace';
+        ctx.fillText(formulaTxt, 94, formY + 106);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 25px "Inter", sans-serif';
+        ctx.fillText(formulaLit, 94, formY + 158);
+
+        if (!cleanInsert) {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(60, 1405, 960, 260, 22); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 37px "Inter", sans-serif';
+          wrapText(ctx, subline, 96, 1478, 888, 52);
+        }
+      } else if (sec < 54) {
+        // SCENA 5: FRASE-MARCHIO UFFICIALE
+        const p = easeOut((sec - 48) / 1.4);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let x = 60; x <= W - 60; x += 8) {
+          const y = 700 + Math.sin(x * 0.015 - sec * 3.2) * 44;
+          if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText('DECODIFICA · BY SAL&DOM', W / 2, 790);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 62px "Space Grotesk", sans-serif';
+        wrapText(ctx, '“La realtà non è magia:', W / 2, 910, 920, 78);
+        ctx.fillStyle = '#00E5FF';
+        wrapText(ctx, 'è solo una formula che non hai ancora decodificato.”', W / 2, 1005, 920, 78);
+        ctx.restore();
+      } else {
+        // SCENA 6: CTA GITHUB
+        const p = easeOut((sec - 54) / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = 'rgba(17, 24, 39, 0.9)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(90, 560, W - 180, 720, 34); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = '700 28px "JetBrains Mono", monospace';
+        ctx.fillText('LAB INTERATTIVO GRATUITO', W / 2, 665);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 58px "Space Grotesk", sans-serif';
+        wrapText(ctx, 'Tocca con mano la formula', W / 2, 775, 800, 72);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '500 34px "Inter", sans-serif';
+        wrapText(ctx, 'Modula i bit sul chip Mach-Zehnder e testa il senso unico di Faraday sul nostro GitHub:', W / 2, 895, 780, 48);
+
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(150, 1065, W - 300, 108, 20); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText('github.com/SalvatorePrevete', W / 2, 1132);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 28px "Inter", sans-serif';
+        ctx.fillText('Link in bio · Salva per il ripasso', W / 2, 1230);
+        ctx.restore();
+      }
+
+      // Watermark fisso
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+      ctx.font = '600 26px "JetBrains Mono", monospace';
+      ctx.fillText('Decodifica · by Sal&Dom  |  github.com/SalvatorePrevete', W / 2, H - 62);
+    }
+
+    function stopDirector() {
+      dir.running = false;
+      cancelAnimationFrame(dir.raf);
+      if (dir.recording && dir.recorder && dir.recorder.state !== 'inactive') dir.recorder.stop();
+      dir.recording = false;
+    }
+
+    function startDirector(recordMode) {
+      stopDirector();
+      dir.running = true;
+      dir.recording = recordMode;
+      dir.startPerf = performance.now();
+      dir.chunks = [];
+
+      if (recordMode) {
+        try {
+          const stream = $('directorCanvas').captureStream(60);
+          const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+          dir.recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+          dir.recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) dir.chunks.push(e.data); };
+          dir.recorder.onstop = () => {
+            if (!dir.chunks.length) return;
+            const blob = new Blob(dir.chunks, { type: mime || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'decodifica-ep06-mzi-faraday-9x16.webm';
+            a.click();
+            $('recStatus').textContent = '✓ Video scaricato (decodifica-ep06-mzi-faraday-9x16.webm)!';
+          };
+          dir.recorder.start();
+          $('recStatus').textContent = '⏺ Registrazione 9:16 in corso (0 / 60s)...';
+        } catch (err) {
+          dir.recording = false;
+          $('recStatus').textContent = 'Avvio anteprima (usa Chrome/Edge in locale per scaricare).';
+        }
+      } else {
+        $('recStatus').textContent = '▶ Anteprima Regia in riproduzione...';
+      }
+
+      function tick(now) {
+        if (!dir.running) return;
+        const sec = (now - dir.startPerf) / 1000;
+        drawDirectorFrame(Math.min(sec, TOTAL_DUR));
+        if (dir.recording) $('recStatus').textContent = `⏺ Registrazione 9:16: ${sec.toFixed(1)}s / ${TOTAL_DUR}s`;
+        if (sec >= TOTAL_DUR) {
+          stopDirector();
+          if (!recordMode) $('recStatus').textContent = '✓ Anteprima terminata.';
+          return;
+        }
+        dir.raf = requestAnimationFrame(tick);
+      }
+      dir.raf = requestAnimationFrame(tick);
+    }
+
+    $('openDirectorBtn').onclick = () => { $('directorModal').classList.add('open'); drawDirectorFrame(0); };
+    $('btnPreviewDir').onclick = () => startDirector(false);
+    $('btnRecordDir').onclick = () => startDirector(true);
+    $('btnStopDir').onclick = () => { stopDirector(); $('recStatus').textContent = '⏹ Regia fermata.'; };
+    $('btnCloseDir').onclick = () => { stopDirector(); $('directorModal').classList.remove('open'); };
+  </script>
+</body>
+</html>

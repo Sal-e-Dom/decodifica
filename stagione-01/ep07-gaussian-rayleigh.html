@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ep. 07 · Gaussian Beam &amp; Rayleigh Explorer | Decodifica by Sal&amp;Dom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --cyan: #00E5FF;
+      --blue: #3B82F6;
+      --coral: #FF5A5F;
+      --emerald: #10B981;
+      --violet: #8B5CF6;
+      --amber: #F59E0B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.09), transparent 36%),
+        radial-gradient(circle at 86% 84%, rgba(255, 90, 95, 0.09), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 34px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 2.5vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(255, 90, 95, 0.24));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-director {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(59, 130, 246, 0.26));
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-director:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.6);
+      color: var(--cyan);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #070B13;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.10);
+    }
+
+    .mode-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+
+    .chip-tem {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      background: rgba(139, 92, 246, 0.10);
+      color: #DDD6FE;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-tem:hover, .chip-tem.active {
+      background: rgba(139, 92, 246, 0.30);
+      color: #fff;
+      border-color: #8B5CF6;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+    }
+
+    .control { margin-bottom: 14px; }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .control-name { font-weight: 600; color: var(--text); }
+    .control-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #0B0F19;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
+      cursor: pointer;
+    }
+
+    .inline-tools { display: flex; gap: 8px; margin-top: 8px; }
+
+    .mini-btn {
+      flex: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover { background: rgba(0, 229, 255, 0.18); }
+
+    .formula-box {
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.85), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 13px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .formula-line {
+      font-size: 13.8px;
+      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tok {
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tok.lit {
+      background: rgba(0, 229, 255, 0.24);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+      border: 1px solid rgba(0, 229, 255, 0.65);
+    }
+
+    .formula-status {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .formula-status strong { color: var(--text); }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* DIRECTOR 9:16 MODAL */
+    .director-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .director-modal.open { display: flex; }
+
+    .director-shell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      max-width: 980px;
+      width: 100%;
+    }
+
+    .phone-frame {
+      height: min(86vh, 760px);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.16);
+      background: #0B0F19;
+    }
+
+    #directorCanvas { width: 100%; height: 100%; display: block; }
+
+    .director-panel {
+      width: 350px;
+      max-width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .director-panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .scene-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+
+    .scene-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .scene-item.active {
+      color: #fff;
+      background: rgba(0, 229, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    .dir-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .dir-btn.primary { background: linear-gradient(135deg, #00E5FF, #3B82F6); color: #05101F; }
+    .dir-btn.rec { background: linear-gradient(135deg, #FF5A5F, #E11D48); color: #fff; }
+    .dir-btn.ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
+
+    .rec-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--cyan);
+      min-height: 18px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="eyebrow"><span class="dot"></span> Decodifica (by Sal&amp;Dom) · Stagione 01 · Optoelettronica · Ep. 07</div>
+        <h1>Gaussian Beam &amp; Rayleigh Explorer — Il Limite della Diffrazione</h1>
+      </div>
+      <div class="actions">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn active" id="btnModeGauss" type="button">Fascio Gaussiano &amp; TEMₙₘ</button>
+          <button class="mode-btn" id="btnModeRayleigh" type="button">Disco di Airy &amp; Rayleigh</button>
+        </div>
+        <button class="btn-director" id="openDirectorBtn" type="button">🎬 Regia &amp; Esporta 9:16</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- COLONNA SINISTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="mainTitle">Fascio Laser Gaussiano · Inviluppo w(z), Fronti R(z) &amp; Sezione TEMₙₘ</div>
+            <span class="pill" id="mainBadge">TEM₀₀ · w₀ = 4.0 μm</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mainCanvas" width="760" height="350"></canvas>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" id="kpi1Lbl">Rayleigh Range z₀</div>
+              <div class="kpi-val" id="kpi1Val" style="color: var(--cyan);">94.5 μm</div>
+              <div class="kpi-sub" id="kpi1Sub">Dove w(z₀) = √2·w₀</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi2Lbl">Divergenza θ</div>
+              <div class="kpi-val" id="kpi2Val" style="color: var(--coral);">2.43°</div>
+              <div class="kpi-sub" id="kpi2Sub">θ = λ₀ / (π·w₀·n)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi3Lbl">Prodotto w₀·θ</div>
+              <div class="kpi-val" id="kpi3Val" style="color: var(--emerald);">0.169 μm</div>
+              <div class="kpi-sub" id="kpi3Sub">Invariante λ₀/(πn)</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="chartTitle">Compromesso Diffrattivo · Stringi w₀ ⇒ Esplode la Divergenza θ!</div>
+            <span class="pill" id="chartBadge">w₀ · θ = λ₀ / (πn) = costante</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="chartCanvas" width="760" height="235"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLONNA DESTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Controlli Ottici</div>
+            <span class="pill" id="ctrlPill">Ponte Chirurgia ↔ Microscopia</span>
+          </div>
+
+          <!-- CONTROLLI GAUSSIANO -->
+          <div id="gaussControls">
+            <div class="presets">
+              <button class="preset-btn" data-preset="g_chirurgia" type="button">Bisturi Laser (w₀ piccolo)</button>
+              <button class="preset-btn" data-preset="g_lidar" type="button">LiDAR Collimato (w₀ grande)</button>
+              <button class="preset-btn" data-preset="g_uv" type="button">Litografia UV (405 nm)</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Beam Waist w₀ (raggio minimo al fuoco)</span>
+                <span class="control-val" id="valW0">4.0 μm</span>
+              </div>
+              <input type="range" id="slW0" min="1.5" max="14.0" step="0.1" value="4.0" data-tok="w0" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Lunghezza d'onda laser λ₀</span>
+                <span class="control-val" id="valLamG">532 nm</span>
+              </div>
+              <input type="range" id="slLamG" min="405" max="1064" step="2" value="532" data-tok="lam" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Indice del mezzo n (Aria → Vetro/Tessuto)</span>
+                <span class="control-val" id="valNG">1.00</span>
+              </div>
+              <input type="range" id="slNG" min="1.00" max="1.50" step="0.02" value="1.00" data-tok="nmed" />
+            </div>
+
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">Modo trasversale Hermite-Gaussiano TEMₙₘ (lobi = (n+1)×(m+1)):</div>
+            <div class="mode-chips">
+              <button class="chip-tem active" data-tem="0,0" type="button">TEM₀₀ (1 lobo)</button>
+              <button class="chip-tem" data-tem="1,0" type="button">TEM₁₀ (2)</button>
+              <button class="chip-tem" data-tem="1,1" type="button">TEM₁₁ (4)</button>
+              <button class="chip-tem" data-tem="2,1" type="button">TEM₂₁ (6)</button>
+              <button class="chip-tem" data-tem="2,2" type="button">TEM₂₂ (9)</button>
+            </div>
+          </div>
+
+          <!-- CONTROLLI RAYLEIGH -->
+          <div id="rayleighControls" class="hidden">
+            <div class="presets">
+              <button class="preset-btn" data-preset="r_resolved" type="button">Ben Risolte</button>
+              <button class="preset-btn" data-preset="r_limit" type="button">Limite Esatto Rayleigh</button>
+              <button class="preset-btn" data-preset="r_blur" type="button">Non Risolte (Fuse!)</button>
+              <button class="preset-btn" data-preset="r_oil" type="button">Microscopio a Olio (n=1.5)</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Separazione angolare due sorgenti Δθ</span>
+                <span class="control-val" id="valSep">1.34 mrad</span>
+              </div>
+              <input type="range" id="slSep" min="0.20" max="3.50" step="0.02" value="1.34" data-tok="sep" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Diametro apertura / lente D</span>
+                <span class="control-val" id="valDiam">0.50 mm</span>
+              </div>
+              <input type="range" id="slDiam" min="0.20" max="1.60" step="0.02" value="0.50" data-tok="diam" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Lunghezza d'onda λ₀</span>
+                <span class="control-val" id="valLamR">550 nm</span>
+              </div>
+              <input type="range" id="slLamR" min="400" max="700" step="5" value="550" data-tok="lamr" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Indice mezzo n (1.00 Aria → 1.50 Olio)</span>
+                <span class="control-val" id="valNR">1.00</span>
+              </div>
+              <input type="range" id="slNR" min="1.00" max="1.52" step="0.02" value="1.00" data-tok="nr" />
+            </div>
+
+            <div class="inline-tools">
+              <button class="mini-btn" id="btnSnapRayleigh" type="button">Vai al Limite 1.22·λ/(nD)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FORMULA VIVA -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Formula Viva</div>
+            <span class="pill" id="formulaTag">Fascio Gaussiano</span>
+          </div>
+
+          <div class="formula-box" id="formulaGauss">
+            <div class="formula-line">
+              <span>w(z) =</span>
+              <span class="tok" data-f="w0">w₀(<b id="fW0">4.0</b>)</span>
+              <span>·√(1 + (z/z₀)²)</span>
+              <span>|</span>
+              <span>z₀ = πw₀²</span>
+              <span class="tok" data-f="nmed">n(<b id="fNG">1.00</b>)</span>
+              <span>/</span>
+              <span class="tok" data-f="lam">λ₀(<b id="fLamG">0.53</b>)</span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span>Divergenza: θ ≈ λ₀ / (π·w₀·n) = <b id="fThetaG" style="color:var(--coral);">2.43°</b></span>
+              <span>·</span>
+              <span class="tok" data-f="tem">TEM<b id="fTem">₀₀</b></span>
+            </div>
+            <div class="formula-status" id="statusGauss">
+              <strong>Compromesso diffrattivo (Domanda d'esame!):</strong> più stringi lo spot w₀ (chirurgia/litografia), più la divergenza θ esplode e la profondità di fuoco 2z₀ crolla! Per un LiDAR collimato serve un w₀ largo.
+            </div>
+          </div>
+
+          <div class="formula-box hidden" id="formulaRayleigh">
+            <div class="formula-line">
+              <span>Δθ_min = 1.22 ·</span>
+              <span class="tok" data-f="lamr">λ₀(<b id="fLamR">550</b>nm)</span>
+              <span>/ (</span>
+              <span class="tok" data-f="nr">n(<b id="fNR">1.00</b>)</span>
+              <span>·</span>
+              <span class="tok" data-f="diam">D(<b id="fDiam">0.50</b>mm)</span>
+              <span>) = <b id="fRayMin" style="color:var(--cyan);">1.34 mrad</b></span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span class="tok" data-f="sep">Separazione Δθ = <b id="fSep">1.34 mrad</b></span>
+              <span>⇒</span>
+              <b id="fRayState" style="color:var(--amber);">APPENA RISOLTE!</b>
+            </div>
+            <div class="formula-status" id="statusRayleigh">
+              <strong>Criterio di Rayleigh:</strong> il picco del Disco di Airy della sorgente 1 cade esattamente sul primo anello scuro della sorgente 2 (primo zero di Bessel J₁ a 3.8317 → fattore 1.22).
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span><strong>Decodifica (by Sal&amp;Dom)</strong> · "La realtà non è magia: è solo una formula che non hai ancora decodificato."</span>
+      <a href="https://github.com/SalvatorePrevete" target="_blank" rel="noopener">github.com/SalvatorePrevete ↗</a>
+    </footer>
+  </div>
+
+  <!-- MODAL REGIA & EXPORT 9:16 -->
+  <div class="director-modal" id="directorModal">
+    <div class="director-shell">
+      <div class="phone-frame">
+        <canvas id="directorCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="director-panel">
+        <div class="eyebrow"><span class="dot"></span> Regia Faceless 9:16 · 1080×1920 · 60fps</div>
+        <h2>Esporta Video Ep. 07 (60s)</h2>
+
+        <label class="toggle-row">
+          <span><strong>Insert Pulito</strong> (nasconde i sottotitoli per montaggio Notebook)</span>
+          <input type="checkbox" id="chkCleanInsert" />
+        </label>
+
+        <div class="scene-list" id="sceneList">
+          <div class="scene-item" data-sc="0"><span>1. Hook · Perché un laser si allarga?</span><span>0:00–0:10</span></div>
+          <div class="scene-item" data-sc="1"><span>2. Compromesso w₀ · θ = costante</span><span>0:10–0:24</span></div>
+          <div class="scene-item" data-sc="2"><span>3. Modi Trasversali TEMₙₘ</span><span>0:24–0:35</span></div>
+          <div class="scene-item" data-sc="3"><span>4. Ponte Bio · Airy &amp; Rayleigh</span><span>0:35–0:48</span></div>
+          <div class="scene-item" data-sc="4"><span>5. Frase-Marchio Decodifica</span><span>0:48–0:54</span></div>
+          <div class="scene-item" data-sc="5"><span>6. CTA · GitHub Lab</span><span>0:54–1:00</span></div>
+        </div>
+
+        <button class="dir-btn primary" id="btnPreviewDir" type="button">▶ Anteprima Regia (60s)</button>
+        <button class="dir-btn rec" id="btnRecordDir" type="button">⏺ Registra &amp; Scarica Video (.webm)</button>
+        <button class="dir-btn ghost" id="btnStopDir" type="button">⏹ Ferma</button>
+        <button class="dir-btn ghost" id="btnCloseDir" type="button">✕ Chiudi Regia</button>
+        <div class="rec-status" id="recStatus">Pronto. Premi "Registra" per scaricare il 9:16.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // MOTORE FISICO ESATTO: FASCIO GAUSSIANO, HERMITE TEM_nm & BESSEL J1 (AIRY)
+    // =========================================================================
+    function calcGaussian(w0Um, lamNm, nMed) {
+      const lamUm = lamNm / 1000;
+      const z0 = (Math.PI * w0Um * w0Um * nMed) / lamUm; // um
+      const thetaRad = lamUm / (Math.PI * w0Um * nMed);
+      const thetaDeg = thetaRad * (180 / Math.PI);
+      const bpp = w0Um * thetaRad; // = lamUm / (pi * nMed)
+      return { lamUm, z0, thetaRad, thetaDeg, bpp };
+    }
+
+    function hermite(n, x) {
+      if (n === 0) return 1;
+      if (n === 1) return 2 * x;
+      if (n === 2) return 4 * x * x - 2;
+      return 8 * x * x * x - 12 * x;
+    }
+
+    function besselJ1(x) {
+      const ax = Math.abs(x);
+      if (ax < 1e-8) return 0.5 * x;
+      if (ax < 10.0) {
+        let sum = 0;
+        let term = 0.5 * ax;
+        for (let k = 0; k <= 20; k++) {
+          sum += term;
+          term *= -(0.25 * ax * ax) / ((k + 1) * (k + 2));
+        }
+        return x < 0 ? -sum : sum;
+      }
+      const ang = ax - 0.75 * Math.PI;
+      const res = Math.sqrt(2 / (Math.PI * ax)) * (Math.cos(ang) + (3 / (8 * ax)) * Math.sin(ang));
+      return x < 0 ? -res : res;
+    }
+
+    function airyIntensity(u) {
+      // u = (pi * n * D / lambda) * sin(theta)
+      if (Math.abs(u) < 1e-6) return 1.0;
+      const v = (2 * besselJ1(u)) / u;
+      return v * v;
+    }
+
+    function calcRayleigh(sepMrad, diamMm, lamNm, nMed) {
+      const minMrad = (1.22 * (lamNm * 1e-6) / (nMed * diamMm)) * 1000; // mrad
+      const ratio = sepMrad / minMrad;
+      return { minMrad, ratio };
+    }
+
+    function wavelengthToRGB(wl) {
+      let r = 0, g = 0, b = 0;
+      if (wl >= 380 && wl < 440) { r = -(wl - 440) / 60; b = 1; }
+      else if (wl >= 440 && wl < 490) { g = (wl - 440) / 50; b = 1; }
+      else if (wl >= 490 && wl < 510) { g = 1; b = -(wl - 510) / 20; }
+      else if (wl >= 510 && wl < 580) { r = (wl - 510) / 70; g = 1; }
+      else if (wl >= 580 && wl < 645) { r = 1; g = -(wl - 645) / 65; }
+      else if (wl >= 645 && wl <= 750) { r = 1; }
+      else { r = 1; g = 0.28; b = 0.28; } // NIR visualizzato in rosso intenso
+      return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+    }
+
+    // =========================================================================
+    // STATO APPLICAZIONE
+    // =========================================================================
+    const state = {
+      mode: 'GAUSS', // 'GAUSS' | 'RAYLEIGH'
+      w0: 4.0,
+      lamG: 532,
+      nG: 1.00,
+      temN: 0,
+      temM: 0,
+      sep: 1.34,
+      diam: 0.50,
+      lamR: 550,
+      nR: 1.00,
+      litTimer: null,
+      t: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function highlightToken(tok) {
+      document.querySelectorAll('.tok').forEach(el => el.classList.toggle('lit', el.dataset.f === tok));
+      clearTimeout(state.litTimer);
+      state.litTimer = setTimeout(() => {
+        document.querySelectorAll('.tok').forEach(el => el.classList.remove('lit'));
+      }, 1400);
+    }
+
+    const subDigits = ['₀', '₁', '₂', '₃'];
+
+    function syncUI() {
+      const isG = state.mode === 'GAUSS';
+      $('btnModeGauss').classList.toggle('active', isG);
+      $('btnModeRayleigh').classList.toggle('active', !isG);
+      $('gaussControls').classList.toggle('hidden', !isG);
+      $('rayleighControls').classList.toggle('hidden', isG);
+      $('formulaGauss').classList.toggle('hidden', !isG);
+      $('formulaRayleigh').classList.toggle('hidden', isG);
+
+      $('slW0').value = state.w0;
+      $('slLamG').value = state.lamG;
+      $('slNG').value = state.nG;
+      $('slSep').value = state.sep;
+      $('slDiam').value = state.diam;
+      $('slLamR').value = state.lamR;
+      $('slNR').value = state.nR;
+
+      document.querySelectorAll('.chip-tem').forEach(c => {
+        c.classList.toggle('active', c.dataset.tem === `${state.temN},${state.temM}`);
+      });
+
+      if (isG) {
+        const g = calcGaussian(state.w0, state.lamG, state.nG);
+        const temLbl = `TEM${subDigits[state.temN]}${subDigits[state.temM]}`;
+        $('mainTitle').textContent = 'Fascio Laser Gaussiano · Inviluppo w(z), Fronti R(z) & Sezione TEMₙₘ';
+        $('chartTitle').textContent = 'Compromesso Diffrattivo · Stringi w₀ ⇒ Esplode la Divergenza θ!';
+        $('chartBadge').textContent = `w₀ · θ = ${g.bpp.toFixed(3)} μm·rad (Costante!)`;
+        $('formulaTag').textContent = 'Fascio Gaussiano';
+        $('ctrlPill').textContent = `Lobi ${(state.temN+1)*(state.temM+1)} · R(z₀) = 2z₀`;
+        $('mainBadge').textContent = `${temLbl} · w₀ = ${state.w0.toFixed(1)} μm · z₀ = ${g.z0.toFixed(0)} μm`;
+
+        $('valW0').textContent = `${state.w0.toFixed(1)} μm`;
+        $('valLamG').textContent = `${state.lamG} nm${state.lamG > 700 ? ' (NIR)' : ''}`;
+        $('valNG').textContent = state.nG.toFixed(2);
+
+        $('kpi1Lbl').textContent = 'Rayleigh Range z₀';
+        $('kpi1Val').textContent = g.z0 >= 1000 ? `${(g.z0/1000).toFixed(2)} mm` : `${g.z0.toFixed(1)} μm`;
+        $('kpi1Val').style.color = 'var(--cyan)';
+        $('kpi1Sub').textContent = `Confocale 2z₀ · w=√2·w₀`;
+
+        $('kpi2Lbl').textContent = 'Semi-divergenza θ';
+        $('kpi2Val').textContent = `${g.thetaDeg.toFixed(2)}°`;
+        $('kpi2Val').style.color = g.thetaDeg > 4 ? 'var(--coral)' : 'var(--emerald)';
+        $('kpi2Sub').textContent = `θ = λ₀ / (π·w₀·n)`;
+
+        $('kpi3Lbl').textContent = 'Prodotto w₀ · θ';
+        $('kpi3Val').textContent = `${g.bpp.toFixed(3)}`;
+        $('kpi3Val').style.color = 'var(--emerald)';
+        $('kpi3Sub').textContent = 'μm·rad (Invariante!)';
+
+        $('fW0').textContent = state.w0.toFixed(1);
+        $('fNG').textContent = state.nG.toFixed(2);
+        $('fLamG').textContent = g.lamUm.toFixed(2);
+        $('fThetaG').textContent = `${g.thetaDeg.toFixed(2)}°`;
+        $('fTem').textContent = `${subDigits[state.temN]}${subDigits[state.temM]}`;
+
+        if (state.w0 <= 2.4) {
+          $('statusGauss').innerHTML = `<strong>Spot ultra-stretto (Chirurgia / Litografia):</strong> lo spot è minuscolo (w₀=${state.w0.toFixed(1)} μm), ma la diffrazione fa esplodere la divergenza a <b>${g.thetaDeg.toFixed(1)}°</b> e accorcia la profondità di fuoco z₀ a soli <b>${g.z0.toFixed(0)} μm</b>!`;
+        } else if (state.w0 >= 10.0) {
+          $('statusGauss').innerHTML = `<strong>Fascio collimato (LiDAR / Spazio):</strong> allargando il waist iniziale w₀, la divergenza crolla a <b>${g.thetaDeg.toFixed(2)}°</b> e il fascio rimane parallelo molto più a lungo!`;
+        } else {
+          $('statusGauss').innerHTML = `<strong>Fronti d'onda R(z):</strong> al waist (z=0) i fronti sono perfettamente piani (R=∞), raggiungono la massima curvatura proprio a z=±z₀ (R=2z₀) e in campo lontano diventano sfere!`;
+        }
+
+        drawTradeoffChart($('chartCanvas'), state);
+      } else {
+        const r = calcRayleigh(state.sep, state.diam, state.lamR, state.nR);
+        $('mainTitle').textContent = 'Diffrazione da Apertura Circolare · Dischi di Airy 2D (Bessel J₁)';
+        $('chartTitle').textContent = 'Criterio di Rayleigh · Profilo 1D delle Due Sorgenti & Somma Totale';
+        $('chartBadge').textContent = `Δθ_min = 1.22·λ₀/(n·D) = ${r.minMrad.toFixed(2)} mrad`;
+        $('formulaTag').textContent = 'Criterio di Rayleigh';
+        $('ctrlPill').textContent = state.nR > 1.3 ? 'Microscopio a Olio!' : 'Telescopio / Fotocamera';
+
+        $('valSep').textContent = `${state.sep.toFixed(2)} mrad`;
+        $('valDiam').textContent = `${state.diam.toFixed(2)} mm`;
+        $('valLamR').textContent = `${state.lamR} nm`;
+        $('valNR').textContent = state.nR.toFixed(2);
+
+        const stateLabel = r.ratio >= 1.06 ? 'RISOLTE' : (r.ratio >= 0.94 ? 'LIMITE!' : 'FUSE (BLUR)');
+        const stateCol = r.ratio >= 1.06 ? 'var(--emerald)' : (r.ratio >= 0.94 ? 'var(--amber)' : 'var(--coral)');
+
+        $('mainBadge').textContent = r.ratio >= 1.06
+          ? `✓ 2 SORGENTI DISTINTE (Δθ > Δθ_min)`
+          : (r.ratio >= 0.94 ? `● LIMITE DI RAYLEIGH (Δθ ≈ Δθ_min)` : `✕ NON RISOLTE (1 MACCHIA UNICA)`);
+
+        $('kpi1Lbl').textContent = 'Limite Δθ_min';
+        $('kpi1Val').textContent = `${r.minMrad.toFixed(2)}`;
+        $('kpi1Val').style.color = 'var(--cyan)';
+        $('kpi1Sub').textContent = 'mrad (1.22·λ/(nD))';
+
+        $('kpi2Lbl').textContent = 'Separazione Δθ';
+        $('kpi2Val').textContent = `${state.sep.toFixed(2)}`;
+        $('kpi2Val').style.color = 'var(--violet)';
+        $('kpi2Sub').textContent = `Rapporto ${(r.ratio).toFixed(2)}× limite`;
+
+        $('kpi3Lbl').textContent = 'Verdetto Ottico';
+        $('kpi3Val').textContent = stateLabel;
+        $('kpi3Val').style.color = stateCol;
+        $('kpi3Sub').textContent = r.ratio < 0.94 ? 'Serve D più grande o λ blu!' : 'Picchi separabili';
+
+        $('fLamR').textContent = state.lamR;
+        $('fNR').textContent = state.nR.toFixed(2);
+        $('fDiam').textContent = state.diam.toFixed(2);
+        $('fRayMin').textContent = `${r.minMrad.toFixed(2)} mrad`;
+        $('fSep').textContent = `${state.sep.toFixed(2)} mrad`;
+        $('fRayState').textContent = stateLabel;
+        $('fRayState').style.color = stateCol;
+
+        if (r.ratio < 0.94) {
+          $('statusRayleigh').innerHTML = `<strong>Sotto il limite di Rayleigh:</strong> i due Dischi di Airy si fondono in un'unica macchia! Per separarli puoi: 1) aumentare il diametro lente <b>D</b>, 2) usare luce più blu (<b>λ</b> minore) o 3) immergere in olio (<b>n = 1.5</b>, microscopia biomedica!).`;
+        } else if (r.ratio <= 1.06) {
+          $('statusRayleigh').innerHTML = `<strong>Esatto Limite di Rayleigh:</strong> il massimo della sorgente rossa cade esattamente sul primo anello scuro (zero di J₁) della sorgente blu — la soglia fisica di ogni fotocamera, telescopio o microscopio!`;
+        } else {
+          $('statusRayleigh').innerHTML = `<strong>Sorgenti ben risolte:</strong> tra i due picchi c'è un avvallamento netto, quindi il sensore o l'occhio umano distingue chiaramente due oggetti separati.`;
+        }
+
+        drawRayleighChart($('chartCanvas'), state);
+      }
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 1: FASCIO GAUSSIANO + FRONTI R(z) + SEZIONE 2D TEM_nm
+    // =========================================================================
+    function drawGaussianScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const splitX = Math.round(W * 0.66);
+      const g = calcGaussian(cfg.w0, cfg.lamG, cfg.nG);
+      const [lr, lg, lb] = wavelengthToRGB(cfg.lamG);
+      const beamCol = `rgb(${lr},${lg},${lb})`;
+
+      // Griglia lato sinistro
+      ctx.strokeStyle = 'rgba(148,163,184,0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < splitX; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(splitX, y); ctx.stroke(); }
+
+      const zMax = 300; // +-300 um
+      const rMax = 34;  // +-34 um
+      const cx = splitX * 0.50;
+      const cy = H * 0.50;
+      const xOfZ = (z) => 22 + ((z + zMax) / (2 * zMax)) * (splitX - 44);
+      const dyOfR = (r) => (r / rMax) * (H * 0.44);
+
+      // Asse ottico z
+      ctx.save();
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+      ctx.beginPath(); ctx.moveTo(16, cy); ctx.lineTo(splitX - 16, cy); ctx.stroke();
+      ctx.restore();
+
+      // Zona di collimazione di Rayleigh [-z0, +z0]
+      const z0Clamped = Math.min(zMax, g.z0);
+      const xZ0L = xOfZ(-z0Clamped), xZ0R = xOfZ(z0Clamped);
+      ctx.fillStyle = 'rgba(0, 229, 255, 0.07)';
+      ctx.fillRect(xZ0L, 30, xZ0R - xZ0L, H - 56);
+      if (g.z0 < zMax) {
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(xZ0L, 34); ctx.lineTo(xZ0L, H - 28);
+        ctx.moveTo(xZ0R, 34); ctx.lineTo(xZ0R, H - 28);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Riempimento morbido del fascio Gaussiano
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const z = -zMax + (i / 160) * 2 * zMax;
+        const wz = cfg.w0 * Math.sqrt(1 + Math.pow(z / g.z0, 2));
+        const x = xOfZ(z), y = cy - Math.min(H * 0.48, dyOfR(wz));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      for (let i = 160; i >= 0; i--) {
+        const z = -zMax + (i / 160) * 2 * zMax;
+        const wz = cfg.w0 * Math.sqrt(1 + Math.pow(z / g.z0, 2));
+        const x = xOfZ(z), y = cy + Math.min(H * 0.48, dyOfR(wz));
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      const bgGrad = ctx.createLinearGradient(0, cy - 120, 0, cy + 120);
+      bgGrad.addColorStop(0, `rgba(${lr},${lg},${lb}, 0.06)`);
+      bgGrad.addColorStop(0.5, `rgba(${lr},${lg},${lb}, 0.34)`);
+      bgGrad.addColorStop(1, `rgba(${lr},${lg},${lb}, 0.06)`);
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Asintoti di campo lontano r = +- (w0/z0)*z
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(255, 90, 95, 0.48)';
+      ctx.lineWidth = 1.4;
+      const rFar = Math.min(rMax * 1.1, (cfg.w0 / g.z0) * zMax);
+      ctx.beginPath();
+      ctx.moveTo(xOfZ(-zMax), cy - dyOfR(rFar)); ctx.lineTo(xOfZ(zMax), cy + dyOfR(rFar));
+      ctx.moveTo(xOfZ(-zMax), cy + dyOfR(rFar)); ctx.lineTo(xOfZ(zMax), cy - dyOfR(rFar));
+      ctx.stroke();
+      ctx.restore();
+
+      // Curve iperboliche +-w(z)
+      ctx.save();
+      ctx.strokeStyle = beamCol;
+      ctx.lineWidth = 3;
+      ctx.shadowColor = beamCol;
+      ctx.shadowBlur = 12;
+      for (const sgn of [-1, 1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const z = -zMax + (i / 160) * 2 * zMax;
+          const wz = cfg.w0 * Math.sqrt(1 + Math.pow(z / g.z0, 2));
+          const x = xOfZ(z), y = cy + sgn * Math.min(H * 0.48, dyOfR(wz));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Fronti d'onda curvi animati che avanzano lungo +z (R(z) = z(1 + (z0/z)^2))
+      const stepZ = 42;
+      const zOffset = (time * 58) % stepZ;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.62)';
+      ctx.lineWidth = 1.6;
+      for (let z = -zMax + zOffset; z <= zMax; z += stepZ) {
+        const wz = cfg.w0 * Math.sqrt(1 + Math.pow(z / g.z0, 2));
+        const rSpan = Math.min(rMax * 1.05, wz * 0.95);
+        // Curvatura 1/R(z) = z / (z^2 + z0^2)
+        const invR = z / (z * z + g.z0 * g.z0);
+        ctx.beginPath();
+        for (let j = -14; j <= 14; j++) {
+          const r = (j / 14) * rSpan;
+          // Sagitta parabolica: dz = - r^2 / (2 R(z)) (fronti convessi verso l'esterno)
+          const dz = -0.5 * r * r * invR * 3.8; // leggermente enfatizzato per chiarezza visiva
+          const px = xOfZ(z - dz);
+          const py = cy + dyOfR(r);
+          if (j === -14) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      // Quota Beam Waist w0 in z=0
+      const w0Px = dyOfR(cfg.w0);
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(cx, cy - w0Px); ctx.lineTo(cx, cy + w0Px); ctx.stroke();
+      ctx.fillStyle = '#6EE7B7';
+      ctx.font = '700 11.5px "JetBrains Mono", monospace';
+      ctx.fillText(`2w₀`, cx + 6, cy + 4);
+
+      // Etichette
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillText(g.z0 < zMax ? `−z₀` : 'ZONA COLLIMATA', Math.max(18, xZ0L - 10), 22);
+      if (g.z0 < zMax) ctx.fillText(`+z₀`, xZ0R - 10, 22);
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText('z = 0 (Fronti Piani)', cx - 64, H - 12);
+      ctx.fillStyle = '#FDA4AF';
+      ctx.fillText(`θ = ${g.thetaDeg.toFixed(1)}°`, splitX - 88, 24);
+
+      // =======================================================================
+      // LATO DESTRO: SEZIONE TRASVERSA 2D DEL MODO TEM_nm
+      // =======================================================================
+      ctx.fillStyle = '#0B1220';
+      ctx.fillRect(splitX, 0, W - splitX, H);
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+      const rx = splitX + (W - splitX) / 2;
+      const ry = H * 0.51;
+      const boxS = Math.min((W - splitX) * 0.80, H * 0.68);
+      const gridN = 46;
+      const cell = boxS / gridN;
+      const x0 = rx - boxS / 2, y0 = ry - boxS / 2;
+
+      // Calcola intensità Hermite-Gaussiana su griglia e normalizza al picco
+      let maxI = 1e-9;
+      const vals = new Float32Array(gridN * gridN);
+      const span = 2.35; // in unità di w(z)
+      for (let iy = 0; iy < gridN; iy++) {
+        const ny = ((iy + 0.5) / gridN * 2 - 1) * span;
+        const hm = hermite(cfg.temM, Math.SQRT2 * ny);
+        for (let ix = 0; ix < gridN; ix++) {
+          const nx = ((ix + 0.5) / gridN * 2 - 1) * span;
+          const hn = hermite(cfg.temN, Math.SQRT2 * nx);
+          const env = Math.exp(-(nx * nx + ny * ny));
+          const amp = hn * hm * env;
+          const I = amp * amp;
+          vals[iy * gridN + ix] = I;
+          if (I > maxI) maxI = I;
+        }
+      }
+
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(x0, y0, boxS, boxS, 14); ctx.clip();
+      ctx.fillStyle = '#05070D';
+      ctx.fillRect(x0, y0, boxS, boxS);
+
+      for (let iy = 0; iy < gridN; iy++) {
+        for (let ix = 0; ix < gridN; ix++) {
+          const norm = Math.pow(vals[iy * gridN + ix] / maxI, 0.72);
+          if (norm < 0.015) continue;
+          const rC = Math.min(255, Math.round(lr * norm + 90 * norm * norm));
+          const gC = Math.min(255, Math.round(lg * norm + 90 * norm * norm));
+          const bC = Math.min(255, Math.round(lb * norm + 90 * norm * norm));
+          ctx.fillStyle = `rgb(${rC},${gC},${bC})`;
+          ctx.fillRect(x0 + ix * cell, y0 + iy * cell, cell + 0.8, cell + 0.8);
+        }
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x0, y0, boxS, boxS, 14); ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 12.5px "Space Grotesk", sans-serif';
+      ctx.fillText(`SEZIONE TRASVERSA TEM${subDigits[cfg.temN]}${subDigits[cfg.temM]}`, rx, 28);
+      ctx.fillStyle = '#C4B5FD';
+      ctx.font = '700 11.5px "JetBrains Mono", monospace';
+      ctx.fillText(`${(cfg.temN+1)*(cfg.temM+1)} LOBI · 86.5% POTENZA ENTRO w`, rx, H - 16);
+      ctx.textAlign = 'left';
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 2: DISCHI DI AIRY 2D DI DUE SORGENTI (STELLE / CELLULE)
+    // =========================================================================
+    function drawRayleighScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const r = calcRayleigh(cfg.sep, cfg.diam, cfg.lamR, cfg.nR);
+      const [lr, lg, lb] = wavelengthToRGB(cfg.lamR);
+
+      // Vista microscopio/telescopio 2D al centro (sinistra) + schema lente (destra)
+      const splitX = Math.round(W * 0.62);
+      const cx = splitX * 0.50, cy = H * 0.52;
+      const viewR = Math.min(splitX * 0.44, H * 0.40);
+
+      // Griglia pixel 2D dentro il cerchio del sensore
+      const gridW = 92, gridH = 74;
+      const boxW = viewR * 2.1, boxH = viewR * 1.75;
+      const x0 = cx - boxW / 2, y0 = cy - boxH / 2;
+      const cw = boxW / gridW, ch = boxH / gridH;
+      const fovMrad = 5.5; // campo visivo +-2.75 mrad
+      const kAiry = (Math.PI * cfg.nR * cfg.diam) / (cfg.lamR * 1e-6) * 1e-3; // u per 1 mrad
+
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(x0, y0, boxW, boxH, 18); ctx.clip();
+      ctx.fillStyle = '#04060C';
+      ctx.fillRect(x0, y0, boxW, boxH);
+
+      for (let iy = 0; iy < gridH; iy++) {
+        const angY = ((iy + 0.5) / gridH - 0.5) * (fovMrad * (gridH / gridW));
+        for (let ix = 0; ix < gridW; ix++) {
+          const angX = ((ix + 0.5) / gridW - 0.5) * fovMrad;
+          const r1 = Math.hypot(angX + cfg.sep * 0.5, angY);
+          const r2 = Math.hypot(angX - cfg.sep * 0.5, angY);
+          const I1 = airyIntensity(kAiry * r1);
+          const I2 = airyIntensity(kAiry * r2);
+          // Gamma compression per far vedere bene gli anelli concentrici di Airy!
+          const Itot = Math.min(1.6, I1 + I2);
+          const v = Math.pow(Math.min(1, Itot), 0.42);
+          if (v < 0.025) continue;
+          const rC = Math.min(255, Math.round(lr * v + 115 * Math.pow(Math.min(1, Itot), 1.6)));
+          const gC = Math.min(255, Math.round(lg * v + 115 * Math.pow(Math.min(1, Itot), 1.6)));
+          const bC = Math.min(255, Math.round(lb * v + 115 * Math.pow(Math.min(1, Itot), 1.6)));
+          ctx.fillStyle = `rgb(${rC},${gC},${bC})`;
+          ctx.fillRect(x0 + ix * cw, y0 + iy * ch, cw + 0.8, ch + 0.8);
+        }
+      }
+      ctx.restore();
+
+      const borderCol = r.ratio >= 1.06 ? '#10B981' : (r.ratio >= 0.94 ? '#F59E0B' : '#FF5A5F');
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.roundRect(x0, y0, boxW, boxH, 18); ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 12.5px "Space Grotesk", sans-serif';
+      ctx.fillText('IMMAGINE SUL SENSORE · DISCHI DI AIRY 2D', cx, 24);
+      ctx.fillStyle = borderCol;
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText(
+        r.ratio >= 1.06 ? '✓ 2 PUNTI DISTINTI' : (r.ratio >= 0.94 ? '● APPENA RISOLTE (RAYLEIGH)' : '✕ UNICA MACCHIA SFOCATA'),
+        cx, H - 12
+      );
+
+      // LATO DESTRO: SCHEMA APERTURA CIRCOLARE D
+      ctx.fillStyle = '#0B1220';
+      ctx.fillRect(splitX, 0, W - splitX, H);
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+      const rx = splitX + (W - splitX) / 2;
+      const lensY = H * 0.50;
+      const apPx = Math.max(24, Math.min(130, (cfg.diam / 1.6) * 125));
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 12.5px "Space Grotesk", sans-serif';
+      ctx.fillText('APERTURA LENTE D', rx, 26);
+
+      // Diaframma fisico scuro + apertura circolare luminosa
+      ctx.fillStyle = '#1E293B';
+      ctx.strokeStyle = 'rgba(148,163,184,0.4)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(rx, lensY, 82, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      const apG = ctx.createRadialGradient(rx, lensY, 4, rx, lensY, apPx * 0.62);
+      apG.addColorStop(0, `rgba(${lr},${lg},${lb}, 0.85)`);
+      apG.addColorStop(1, `rgba(0, 229, 255, 0.25)`);
+      ctx.fillStyle = apG;
+      ctx.beginPath(); ctx.arc(rx, lensY, apPx * 0.60, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#67E8F9';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText(`D = ${cfg.diam.toFixed(2)} mm`, rx, lensY + 106);
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText(`n = ${cfg.nR.toFixed(2)} · λ = ${cfg.lamR} nm`, rx, lensY + 126);
+      ctx.textAlign = 'left';
+    }
+
+    // =========================================================================
+    // GRAFICO 1: COMPROMESSO DIFFRATTIVO θ(w₀) = λ₀ / (π·w₀·n)
+    // =========================================================================
+    function drawTradeoffChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 52, r: 22, t: 22, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const wMin = 1.5, wMax = 14.0, thMax = 12.0; // gradi
+      const xOf = (w) => pad.l + ((w - wMin) / (wMax - wMin)) * pw;
+      const yOf = (deg) => pad.t + ph * (1 - Math.min(thMax, deg) / thMax);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let d = 0; d <= thMax; d += 3) {
+        const y = yOf(d);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`${d}°`, 12, y + 4);
+      }
+      for (let w = 2; w <= 14; w += 2) {
+        ctx.fillText(`${w}μm`, xOf(w) - 12, pad.t + ph + 22);
+      }
+
+      // Iperbole θ(w0)
+      ctx.save();
+      ctx.strokeStyle = '#FF5A5F';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#FF5A5F';
+      ctx.shadowBlur = 9;
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const w = wMin + (i / 200) * (wMax - wMin);
+        const g = calcGaussian(w, cfg.lamG, cfg.nG);
+        const x = xOf(w), y = yOf(g.thetaDeg);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Cursore w0 corrente
+      const cur = calcGaussian(cfg.w0, cfg.lamG, cfg.nG);
+      const xC = xOf(cfg.w0), yC = yOf(cur.thetaDeg);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(xC, pad.t); ctx.lineTo(xC, pad.t + ph); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(xC, yC, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#00E5FF'; ctx.lineWidth = 2.5; ctx.stroke();
+
+      ctx.fillStyle = '#FDA4AF';
+      ctx.fillText('← Spot minuscolo (Chirurgia): θ esplode!', pad.l + 10, pad.t + 16);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#6EE7B7';
+      ctx.fillText('Spot largo (LiDAR): fascio collimato →', pad.l + pw - 8, pad.t + ph - 12);
+      ctx.textAlign = 'left';
+    }
+
+    // =========================================================================
+    // GRAFICO 2: PROFILO 1D CRITERIO DI RAYLEIGH (SORGENTE 1, 2 E SOMMA)
+    // =========================================================================
+    function drawRayleighChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 48, r: 22, t: 22, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const span = 3.2; // +-3.2 mrad
+      const kAiry = (Math.PI * cfg.nR * cfg.diam) / (cfg.lamR * 1e-6) * 1e-3;
+      const xOf = (a) => pad.l + ((a + span) / (2 * span)) * pw;
+      const yOf = (v) => pad.t + ph * (1 - Math.min(1.5, v) / 1.5);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (const v of [0, 0.5, 1.0, 1.5]) {
+        const y = yOf(v);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(v.toFixed(1), 10, y + 4);
+      }
+      for (let a = -3; a <= 3; a += 1) {
+        ctx.fillText(`${a}`, xOf(a) - 6, pad.t + ph + 22);
+      }
+
+      // Sorgente 1 (Blu tratteggiata) e Sorgente 2 (Corallo tratteggiata)
+      function plotCurve(fn, col, dash, lw) {
+        ctx.save();
+        if (dash) ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = lw;
+        if (!dash) { ctx.shadowColor = col; ctx.shadowBlur = 9; }
+        ctx.beginPath();
+        for (let i = 0; i <= 260; i++) {
+          const a = -span + (i / 260) * 2 * span;
+          const x = xOf(a), y = yOf(fn(a));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      plotCurve((a) => airyIntensity(kAiry * (a + cfg.sep * 0.5)), 'rgba(59, 130, 246, 0.85)', true, 2);
+      plotCurve((a) => airyIntensity(kAiry * (a - cfg.sep * 0.5)), 'rgba(255, 90, 95, 0.85)', true, 2);
+      plotCurve((a) => airyIntensity(kAiry * (a + cfg.sep * 0.5)) + airyIntensity(kAiry * (a - cfg.sep * 0.5)), '#00E5FF', false, 3);
+
+      ctx.fillStyle = '#00E5FF'; ctx.fillText('— Intensità Somma (Sensore)', pad.l + 10, pad.t + 16);
+      ctx.fillStyle = '#93C5FD'; ctx.fillText('--- Sorgente S₁   ', pad.l + 10, pad.t + 34);
+      ctx.fillStyle = '#FDA4AF'; ctx.fillText('--- Sorgente S₂', pad.l + 130, pad.t + 34);
+    }
+
+    // =========================================================================
+    // EVENTI UI
+    // =========================================================================
+    $('btnModeGauss').onclick = () => { state.mode = 'GAUSS'; syncUI(); };
+    $('btnModeRayleigh').onclick = () => { state.mode = 'RAYLEIGH'; syncUI(); };
+
+    ['slW0', 'slLamG', 'slNG', 'slSep', 'slDiam', 'slLamR', 'slNR'].forEach(id => {
+      $(id).addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (id === 'slW0') state.w0 = v;
+        if (id === 'slLamG') state.lamG = v;
+        if (id === 'slNG') state.nG = v;
+        if (id === 'slSep') state.sep = v;
+        if (id === 'slDiam') state.diam = v;
+        if (id === 'slLamR') state.lamR = v;
+        if (id === 'slNR') state.nR = v;
+        highlightToken(e.target.dataset.tok);
+        syncUI();
+      });
+    });
+
+    document.querySelectorAll('.chip-tem').forEach(btn => {
+      btn.onclick = () => {
+        const [n, m] = btn.dataset.tem.split(',').map(Number);
+        state.temN = n; state.temM = m;
+        highlightToken('tem');
+        syncUI();
+      };
+    });
+
+    $('btnSnapRayleigh').onclick = () => {
+      const r = calcRayleigh(state.sep, state.diam, state.lamR, state.nR);
+      state.sep = parseFloat(r.minMrad.toFixed(2));
+      highlightToken('sep');
+      syncUI();
+    };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        const p = btn.dataset.preset;
+        if (p === 'g_chirurgia') { state.mode = 'GAUSS'; state.w0 = 1.7; state.lamG = 532; state.nG = 1.00; state.temN = 0; state.temM = 0; }
+        if (p === 'g_lidar') { state.mode = 'GAUSS'; state.w0 = 12.0; state.lamG = 905; state.nG = 1.00; state.temN = 0; state.temM = 0; }
+        if (p === 'g_uv') { state.mode = 'GAUSS'; state.w0 = 2.5; state.lamG = 405; state.nG = 1.00; state.temN = 0; state.temM = 0; }
+        if (p === 'r_resolved') { state.mode = 'RAYLEIGH'; state.diam = 0.50; state.lamR = 550; state.nR = 1.00; state.sep = 2.10; }
+        if (p === 'r_limit') { state.mode = 'RAYLEIGH'; state.diam = 0.50; state.lamR = 550; state.nR = 1.00; state.sep = 1.34; }
+        if (p === 'r_blur') { state.mode = 'RAYLEIGH'; state.diam = 0.50; state.lamR = 550; state.nR = 1.00; state.sep = 0.72; }
+        if (p === 'r_oil') { state.mode = 'RAYLEIGH'; state.diam = 0.50; state.lamR = 450; state.nR = 1.50; state.sep = 0.78; }
+        syncUI();
+      };
+    });
+
+    function mainLoop() {
+      state.t += 0.016;
+      if (state.mode === 'GAUSS') drawGaussianScene($('mainCanvas'), state, state.t);
+      else drawRayleighScene($('mainCanvas'), state, state.t);
+      requestAnimationFrame(mainLoop);
+    }
+    syncUI();
+    mainLoop();
+
+    // =========================================================================
+    // MOTORE REGIA & EXPORT VIDEO 9:16 (1080×1920 · 60 SECONDI · 60 FPS)
+    // =========================================================================
+    const TOTAL_DUR = 60.0;
+    const dir = { running: false, recording: false, startPerf: 0, raf: null, recorder: null, chunks: [] };
+    const offMain = document.createElement('canvas'); offMain.width = 960; offMain.height = 460;
+    const offChart = document.createElement('canvas'); offChart.width = 960; offChart.height = 310;
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeOut = (x) => { const t = clamp01(x); return 1 - Math.pow(1 - t, 3); };
+    const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+
+    function wrapText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(' ');
+      let line = '', yy = y;
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lineH; }
+        else line = test;
+      }
+      if (line) ctx.fillText(line, x, yy);
+    }
+
+    function drawDirectorFrame(sec) {
+      const cv = $('directorCanvas');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      const cleanInsert = $('chkCleanInsert').checked;
+
+      const bg = ctx.createRadialGradient(W*0.2, H*0.14, 40, W*0.5, H*0.5, H*0.85);
+      bg.addColorStop(0, '#0F2440');
+      bg.addColorStop(0.55, '#0B0F19');
+      bg.addColorStop(1, '#06080F');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('● DECODIFICA · EP. 07 · OPTOELETTRONICA', 60, 86);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(60, 108, W - 120, 6);
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillRect(60, 108, (W - 120) * clamp01(sec / TOTAL_DUR), 6);
+
+      let scIdx = 0;
+      if (sec < 10) scIdx = 0;
+      else if (sec < 24) scIdx = 1;
+      else if (sec < 35) scIdx = 2;
+      else if (sec < 48) scIdx = 3;
+      else if (sec < 54) scIdx = 4;
+      else scIdx = 5;
+      document.querySelectorAll('.scene-item').forEach((el, i) => el.classList.toggle('active', i === scIdx));
+
+      let simCfg = { mode: 'GAUSS', w0: 4.5, lamG: 532, nG: 1.0, temN: 0, temM: 0, sep: 2.1, diam: 0.50, lamR: 550, nR: 1.0 };
+      let headline = '', subline = '', formulaTxt = '', formulaLit = '';
+
+      if (sec < 10) {
+        // SCENA 1: HOOK PERCHÉ IL LASER SI ALLARGA
+        simCfg.w0 = 3.2;
+        headline = 'PERCHÉ UN LASER NON RESTA SOTTILE PER SEMPRE?';
+        subline = 'Nei film è una linea dritta infinita. Nella realtà ogni laser è un Fascio Gaussiano che si allarga per diffrazione!';
+        formulaTxt = 'w(z) = w₀ · √(1 + (z / z₀)²)';
+        formulaLit = 'Al fuoco (z=0) i fronti sono piani; in campo lontano si aprono a cono!';
+      } else if (sec < 24) {
+        // SCENA 2: COMPROMESSO DIFFRATTIVO w0 * theta = costante
+        const p = clamp01((sec - 10.8) / 11.0);
+        simCfg.w0 = lerp(11.0, 1.6, Math.sin(p * Math.PI * 0.85));
+        const g = calcGaussian(simCfg.w0, 532, 1.0);
+        headline = 'PIÙ LO STRINGI, PIÙ ESPLODE SUBITO DOPO!';
+        subline = 'Vale un vincolo fisico invalicabile: w₀·θ = λ₀/(πn). Chirurgia laser = spot minuscolo ma fuoco cortissimo!';
+        formulaTxt = `w₀ = ${simCfg.w0.toFixed(1)} μm  ⇒  θ = ${g.thetaDeg.toFixed(2)}°`;
+        formulaLit = `Prodotto invariante w₀·θ = ${g.bpp.toFixed(3)} μm·rad · z₀ = ${g.z0.toFixed(0)} μm`;
+      } else if (sec < 35) {
+        // SCENA 3: MODI TRASVERSALI TEM_nm
+        simCfg.w0 = 4.2;
+        if (sec < 27.5) { simCfg.temN = 0; simCfg.temM = 0; }
+        else if (sec < 30.0) { simCfg.temN = 1; simCfg.temM = 0; }
+        else if (sec < 32.5) { simCfg.temN = 1; simCfg.temM = 1; }
+        else { simCfg.temN = 2; simCfg.temM = 2; }
+        const lobi = (simCfg.temN + 1) * (simCfg.temM + 1);
+        headline = 'NON SOLO UN PUNTO: I MODI LASER TEMₙₘ';
+        subline = 'La sezione di un laser reale può dividersi in lobi geometrici governati dai Polinomi di Hermite!';
+        formulaTxt = `Modo TEM${subDigits[simCfg.temN]}${subDigits[simCfg.temM]}  ⇒  ${lobi} lobi luminosi`;
+        formulaLit = `n=${simCfg.temN} nodi verticali · m=${simCfg.temM} nodi orizzontali`;
+      } else if (sec < 48) {
+        // SCENA 4: PONTE BIO — DISCO DI AIRY & CRITERIO DI RAYLEIGH
+        simCfg.mode = 'RAYLEIGH';
+        if (sec < 43.0) {
+          const p = easeOut((sec - 35.8) / 6.2);
+          simCfg.sep = lerp(2.40, 0.72, p);
+          simCfg.nR = 1.00;
+        } else {
+          // Attiva olio da immersione n=1.50 + luce blu per risolverle!
+          const p = easeOut((sec - 43.0) / 3.5);
+          simCfg.sep = 0.85;
+          simCfg.nR = lerp(1.00, 1.50, p);
+          simCfg.lamR = Math.round(lerp(550, 440, p));
+        }
+        const r = calcRayleigh(simCfg.sep, 0.50, simCfg.lamR, simCfg.nR);
+        headline = 'IL MURO FISICO DI FOTOCAMERE E MICROSCOPI';
+        subline = sec < 43.0
+          ? 'Due stelle o cellule troppo vicine si fondono nei Dischi di Airy sotto Δθ_min = 1.22·λ/(nD)!'
+          : 'Trucco biomedico: luce blu (λ↓) e olio (n=1.5↑) abbassano il limite e separano le cellule!';
+        formulaTxt = `Δθ_min = 1.22·λ₀/(n·D) = ${r.minMrad.toFixed(2)} mrad`;
+        formulaLit = `Δθ = ${simCfg.sep.toFixed(2)} mrad · n = ${simCfg.nR.toFixed(2)} · ${r.ratio >= 0.96 ? '✓ RISOLTE' : '✕ FUSE'}`;
+      }
+
+      if (sec < 48) {
+        if (!cleanInsert) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 47px "Space Grotesk", sans-serif';
+          ctx.textAlign = 'left';
+          wrapText(ctx, headline, 60, 200, W - 120, 55);
+        }
+
+        const topY = cleanInsert ? 210 : 325;
+        if (simCfg.mode === 'GAUSS') {
+          drawGaussianScene(offMain, simCfg, sec * 1.45);
+          drawTradeoffChart(offChart, simCfg);
+        } else {
+          drawRayleighScene(offMain, simCfg, sec * 1.45);
+          drawRayleighChart(offChart, simCfg);
+        }
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(0,229,255,0.38)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, topY, 960, 460, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offMain, 60, topY);
+        ctx.restore();
+
+        const chartY = topY + 495;
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, chartY, 960, 310, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offChart, 60, chartY);
+        ctx.restore();
+
+        const formY = chartY + 345;
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.90)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(60, formY, 960, 195, 22); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('FORMULA VIVA', 94, formY + 46);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText(formulaTxt, 94, formY + 106);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 25px "Inter", sans-serif';
+        ctx.fillText(formulaLit, 94, formY + 158);
+
+        if (!cleanInsert) {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(60, 1405, 960, 260, 22); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 37px "Inter", sans-serif';
+          wrapText(ctx, subline, 96, 1478, 888, 52);
+        }
+      } else if (sec < 54) {
+        // SCENA 5: FRASE-MARCHIO UFFICIALE
+        const p = easeOut((sec - 48) / 1.4);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let x = 60; x <= W - 60; x += 8) {
+          const y = 700 + Math.sin(x * 0.015 - sec * 3.2) * 44;
+          if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText('DECODIFICA · BY SAL&DOM', W / 2, 790);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 62px "Space Grotesk", sans-serif';
+        wrapText(ctx, '“La realtà non è magia:', W / 2, 910, 920, 78);
+        ctx.fillStyle = '#00E5FF';
+        wrapText(ctx, 'è solo una formula che non hai ancora decodificato.”', W / 2, 1005, 920, 78);
+        ctx.restore();
+      } else {
+        // SCENA 6: CTA GITHUB
+        const p = easeOut((sec - 54) / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = 'rgba(17, 24, 39, 0.9)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(90, 560, W - 180, 720, 34); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = '700 28px "JetBrains Mono", monospace';
+        ctx.fillText('LAB INTERATTIVO GRATUITO', W / 2, 665);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 58px "Space Grotesk", sans-serif';
+        wrapText(ctx, 'Tocca con mano la formula', W / 2, 775, 800, 72);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '500 34px "Inter", sans-serif';
+        wrapText(ctx, 'Stringi il fascio laser, esplora i modi TEM e sfida il limite di Rayleigh sul nostro GitHub:', W / 2, 895, 780, 48);
+
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(150, 1065, W - 300, 108, 20); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText('github.com/SalvatorePrevete', W / 2, 1132);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 28px "Inter", sans-serif';
+        ctx.fillText('Link in bio · Salva per il ripasso', W / 2, 1230);
+        ctx.restore();
+      }
+
+      // Watermark fisso
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+      ctx.font = '600 26px "JetBrains Mono", monospace';
+      ctx.fillText('Decodifica · by Sal&Dom  |  github.com/SalvatorePrevete', W / 2, H - 62);
+    }
+
+    function stopDirector() {
+      dir.running = false;
+      cancelAnimationFrame(dir.raf);
+      if (dir.recording && dir.recorder && dir.recorder.state !== 'inactive') dir.recorder.stop();
+      dir.recording = false;
+    }
+
+    function startDirector(recordMode) {
+      stopDirector();
+      dir.running = true;
+      dir.recording = recordMode;
+      dir.startPerf = performance.now();
+      dir.chunks = [];
+
+      if (recordMode) {
+        try {
+          const stream = $('directorCanvas').captureStream(60);
+          const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+          dir.recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+          dir.recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) dir.chunks.push(e.data); };
+          dir.recorder.onstop = () => {
+            if (!dir.chunks.length) return;
+            const blob = new Blob(dir.chunks, { type: mime || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'decodifica-ep07-gaussian-rayleigh-9x16.webm';
+            a.click();
+            $('recStatus').textContent = '✓ Video scaricato (decodifica-ep07-gaussian-rayleigh-9x16.webm)!';
+          };
+          dir.recorder.start();
+          $('recStatus').textContent = '⏺ Registrazione 9:16 in corso (0 / 60s)...';
+        } catch (err) {
+          dir.recording = false;
+          $('recStatus').textContent = 'Avvio anteprima (usa Chrome/Edge in locale per scaricare).';
+        }
+      } else {
+        $('recStatus').textContent = '▶ Anteprima Regia in riproduzione...';
+      }
+
+      function tick(now) {
+        if (!dir.running) return;
+        const sec = (now - dir.startPerf) / 1000;
+        drawDirectorFrame(Math.min(sec, TOTAL_DUR));
+        if (dir.recording) $('recStatus').textContent = `⏺ Registrazione 9:16: ${sec.toFixed(1)}s / ${TOTAL_DUR}s`;
+        if (sec >= TOTAL_DUR) {
+          stopDirector();
+          if (!recordMode) $('recStatus').textContent = '✓ Anteprima terminata.';
+          return;
+        }
+        dir.raf = requestAnimationFrame(tick);
+      }
+      dir.raf = requestAnimationFrame(tick);
+    }
+
+    $('openDirectorBtn').onclick = () => { $('directorModal').classList.add('open'); drawDirectorFrame(0); };
+    $('btnPreviewDir').onclick = () => startDirector(false);
+    $('btnRecordDir').onclick = () => startDirector(true);
+    $('btnStopDir').onclick = () => { stopDirector(); $('recStatus').textContent = '⏹ Regia fermata.'; };
+    $('btnCloseDir').onclick = () => { stopDirector(); $('directorModal').classList.remove('open'); };
+  </script>
+</body>
+</html>

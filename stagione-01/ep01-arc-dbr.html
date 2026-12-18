@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ep. 01 · Interference Coat Studio (ARC & DBR) | Decodifica by Sal&Dom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-active: rgba(0, 229, 255, 0.45);
+      --cyan: #00E5FF;
+      --blue: #3B82F6;
+      --coral: #FF5A5F;
+      --emerald: #10B981;
+      --violet: #8B5CF6;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.09), transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(59, 130, 246, 0.10), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 34px;
+    }
+
+    /* HEADER */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 2.6vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(59, 130, 246, 0.28));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-director {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(59, 130, 246, 0.26));
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-director:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+    }
+
+    /* MAIN GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.6);
+      color: var(--cyan);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #070B13;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    /* KPI STRIP */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* PRESETS */
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* CONTROLS */
+    .control {
+      margin-bottom: 14px;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .control-name { font-weight: 600; color: var(--text); }
+    .control-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #0B0F19;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
+      cursor: pointer;
+    }
+
+    .inline-tools {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover { background: rgba(0, 229, 255, 0.18); }
+
+    /* FORMULA VIVA */
+    .formula-box {
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.85), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 13px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .formula-line {
+      font-size: 15px;
+      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tok {
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tok.lit {
+      background: rgba(0, 229, 255, 0.24);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+      border: 1px solid rgba(0, 229, 255, 0.65);
+    }
+
+    .formula-status {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .formula-status strong { color: var(--text); }
+
+    /* LENS REFLECTION SWATCH */
+    .tint-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .lens-disc {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tint-meta { font-size: 12px; color: var(--muted); }
+    .tint-meta strong { color: var(--text); display: block; font-size: 13px; margin-bottom: 2px; }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* DIRECTOR 9:16 OVERLAY */
+    .director-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .director-modal.open { display: flex; }
+
+    .director-shell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      max-width: 980px;
+      width: 100%;
+    }
+
+    .phone-frame {
+      height: min(86vh, 760px);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.16);
+      background: #0B0F19;
+      position: relative;
+    }
+
+    #directorCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .director-panel {
+      width: 340px;
+      max-width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .director-panel h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+    }
+
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .scene-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .scene-item.active {
+      color: #fff;
+      background: rgba(0, 229, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    .dir-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .dir-btn.primary {
+      background: linear-gradient(135deg, #00E5FF, #3B82F6);
+      color: #05101F;
+    }
+
+    .dir-btn.rec {
+      background: linear-gradient(135deg, #FF5A5F, #E11D48);
+      color: #fff;
+    }
+
+    .dir-btn.ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .rec-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--cyan);
+      min-height: 18px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="eyebrow"><span class="dot"></span> Decodifica (by Sal&amp;Dom) · Stagione 01 · Optoelettronica · Ep. 01</div>
+        <h1>Interference Coat Studio — ARC &amp; Specchi DBR</h1>
+      </div>
+      <div class="actions">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn active" id="btnModeARC" type="button">ARC Antiriflesso</button>
+          <button class="mode-btn" id="btnModeDBR" type="button">DBR Specchio Bragg</button>
+        </div>
+        <button class="btn-director" id="openDirectorBtn" type="button">🎬 Regia &amp; Esporta 9:16</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- COLONNA SINISTRA: SIMULATORE + SPETTRO -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="simTitle">Banco Ottico Live · Cancellazione Distruttiva (ARC)</div>
+            <span class="pill" id="phaseBadge">Δφ = 180° · Cancella</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="opticalCanvas" width="760" height="330"></canvas>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Riflettanza R(λ₀)</div>
+              <div class="kpi-val" id="kpiR" style="color: var(--coral);">0.0%</div>
+              <div class="kpi-sub" id="kpiRSub">Senza coating: 30.9%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Trasmittanza T(λ₀)</div>
+              <div class="kpi-val" id="kpiT" style="color: var(--emerald);">100.0%</div>
+              <div class="kpi-sub">Conservazione R + T = 1</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi3Label">Spessore Ottico</div>
+              <div class="kpi-val" id="kpi3Val" style="color: var(--cyan);">0.25 λ₀</div>
+              <div class="kpi-sub" id="kpi3Sub">Target ideale: λ₀ / 4</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Spettro di Riflettanza R(λ) nel Visibile (400–700 nm)</div>
+            <span class="pill" id="specBadge">TMM Esatto</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="spectrumCanvas" width="760" height="240"></canvas>
+          </div>
+          <div class="tint-row">
+            <div class="lens-disc" id="lensSwatch"></div>
+            <div class="tint-meta">
+              <strong id="tintTitle">Riflesso residuo della lente: Violaceo / Magenta</strong>
+              <span id="tintDesc">Il coating annulla il centro banda (verde) e lascia passare quasi tutto, riflettendo una piccola quota di blu e rosso — esattamente come sugli occhiali antiriflesso.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLONNA DESTRA: CONTROLLI + FORMULA VIVA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Parametri Fisici</div>
+            <span class="pill">Aria n₁ = 1.00</span>
+          </div>
+
+          <div class="presets">
+            <button class="preset-btn" data-preset="si_bare" type="button">Silicio nudo (30.9%)</button>
+            <button class="preset-btn" data-preset="si_arc" type="button">ARC Silicio (Si₃N₄)</button>
+            <button class="preset-btn" data-preset="glass_arc" type="button">ARC Lente Vetro</button>
+            <button class="preset-btn" data-preset="dbr_mirror" type="button">DBR 99.9% (8 coppie)</button>
+          </div>
+
+          <div class="control">
+            <div class="control-top">
+              <span class="control-name">Lunghezza d'onda target λ₀</span>
+              <span class="control-val" id="valLambda">550 nm</span>
+            </div>
+            <input type="range" id="slLambda" min="400" max="700" step="5" value="550" data-tok="lambda" />
+          </div>
+
+          <!-- CONTROLLI ARC -->
+          <div id="arcControls">
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Indice substrato n₃ (Vetro → Silicio)</span>
+                <span class="control-val" id="valN3">3.50</span>
+              </div>
+              <input type="range" id="slN3" min="1.45" max="3.80" step="0.01" value="3.50" data-tok="n3" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Indice coating n₂</span>
+                <span class="control-val" id="valN2">1.87</span>
+              </div>
+              <input type="range" id="slN2" min="1.00" max="3.00" step="0.01" value="1.87" data-tok="n2" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Spessore coating d</span>
+                <span class="control-val" id="valD">73.5 nm</span>
+              </div>
+              <input type="range" id="slD" min="0" max="260" step="0.5" value="73.5" data-tok="d" />
+            </div>
+
+            <div class="inline-tools">
+              <button class="mini-btn" id="btnAutoN2" type="button">Auto n₂ = √(n₁·n₃)</button>
+              <button class="mini-btn" id="btnAutoD" type="button">Auto d = λ₀ / (4n₂)</button>
+            </div>
+          </div>
+
+          <!-- CONTROLLI DBR -->
+          <div id="dbrControls" class="hidden">
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Coppie di strati alternati N (n_H / n_L)</span>
+                <span class="control-val" id="valPairs">8 coppie (16 strati)</span>
+              </div>
+              <input type="range" id="slPairs" min="1" max="12" step="1" value="8" data-tok="pairs" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Indice strato alto n_H (es. TiO₂)</span>
+                <span class="control-val" id="valNH">2.35</span>
+              </div>
+              <input type="range" id="slNH" min="1.70" max="3.20" step="0.01" value="2.35" data-tok="nh" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Indice strato basso n_L (es. SiO₂)</span>
+                <span class="control-val" id="valNL">1.46</span>
+              </div>
+              <input type="range" id="slNL" min="1.25" max="1.65" step="0.01" value="1.46" data-tok="nl" />
+            </div>
+          </div>
+        </section>
+
+        <!-- FORMULA VIVA -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Formula Viva</div>
+            <span class="pill" id="formulaTag">Condizione ARC</span>
+          </div>
+
+          <div class="formula-box" id="formulaARC">
+            <div class="formula-line">
+              <span class="tok" data-f="d">d = <b id="fD">73.5</b> nm</span>
+              <span>=</span>
+              <span class="tok" data-f="lambda">λ₀ (<b id="fLam">550</b>)</span>
+              <span>/ (4 ·</span>
+              <span class="tok" data-f="n2">n₂ (<b id="fN2a">1.87</b>)</span>
+              <span>)</span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span class="tok" data-f="n2">n₂ = <b id="fN2b">1.87</b></span>
+              <span>≈ √( 1.00 ·</span>
+              <span class="tok" data-f="n3">n₃ (<b id="fN3">3.50</b>)</span>
+              <span>) = <b id="fN2opt" style="color:var(--cyan);">1.87</b></span>
+            </div>
+            <div class="formula-status" id="statusARC">
+              <strong>Stato fisico:</strong> Fascio A e Fascio B hanno stessa ampiezza e opposizione di fase (Δφ = 180°). Come le cuffie ANC, la riflessione si cancella e l'energia entra tutta nel substrato.
+            </div>
+          </div>
+
+          <div class="formula-box hidden" id="formulaDBR">
+            <div class="formula-line">
+              <span class="tok" data-f="nh">n_H·d_H</span>
+              <span>=</span>
+              <span class="tok" data-f="nl">n_L·d_L</span>
+              <span>=</span>
+              <span class="tok" data-f="lambda">λ₀/4 (<b id="fLamDbr">137.5</b> nm)</span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span class="tok" data-f="pairs">N = <b id="fPairs">8</b> coppie</span>
+              <span>⇒</span>
+              <span style="color:var(--cyan);">Δφ_tot = 2π (in fase)</span>
+              <span>⇒ R = <b id="fRDbr" style="color:var(--emerald);">99.7%</b></span>
+            </div>
+            <div class="formula-status" id="statusDBR">
+              <strong>Stato fisico:</strong> Alternando alto/basso indice, le riflessioni si sommano tutte in fase come spinte sincronizzate su un'altalena: solo vetro trasparente, riflettanza quasi al 100%.
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span><strong>Decodifica (by Sal&amp;Dom)</strong> · "La realtà non è magia: è solo una formula che non hai ancora decodificato."</span>
+      <a href="https://github.com/SalvatorePrevete" target="_blank" rel="noopener">github.com/SalvatorePrevete ↗</a>
+    </footer>
+  </div>
+
+  <!-- MODAL REGIA & EXPORT VIDEO 9:16 -->
+  <div class="director-modal" id="directorModal">
+    <div class="director-shell">
+      <div class="phone-frame">
+        <canvas id="directorCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="director-panel">
+        <div class="eyebrow"><span class="dot"></span> Regia Faceless 9:16 · 1080×1920 · 60fps</div>
+        <h2>Esporta Video Ep. 01 (58s)</h2>
+        <p style="font-size:12.5px; color:var(--muted);">
+          Timeline sincronizzata al copione voiceover: grafici dinamici, Formula Viva, frase-marchio fissa e schermata GitHub.
+        </p>
+
+        <div class="scene-list" id="sceneList">
+          <div class="scene-item" data-sc="0"><span>1. Hook · Furto del 30,9%</span><span>0:00–0:08</span></div>
+          <div class="scene-item" data-sc="1"><span>2. Intuizione · Cuffie ANC ottiche</span><span>0:08–0:20</span></div>
+          <div class="scene-item" data-sc="2"><span>3. Formula Viva · d = λ₀/4n₂</span><span>0:20–0:33</span></div>
+          <div class="scene-item" data-sc="3"><span>4. Plot Twist · Specchio DBR 99,9%</span><span>0:33–0:46</span></div>
+          <div class="scene-item" data-sc="4"><span>5. Frase-Marchio Decodifica</span><span>0:46–0:52</span></div>
+          <div class="scene-item" data-sc="5"><span>6. CTA · GitHub Lab</span><span>0:52–0:58</span></div>
+        </div>
+
+        <button class="dir-btn primary" id="btnPreviewDir" type="button">▶ Anteprima Regia (58s)</button>
+        <button class="dir-btn rec" id="btnRecordDir" type="button">⏺ Registra &amp; Scarica Video (.webm)</button>
+        <button class="dir-btn ghost" id="btnStopDir" type="button">⏹ Ferma</button>
+        <button class="dir-btn ghost" id="btnCloseDir" type="button">✕ Chiudi Regia</button>
+        <div class="rec-status" id="recStatus">Pronto. Premi "Registra" per scaricare il 9:16.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // MOTORE FISICO: TRANSFER MATRIX METHOD (TMM) ESATTO AD INCIDENZA NORMALE
+    // =========================================================================
+    function cMul(a, b) { return [a[0]*b[0] - a[1]*b[1], a[0]*b[1] + a[1]*b[0]]; }
+    function cAdd(a, b) { return [a[0]+b[0], a[1]+b[1]]; }
+    function cSub(a, b) { return [a[0]-b[0], a[1]-b[1]]; }
+    function cDiv(a, b) {
+      const den = b[0]*b[0] + b[1]*b[1] || 1e-18;
+      return [(a[0]*b[0] + a[1]*b[1]) / den, (a[1]*b[0] - a[0]*b[1]) / den];
+    }
+    function cAbs2(a) { return a[0]*a[0] + a[1]*a[1]; }
+
+    function calcReflectanceTMM(lambdaNm, n0, ns, layers) {
+      // M = [[m00, m01], [m10, m11]] con numeri complessi [re, im]
+      let m00 = [1, 0], m01 = [0, 0], m10 = [0, 0], m11 = [1, 0];
+      for (const lay of layers) {
+        if (lay.d <= 0.001) continue;
+        const delta = (2 * Math.PI * lay.n * lay.d) / lambdaNm;
+        const c = [Math.cos(delta), 0];
+        const s = Math.sin(delta);
+        const l01 = [0, s / lay.n];
+        const l10 = [0, s * lay.n];
+        const n00 = cAdd(cMul(m00, c), cMul(m01, l10));
+        const n01 = cAdd(cMul(m00, l01), cMul(m01, c));
+        const n10 = cAdd(cMul(m10, c), cMul(m11, l10));
+        const n11 = cAdd(cMul(m10, l01), cMul(m11, c));
+        m00 = n00; m01 = n01; m10 = n10; m11 = n11;
+      }
+      const term1 = cAdd(m00, [m01[0]*ns, m01[1]*ns]);
+      const term2 = cAdd(m10, [m11[0]*ns, m11[1]*ns]);
+      const t1n0 = [term1[0]*n0, term1[1]*n0];
+      const r = cDiv(cSub(t1n0, term2), cAdd(t1n0, term2));
+      return Math.min(1, Math.max(0, cAbs2(r)));
+    }
+
+    function wavelengthToRGB(wl) {
+      let r = 0, g = 0, b = 0;
+      if (wl >= 380 && wl < 440) { r = -(wl - 440) / 60; b = 1; }
+      else if (wl >= 440 && wl < 490) { g = (wl - 440) / 50; b = 1; }
+      else if (wl >= 490 && wl < 510) { g = 1; b = -(wl - 510) / 20; }
+      else if (wl >= 510 && wl < 580) { r = (wl - 510) / 70; g = 1; }
+      else if (wl >= 580 && wl < 645) { r = 1; g = -(wl - 645) / 65; }
+      else if (wl >= 645 && wl <= 750) { r = 1; }
+      return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+    }
+
+    function buildLayers(cfg) {
+      if (cfg.mode === 'ARC') {
+        return cfg.d > 0.1 ? [{ n: cfg.n2, d: cfg.d }] : [];
+      }
+      const layers = [];
+      const dH = cfg.lambda / (4 * cfg.nH);
+      const dL = cfg.lambda / (4 * cfg.nL);
+      for (let i = 0; i < cfg.pairs; i++) {
+        layers.push({ n: cfg.nH, d: dH });
+        layers.push({ n: cfg.nL, d: dL });
+      }
+      return layers;
+    }
+
+    function computeResidualTint(cfg) {
+      const layers = buildLayers(cfg);
+      const ns = cfg.mode === 'ARC' ? cfg.n3 : 1.52;
+      let rr = 0, gg = 0, bb = 0, cnt = 0;
+      for (let wl = 410; wl <= 690; wl += 10) {
+        const R = calcReflectanceTMM(wl, 1.0, ns, layers);
+        const [r, g, b] = wavelengthToRGB(wl);
+        rr += r * R; gg += g * R; bb += b * R; cnt++;
+      }
+      const maxC = Math.max(rr, gg, bb, 1);
+      const avgR = (rr + gg + bb) / (cnt * 255 * 1.4);
+      const gain = Math.min(1, 0.35 + avgR * 2.2);
+      const R8 = Math.min(255, Math.round((rr / maxC) * 255 * gain));
+      const G8 = Math.min(255, Math.round((gg / maxC) * 255 * gain));
+      const B8 = Math.min(255, Math.round((bb / maxC) * 255 * gain));
+      return { css: `rgb(${R8},${G8},${B8})`, R8, G8, B8 };
+    }
+
+    // =========================================================================
+    // STATO INTERATTIVO
+    // =========================================================================
+    const state = {
+      mode: 'ARC',
+      lambda: 550,
+      n1: 1.0,
+      n2: 1.87,
+      n3: 3.50,
+      d: 73.5,
+      pairs: 8,
+      nH: 2.35,
+      nL: 1.46,
+      litToken: null,
+      litTimer: null,
+      t: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function highlightToken(tok) {
+      document.querySelectorAll('.tok').forEach(el => el.classList.toggle('lit', el.dataset.f === tok));
+      clearTimeout(state.litTimer);
+      state.litTimer = setTimeout(() => {
+        document.querySelectorAll('.tok').forEach(el => el.classList.remove('lit'));
+      }, 1400);
+    }
+
+    function syncUI() {
+      const isARC = state.mode === 'ARC';
+      $('btnModeARC').classList.toggle('active', isARC);
+      $('btnModeDBR').classList.toggle('active', !isARC);
+      $('arcControls').classList.toggle('hidden', !isARC);
+      $('dbrControls').classList.toggle('hidden', isARC);
+      $('formulaARC').classList.toggle('hidden', !isARC);
+      $('formulaDBR').classList.toggle('hidden', isARC);
+
+      $('valLambda').textContent = `${state.lambda} nm`;
+      $('valN3').textContent = state.n3.toFixed(2);
+      $('valN2').textContent = state.n2.toFixed(2);
+      $('valD').textContent = `${state.d.toFixed(1)} nm`;
+      $('valPairs').textContent = `${state.pairs} coppie (${state.pairs*2} strati)`;
+      $('valNH').textContent = state.nH.toFixed(2);
+      $('valNL').textContent = state.nL.toFixed(2);
+
+      $('slLambda').value = state.lambda;
+      $('slN3').value = state.n3;
+      $('slN2').value = state.n2;
+      $('slD').value = state.d;
+      $('slPairs').value = state.pairs;
+      $('slNH').value = state.nH;
+      $('slNL').value = state.nL;
+
+      const layers = buildLayers(state);
+      const ns = isARC ? state.n3 : 1.52;
+      const R = calcReflectanceTMM(state.lambda, 1.0, ns, layers);
+      const T = 1 - R;
+      const Rbare = Math.pow((state.n3 - 1) / (state.n3 + 1), 2);
+
+      $('kpiR').textContent = `${(R * 100).toFixed(1)}%`;
+      $('kpiR').style.color = isARC ? (R < 0.03 ? 'var(--emerald)' : 'var(--coral)') : (R > 0.9 ? 'var(--cyan)' : 'var(--coral)');
+      $('kpiT').textContent = `${(T * 100).toFixed(1)}%`;
+
+      if (isARC) {
+        $('simTitle').textContent = 'Banco Ottico Live · Cancellazione Distruttiva (ARC)';
+        $('formulaTag').textContent = 'Condizione ARC';
+        $('kpiRSub').textContent = `Senza coating: ${(Rbare * 100).toFixed(1)}%`;
+        const optThick = (state.n2 * state.d) / state.lambda;
+        const dPhiDeg = ((4 * state.n2 * state.d / state.lambda) * 180) % 360;
+        $('kpi3Label').textContent = 'Spessore Ottico';
+        $('kpi3Val').textContent = `${optThick.toFixed(2)} λ₀`;
+        $('kpi3Sub').textContent = `Δφ = ${Math.round(dPhiDeg)}° (target 180°)`;
+        $('phaseBadge').textContent = state.d < 1 ? 'Nessun Coating' : (Math.abs(dPhiDeg - 180) < 18 ? 'Δφ ≈ 180° · Cancella' : `Δφ = ${Math.round(dPhiDeg)}°`);
+
+        const n2Opt = Math.sqrt(state.n1 * state.n3);
+        $('fD').textContent = state.d.toFixed(1);
+        $('fLam').textContent = state.lambda;
+        $('fN2a').textContent = state.n2.toFixed(2);
+        $('fN2b').textContent = state.n2.toFixed(2);
+        $('fN3').textContent = state.n3.toFixed(2);
+        $('fN2opt').textContent = n2Opt.toFixed(2);
+
+        if (state.d < 1) {
+          $('statusARC').innerHTML = `<strong>Substrato nudo:</strong> nessuna cancellazione. Perdi subito <b>${(R*100).toFixed(1)}%</b> della luce incidente prima che entri nel materiale.`;
+        } else if (R < 0.015) {
+          $('statusARC').innerHTML = `<strong>Cancellazione perfetta (ANC ottico):</strong> Fascio A e Fascio B hanno stessa ampiezza e fase opposta (180°). Quasi il 100% della luce penetra nel substrato!`;
+        } else {
+          $('statusARC').innerHTML = `<strong>Regime parziale:</strong> porta <b>n₂ ≈ ${n2Opt.toFixed(2)}</b> e <b>d ≈ ${(state.lambda/(4*n2Opt)).toFixed(1)} nm</b> per azzerare del tutto la riflessione a ${state.lambda} nm.`;
+        }
+      } else {
+        $('simTitle').textContent = 'Banco Ottico Live · Somma in Fase (Specchio DBR)';
+        $('formulaTag').textContent = 'Reticolo di Bragg';
+        $('kpiRSub').textContent = `Zero metallo · ${state.pairs*2} strati λ₀/4`;
+        $('kpi3Label').textContent = 'Contrasto Indici';
+        $('kpi3Val').textContent = `${(state.nH / state.nL).toFixed(2)}×`;
+        $('kpi3Sub').textContent = `n_H=${state.nH.toFixed(2)} / n_L=${state.nL.toFixed(2)}`;
+        $('phaseBadge').textContent = 'Δφ = 2π · Somma in Fase';
+        $('fLamDbr').textContent = (state.lambda / 4).toFixed(1);
+        $('fPairs').textContent = state.pairs;
+        $('fRDbr').textContent = `${(R * 100).toFixed(1)}%`;
+        $('statusDBR').innerHTML = `<strong>Stopband attiva:</strong> ${state.pairs} coppie di materiali trasparenti riflettono il <b>${(R*100).toFixed(1)}%</b> della luce a ${state.lambda} nm senza alcun assorbimento metallico.`;
+      }
+
+      // Colore riflesso lente
+      const tint = computeResidualTint(state);
+      $('lensSwatch').style.background = `radial-gradient(circle at 32% 30%, ${tint.css}, #0B0F19 88%)`;
+      $('lensSwatch').style.boxShadow = `0 0 18px ${tint.css}`;
+      if (isARC && R < 0.05 && state.lambda >= 510 && state.lambda <= 575) {
+        $('tintTitle').textContent = 'Riflesso residuo reale: Violaceo / Magenta';
+        $('tintDesc').textContent = 'Il verde-giallo entra al 100%, mentre una minima frazione di blu e rosso viene riflessa — la firma visiva di occhiali e obiettivi trattati ARC.';
+      } else if (!isARC && R > 0.9) {
+        $('tintTitle').textContent = `Specchio selettivo: riflette quasi il 100% attorno a ${state.lambda} nm`;
+        $('tintDesc').textContent = 'Fuori dalla stopband la luce attraversa il vetro trasparente; dentro la stopband il DBR si comporta come uno specchio laser perfetto.';
+      } else {
+        $('tintTitle').textContent = `Riflesso stimato alla vista (R = ${(R*100).toFixed(1)}%)`;
+        $('tintDesc').textContent = 'La tinta cambia in tempo reale integrando R(λ) sull’intero spettro visibile 400–700 nm.';
+      }
+
+      drawSpectrum($('spectrumCanvas'), state);
+    }
+
+    // =========================================================================
+    // DISEGNO BANCO OTTICO LIVE
+    // =========================================================================
+    function drawOpticalScene(canvas, cfg, time, opts = {}) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Griglia calibrata
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.07)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 38) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 38) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      const isARC = cfg.mode === 'ARC';
+      const layers = buildLayers(cfg);
+      const ns = isARC ? cfg.n3 : 1.52;
+      const R = calcReflectanceTMM(cfg.lambda, 1.0, ns, layers);
+      const T = 1 - R;
+      const [lr, lg, lb] = wavelengthToRGB(cfg.lambda);
+      const beamCol = `rgb(${lr},${lg},${lb})`;
+
+      const xAirEnd = Math.round(W * 0.42);
+      const stackW = isARC ? Math.max(0, Math.min(W * 0.22, (cfg.d / 220) * (W * 0.20))) : Math.round(W * 0.30);
+      const xSubStart = xAirEnd + stackW;
+
+      // Regione Aria
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+      ctx.fillRect(0, 0, xAirEnd, H);
+
+      // Regione Coating o DBR
+      if (isARC && stackW > 2) {
+        const g = ctx.createLinearGradient(xAirEnd, 0, xSubStart, 0);
+        g.addColorStop(0, 'rgba(0, 229, 255, 0.16)');
+        g.addColorStop(1, 'rgba(59, 130, 246, 0.24)');
+        ctx.fillStyle = g;
+        ctx.fillRect(xAirEnd, 0, stackW, H);
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(xAirEnd, 0); ctx.lineTo(xAirEnd, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xSubStart, 0); ctx.lineTo(xSubStart, H); ctx.stroke();
+      } else if (!isARC) {
+        const totalLayers = cfg.pairs * 2;
+        const lw = stackW / totalLayers;
+        for (let i = 0; i < totalLayers; i++) {
+          const isH = i % 2 === 0;
+          ctx.fillStyle = isH ? 'rgba(59, 130, 246, 0.34)' : 'rgba(0, 229, 255, 0.11)';
+          ctx.fillRect(xAirEnd + i * lw, 0, lw, H);
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(xAirEnd + i * lw, 0); ctx.lineTo(xAirEnd + i * lw, H); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.7)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(xAirEnd, 0); ctx.lineTo(xAirEnd, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xSubStart, 0); ctx.lineTo(xSubStart, H); ctx.stroke();
+      }
+
+      // Regione Substrato
+      const subGrad = ctx.createLinearGradient(xSubStart, 0, W, 0);
+      subGrad.addColorStop(0, 'rgba(100, 116, 139, 0.28)');
+      subGrad.addColorStop(1, 'rgba(30, 41, 59, 0.45)');
+      ctx.fillStyle = subGrad;
+      ctx.fillRect(xSubStart, 0, W - xSubStart, H);
+      if (stackW <= 2) {
+        ctx.strokeStyle = 'rgba(255, 90, 95, 0.7)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(xSubStart, 0); ctx.lineTo(xSubStart, H); ctx.stroke();
+      }
+
+      // Etichette mezzi
+      ctx.font = '600 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText('ARIA (n₁=1.00)', 16, 24);
+      if (isARC && stackW > 28) {
+        ctx.fillStyle = '#00E5FF';
+        ctx.fillText(`COATING`, xAirEnd + 8, 24);
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText(`n₂=${cfg.n2.toFixed(2)}`, xAirEnd + 8, 41);
+      } else if (!isARC) {
+        ctx.fillStyle = '#00E5FF';
+        ctx.fillText(`DBR · ${cfg.pairs} COPPIE (λ₀/4)`, xAirEnd + 10, 24);
+      }
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillText(isARC ? `SUBSTRATO (n₃=${cfg.n3.toFixed(2)})` : 'SUBSTRATO VETRO', xSubStart + 12, 24);
+
+      // Helper onda sinusoidale
+      function drawWave(x1, x2, y0, amp, freq, phase, color, lw = 2.5, glow = false) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 12; }
+        ctx.beginPath();
+        const dir = x2 >= x1 ? 1 : -1;
+        const dist = Math.abs(x2 - x1);
+        for (let s = 0; s <= dist; s += 3) {
+          const x = x1 + dir * s;
+          const y = y0 + Math.sin(s * freq - phase) * amp;
+          if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const yInc = H * 0.30;
+      const yRefA = H * 0.54;
+      const yRefB = H * 0.68;
+      const ySum = H * 0.85;
+      const k = 0.085;
+      const spd = time * 4.2;
+
+      // 1. Onda Incidente (da sinistra a interfaccia)
+      drawWave(16, xAirEnd, yInc, 18, k, spd, beamCol, 3, true);
+      ctx.fillStyle = beamCol;
+      ctx.font = '600 11px "Inter", sans-serif';
+      ctx.fillText('Luce incidente (100%) →', 16, yInc - 26);
+
+      // 2. Onda Trasmessa nel substrato
+      const ampT = 18 * Math.sqrt(T);
+      drawWave(xSubStart, W - 16, yInc, ampT, k * 1.4, spd, '#10B981', 3, T > 0.5);
+      ctx.fillStyle = '#10B981';
+      ctx.fillText(`Trasmessa: ${(T*100).toFixed(1)}% →`, xSubStart + 12, yInc - 26);
+
+      // 3. Fasci Riflessi + Interferenza
+      if (isARC && stackW > 2) {
+        const dPhi = (4 * Math.PI * cfg.n2 * cfg.d) / cfg.lambda;
+        const r12 = Math.abs((cfg.n2 - 1) / (cfg.n2 + 1));
+        const r23 = Math.abs((cfg.n3 - cfg.n2) / (cfg.n3 + cfg.n2));
+        const aA = Math.max(4, Math.min(18, r12 * 38));
+        const aB = Math.max(4, Math.min(18, r23 * 38));
+
+        drawWave(xAirEnd, 16, yRefA, aA, k, spd, 'rgba(0, 229, 255, 0.72)', 2);
+        drawWave(xSubStart, 16, yRefB, aB, k, spd - dPhi, 'rgba(139, 92, 246, 0.85)', 2);
+
+        ctx.fillStyle = '#67E8F9';
+        ctx.fillText('← Fascio A (interf. 1-2)', 16, yRefA - 14);
+        ctx.fillStyle = '#C4B5FD';
+        ctx.fillText('← Fascio B (interf. 2-3)', 16, yRefB - 14);
+
+        // Onda risultante riflessa
+        const ampR = 18 * Math.sqrt(R);
+        drawWave(xAirEnd, 16, ySum, ampR, k, spd, R < 0.03 ? '#10B981' : '#FF5A5F', 3, true);
+        ctx.fillStyle = R < 0.03 ? '#10B981' : '#FF5A5F';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillText(`← SOMMA RIFLESSA: ${(R*100).toFixed(1)}%`, 16, ySum - 18);
+      } else {
+        // Nudo o DBR
+        const ampR = 20 * Math.sqrt(R);
+        if (!isARC) {
+          // Mostra contributi multipli in fase
+          for (let j = 0; j < Math.min(4, cfg.pairs); j++) {
+            const xStart = xAirEnd + j * (stackW / (cfg.pairs * 2));
+            drawWave(xStart, 16, yRefA + j * 14, 7, k, spd, 'rgba(0, 229, 255, 0.45)', 1.6);
+          }
+          ctx.fillStyle = '#67E8F9';
+          ctx.fillText('← Riflessioni multiple tutte in fase (Δφ = 2π)', 16, yRefA - 16);
+        }
+        drawWave(xAirEnd, 16, ySum, ampR, k, spd, isARC ? '#FF5A5F' : '#00E5FF', 3.4, true);
+        ctx.fillStyle = isARC ? '#FF5A5F' : '#00E5FF';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillText(`← RIFLESSA TOTALE: ${(R*100).toFixed(1)}%`, 16, ySum - 18);
+      }
+    }
+
+    // =========================================================================
+    // DISEGNO SPETTRO R(λ) 400–700 nm
+    // =========================================================================
+    function drawSpectrum(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 48, r: 22, t: 20, b: 42 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      // Banda arcobaleno in basso
+      const specGrad = ctx.createLinearGradient(pad.l, 0, pad.l + pw, 0);
+      [400, 450, 490, 530, 575, 610, 660, 700].forEach(wl => {
+        const [r, g, b] = wavelengthToRGB(wl);
+        specGrad.addColorStop((wl - 400) / 300, `rgb(${r},${g},${b})`);
+      });
+      ctx.fillStyle = specGrad;
+      ctx.fillRect(pad.l, pad.t + ph + 4, pw, 6);
+
+      // Griglia Y (0..100%)
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let p = 0; p <= 100; p += 25) {
+        const y = pad.t + ph * (1 - p / 100);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`${p}%`, 8, y + 4);
+      }
+
+      // Tick X
+      for (let wl = 400; wl <= 700; wl += 50) {
+        const x = pad.l + ((wl - 400) / 300) * pw;
+        ctx.fillText(`${wl}`, x - 11, pad.t + ph + 28);
+      }
+
+      const layers = buildLayers(cfg);
+      const ns = cfg.mode === 'ARC' ? cfg.n3 : 1.52;
+
+      // Curva substrato nudo (riferimento tratteggiato in ARC)
+      if (cfg.mode === 'ARC') {
+        const Rbare = Math.pow((cfg.n3 - 1) / (cfg.n3 + 1), 2);
+        const yBare = pad.t + ph * (1 - Rbare);
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = 'rgba(255, 90, 95, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(pad.l, yBare); ctx.lineTo(pad.l + pw, yBare); ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 90, 95, 0.85)';
+        ctx.fillText(`Senza coating (${(Rbare*100).toFixed(1)}%)`, pad.l + 8, yBare - 6);
+        ctx.restore();
+      }
+
+      // Curva R(λ)
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= 150; i++) {
+        const wl = 400 + (i / 150) * 300;
+        const R = calcReflectanceTMM(wl, 1.0, ns, layers);
+        const x = pad.l + (i / 150) * pw;
+        const y = pad.t + ph * (1 - R);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#00E5FF';
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+
+      // Area sotto curva
+      ctx.shadowBlur = 0;
+      ctx.lineTo(pad.l + pw, pad.t + ph);
+      ctx.lineTo(pad.l, pad.t + ph);
+      ctx.closePath();
+      const fillG = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
+      fillG.addColorStop(0, 'rgba(0, 229, 255, 0.25)');
+      fillG.addColorStop(1, 'rgba(0, 229, 255, 0.01)');
+      ctx.fillStyle = fillG;
+      ctx.fill();
+      ctx.restore();
+
+      // Cursore su λ₀
+      const x0 = pad.l + ((cfg.lambda - 400) / 300) * pw;
+      const R0 = calcReflectanceTMM(cfg.lambda, 1.0, ns, layers);
+      const y0 = pad.t + ph * (1 - R0);
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(x0, pad.t); ctx.lineTo(x0, pad.t + ph); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(x0, y0, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
+    // =========================================================================
+    // EVENTI UI
+    // =========================================================================
+    $('btnModeARC').onclick = () => { state.mode = 'ARC'; syncUI(); };
+    $('btnModeDBR').onclick = () => { state.mode = 'DBR'; syncUI(); };
+
+    ['slLambda', 'slN3', 'slN2', 'slD', 'slPairs', 'slNH', 'slNL'].forEach(id => {
+      $(id).addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (id === 'slLambda') state.lambda = v;
+        if (id === 'slN3') state.n3 = v;
+        if (id === 'slN2') state.n2 = v;
+        if (id === 'slD') state.d = v;
+        if (id === 'slPairs') state.pairs = Math.round(v);
+        if (id === 'slNH') state.nH = v;
+        if (id === 'slNL') state.nL = v;
+        highlightToken(e.target.dataset.tok);
+        syncUI();
+      });
+    });
+
+    $('btnAutoN2').onclick = () => {
+      state.n2 = parseFloat(Math.sqrt(state.n1 * state.n3).toFixed(2));
+      highlightToken('n2');
+      syncUI();
+    };
+
+    $('btnAutoD').onclick = () => {
+      state.d = parseFloat((state.lambda / (4 * state.n2)).toFixed(1));
+      highlightToken('d');
+      syncUI();
+    };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        const p = btn.dataset.preset;
+        if (p === 'si_bare') { state.mode = 'ARC'; state.lambda = 550; state.n3 = 3.50; state.n2 = 1.87; state.d = 0; }
+        if (p === 'si_arc') { state.mode = 'ARC'; state.lambda = 550; state.n3 = 3.50; state.n2 = 1.87; state.d = 73.5; }
+        if (p === 'glass_arc') { state.mode = 'ARC'; state.lambda = 500; state.n3 = 1.45; state.n2 = 1.21; state.d = 103.3; }
+        if (p === 'dbr_mirror') { state.mode = 'DBR'; state.lambda = 550; state.pairs = 8; state.nH = 2.35; state.nL = 1.46; }
+        syncUI();
+      };
+    });
+
+    // Loop animazione interattiva
+    function mainLoop() {
+      state.t += 0.016;
+      drawOpticalScene($('opticalCanvas'), state, state.t);
+      requestAnimationFrame(mainLoop);
+    }
+    syncUI();
+    mainLoop();
+
+    // =========================================================================
+    // MOTORE REGIA & EXPORT VIDEO 9:16 (1080×1920 · 58 SECONDI · 60 FPS)
+    // =========================================================================
+    const TOTAL_DUR = 58.0;
+    const dir = {
+      running: false,
+      recording: false,
+      startPerf: 0,
+      elapsed: 0,
+      raf: null,
+      recorder: null,
+      chunks: []
+    };
+
+    const offOpt = document.createElement('canvas'); offOpt.width = 960; offOpt.height = 460;
+    const offSpec = document.createElement('canvas'); offSpec.width = 960; offSpec.height = 320;
+
+    function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+    function easeOutCubic(x) { const t = clamp01(x); return 1 - Math.pow(1 - t, 3); }
+    function lerp(a, b, t) { return a + (b - a) * clamp01(t); }
+
+    function wrapText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(' ');
+      let line = '', yy = y;
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, yy);
+          line = w;
+          yy += lineH;
+        } else { line = test; }
+      }
+      if (line) ctx.fillText(line, x, yy);
+    }
+
+    function drawDirectorFrame(sec) {
+      const cv = $('directorCanvas');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+
+      // Sfondo Cyber-Instrument
+      const bg = ctx.createRadialGradient(W*0.2, H*0.15, 40, W*0.5, H*0.5, H*0.85);
+      bg.addColorStop(0, '#10203A');
+      bg.addColorStop(0.55, '#0B0F19');
+      bg.addColorStop(1, '#06080F');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Cornice neon sottile area Onde
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      // Header fisso discreto
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('● DECODIFICA · EP. 01 · OPTOELETTRONICA', 60, 86);
+
+      // Barra avanzamento timeline
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(60, 108, W - 120, 6);
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillRect(60, 108, (W - 120) * clamp01(sec / TOTAL_DUR), 6);
+
+      // Evidenzia scena nel pannello laterale
+      let scIdx = 0;
+      if (sec < 8) scIdx = 0;
+      else if (sec < 20) scIdx = 1;
+      else if (sec < 33) scIdx = 2;
+      else if (sec < 46) scIdx = 3;
+      else if (sec < 52) scIdx = 4;
+      else scIdx = 5;
+      document.querySelectorAll('.scene-item').forEach((el, i) => el.classList.toggle('active', i === scIdx));
+
+      // Configurazione fisica dinamica per ogni scena
+      let simCfg = { mode: 'ARC', lambda: 550, n1: 1.0, n2: 1.87, n3: 3.50, d: 0, pairs: 1, nH: 2.35, nL: 1.46 };
+      let headline = '', subline = '', formulaTxt = '', formulaLit = '';
+
+      if (sec < 8) {
+        // SCENA 1: HOOK 30.9%
+        simCfg.d = 0;
+        headline = 'IL SILICIO SPRECA IL 30,9% DELLA LUCE';
+        subline = 'Senza rivestimento, quasi 1 fotone su 3 rimbalza via prima di generare corrente.';
+        formulaTxt = 'R = ((n₃ − n₁) / (n₃ + n₁))² = 30.9%';
+        formulaLit = 'n₃ = 3.50 (Silicio) · Aria n₁ = 1.00';
+      } else if (sec < 20) {
+        // SCENA 2: INTUIZIONE ANC
+        const p = easeOutCubic((sec - 9.0) / 8.0);
+        simCfg.d = lerp(0, 73.5, p);
+        simCfg.n2 = 1.87;
+        headline = 'CUFFIE ANC… MA PER LA LUCE';
+        subline = 'Uno strato trasparente crea un secondo riflesso sfasato di 180°: le due onde si cancellano!';
+        formulaTxt = `Δφ = ${Math.round(lerp(0, 180, p))}°   →   R = ${(calcReflectanceTMM(550, 1, 3.5, buildLayers(simCfg))*100).toFixed(1)}%`;
+        formulaLit = 'Cresta + Ventre = Riflesso Zero (T → 100%)';
+      } else if (sec < 33) {
+        // SCENA 3: FORMULA VIVA
+        const p1 = easeOutCubic((sec - 20.5) / 5.5);
+        const p2 = easeOutCubic((sec - 26.5) / 5.5);
+        simCfg.n3 = 3.50;
+        simCfg.d = 73.5;
+        simCfg.n2 = lerp(1.30, 1.87, p2);
+        simCfg.lambda = Math.round(lerp(450, 550, p1));
+        simCfg.d = simCfg.lambda / (4 * 1.87);
+        headline = 'LA FORMULA CHE SPEGNE I RIFLESSI';
+        subline = 'Spessore a un quarto d’onda (d = λ₀/4n₂) e indice medio (n₂ = √n₁n₃): ecco perché gli occhiali virano al viola.';
+        formulaTxt = 'd = λ₀ / (4·n₂)     |     n₂ = √(n₁·n₃)';
+        formulaLit = `λ₀ = ${simCfg.lambda} nm · d = ${simCfg.d.toFixed(1)} nm · n₂ = ${simCfg.n2.toFixed(2)}`;
+      } else if (sec < 46) {
+        // SCENA 4: PLOT TWIST DBR
+        simCfg.mode = 'DBR';
+        simCfg.lambda = 550;
+        const p = clamp01((sec - 34.0) / 9.5);
+        simCfg.pairs = Math.max(1, Math.min(10, Math.round(1 + p * 9)));
+        const Rnow = calcReflectanceTMM(550, 1, 1.52, buildLayers(simCfg)) * 100;
+        headline = 'STESSO TRUCCO, EFFETTO OPPOSTO: 99,9%';
+        subline = 'Alterni strati alto/basso indice a λ₀/4: tutte le riflessioni si sommano in fase. Specchio perfetto senza metallo!';
+        formulaTxt = `DBR · N = ${simCfg.pairs} coppie   ⇒   R = ${Rnow.toFixed(1)}%`;
+        formulaLit = 'Ogni interfaccia spinge in fase (Δφ = 2π) · Stopband';
+      }
+
+      if (sec < 46) {
+        // Titolo Scena
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 50px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'left';
+        wrapText(ctx, headline, 60, 210, W - 120, 58);
+
+        // Card Banco Ottico
+        drawOpticalScene(offOpt, simCfg, sec * 1.35);
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(0,229,255,0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, 325, 960, 460, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offOpt, 60, 325);
+        ctx.restore();
+
+        // Card Spettro R(λ)
+        drawSpectrum(offSpec, simCfg);
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, 820, 960, 320, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offSpec, 60, 820);
+        ctx.restore();
+
+        // Card Formula Viva
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.90)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(60, 1180, 960, 200, 22); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('FORMULA VIVA', 94, 1226);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 38px "JetBrains Mono", monospace';
+        ctx.fillText(formulaTxt, 94, 1288);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 26px "Inter", sans-serif';
+        ctx.fillText(formulaLit, 94, 1344);
+
+        // Sottotitolo cinetico
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, 1420, 960, 250, 22); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '600 38px "Inter", sans-serif';
+        wrapText(ctx, subline, 96, 1495, 888, 52);
+      } else if (sec < 52) {
+        // SCENA 5: FRASE-MARCHIO UFFICIALE
+        const p = easeOutCubic((sec - 46) / 1.4);
+        ctx.save();
+        ctx.globalAlpha = p;
+
+        // Onda decorativa soffusa
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.25)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let x = 60; x <= W - 60; x += 8) {
+          const y = 700 + Math.sin(x * 0.015 - sec * 3) * 44;
+          if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText('DECODIFICA · BY SAL&DOM', W / 2, 790);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 62px "Space Grotesk", sans-serif';
+        wrapText(ctx, '“La realtà non è magia:', W / 2, 910, 920, 78);
+        ctx.fillStyle = '#00E5FF';
+        wrapText(ctx, 'è solo una formula che non hai ancora decodificato.”', W / 2, 1005, 920, 78);
+        ctx.restore();
+      } else {
+        // SCENA 6: CTA GITHUB
+        const p = easeOutCubic((sec - 52) / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = 'rgba(17, 24, 39, 0.9)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(90, 560, W - 180, 720, 34); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = '700 28px "JetBrains Mono", monospace';
+        ctx.fillText('LAB INTERATTIVO GRATUITO', W / 2, 665);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 58px "Space Grotesk", sans-serif';
+        wrapText(ctx, 'Tocca con mano la formula', W / 2, 775, 800, 72);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '500 34px "Inter", sans-serif';
+        wrapText(ctx, 'Sposta gli slider, cambia spessore e costruisci il tuo specchio DBR dal vivo sul nostro repository GitHub:', W / 2, 895, 780, 48);
+
+        // Box URL GitHub
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(150, 1065, W - 300, 108, 20); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText('github.com/SalvatorePrevete', W / 2, 1132);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 28px "Inter", sans-serif';
+        ctx.fillText('Link in bio · Salva per il ripasso', W / 2, 1230);
+        ctx.restore();
+      }
+
+      // Watermark fisso in basso (sempre presente in tutti i frame)
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+      ctx.font = '600 26px "JetBrains Mono", monospace';
+      ctx.fillText('Decodifica · by Sal&Dom  |  github.com/SalvatorePrevete', W / 2, H - 62);
+    }
+
+    function stopDirector() {
+      dir.running = false;
+      cancelAnimationFrame(dir.raf);
+      if (dir.recording && dir.recorder && dir.recorder.state !== 'inactive') {
+        dir.recorder.stop();
+      }
+      dir.recording = false;
+    }
+
+    function startDirector(recordMode) {
+      stopDirector();
+      dir.running = true;
+      dir.recording = recordMode;
+      dir.startPerf = performance.now();
+      dir.chunks = [];
+
+      if (recordMode) {
+        try {
+          const stream = $('directorCanvas').captureStream(60);
+          const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+          dir.recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+          dir.recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) dir.chunks.push(e.data); };
+          dir.recorder.onstop = () => {
+            if (!dir.chunks.length) return;
+            const blob = new Blob(dir.chunks, { type: mime || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'decodifica-ep01-arc-dbr-9x16.webm';
+            a.click();
+            $('recStatus').textContent = '✓ Video scaricato (decodifica-ep01-arc-dbr-9x16.webm)!';
+          };
+          dir.recorder.start();
+          $('recStatus').textContent = '⏺ Registrazione 9:16 in corso (0 / 58s)...';
+        } catch (err) {
+          dir.recording = false;
+          $('recStatus').textContent = 'Avvio anteprima (per download usa Chrome/Edge in locale).';
+        }
+      } else {
+        $('recStatus').textContent = '▶ Anteprima Regia in riproduzione...';
+      }
+
+      function tick(now) {
+        if (!dir.running) return;
+        const sec = (now - dir.startPerf) / 1000;
+        drawDirectorFrame(Math.min(sec, TOTAL_DUR));
+        if (dir.recording) {
+          $('recStatus').textContent = `⏺ Registrazione 9:16: ${sec.toFixed(1)}s / ${TOTAL_DUR}s`;
+        }
+        if (sec >= TOTAL_DUR) {
+          stopDirector();
+          if (!recordMode) $('recStatus').textContent = '✓ Anteprima terminata.';
+          return;
+        }
+        dir.raf = requestAnimationFrame(tick);
+      }
+      dir.raf = requestAnimationFrame(tick);
+    }
+
+    $('openDirectorBtn').onclick = () => {
+      $('directorModal').classList.add('open');
+      drawDirectorFrame(0);
+    };
+    $('btnPreviewDir').onclick = () => startDirector(false);
+    $('btnRecordDir').onclick = () => startDirector(true);
+    $('btnStopDir').onclick = () => { stopDirector(); $('recStatus').textContent = '⏹ Regia fermata.'; };
+    $('btnCloseDir').onclick = () => { stopDirector(); $('directorModal').classList.remove('open'); };
+  </script>
+</body>
+</html>

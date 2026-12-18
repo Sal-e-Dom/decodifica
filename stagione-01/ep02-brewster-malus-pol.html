@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ep. 02 · Polarization &amp; Brewster 3D Lab | Decodifica by Sal&amp;Dom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --cyan: #00E5FF;
+      --blue: #3B82F6;
+      --coral: #FF5A5F;
+      --emerald: #10B981;
+      --violet: #8B5CF6;
+      --amber: #F59E0B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 14% 10%, rgba(0, 229, 255, 0.09), transparent 36%),
+        radial-gradient(circle at 86% 85%, rgba(59, 130, 246, 0.11), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 34px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 2.5vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(59, 130, 246, 0.28));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-director {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(59, 130, 246, 0.26));
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-director:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.6);
+      color: var(--cyan);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #070B13;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .control { margin-bottom: 14px; }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .control-name { font-weight: 600; color: var(--text); }
+    .control-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #0B0F19;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
+      cursor: pointer;
+    }
+
+    .inline-tools { display: flex; gap: 8px; margin-top: 8px; }
+
+    .mini-btn {
+      flex: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover { background: rgba(0, 229, 255, 0.18); }
+
+    .formula-box {
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.85), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 13px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .formula-line {
+      font-size: 14.5px;
+      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tok {
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tok.lit {
+      background: rgba(0, 229, 255, 0.24);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+      border: 1px solid rgba(0, 229, 255, 0.65);
+    }
+
+    .formula-status {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .formula-status strong { color: var(--text); }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* DIRECTOR 9:16 MODAL */
+    .director-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .director-modal.open { display: flex; }
+
+    .director-shell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      max-width: 980px;
+      width: 100%;
+    }
+
+    .phone-frame {
+      height: min(86vh, 760px);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.16);
+      background: #0B0F19;
+    }
+
+    #directorCanvas { width: 100%; height: 100%; display: block; }
+
+    .director-panel {
+      width: 350px;
+      max-width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .director-panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .scene-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+
+    .scene-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .scene-item.active {
+      color: #fff;
+      background: rgba(0, 229, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    .dir-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .dir-btn.primary { background: linear-gradient(135deg, #00E5FF, #3B82F6); color: #05101F; }
+    .dir-btn.rec { background: linear-gradient(135deg, #FF5A5F, #E11D48); color: #fff; }
+    .dir-btn.ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
+
+    .rec-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--cyan);
+      min-height: 18px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="eyebrow"><span class="dot"></span> Decodifica (by Sal&amp;Dom) · Stagione 01 · Optoelettronica · Ep. 02</div>
+        <h1>Polarization &amp; Brewster 3D Lab — Occhiali, Mare &amp; Luce 3D</h1>
+      </div>
+      <div class="actions">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn active" id="btnModeBrewster" type="button">Brewster &amp; Occhiali</button>
+          <button class="mode-btn" id="btnMode3D" type="button">Onda 3D &amp; Malus</button>
+        </div>
+        <button class="btn-director" id="openDirectorBtn" type="button">🎬 Regia &amp; Esporta 9:16</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- COLONNA SINISTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="mainTitle">Riflessione sul Mare · Angolo di Brewster &amp; Vista Lente</div>
+            <span class="pill" id="mainBadge">θₚ = 53.1° · Riflesso 100% TE</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mainCanvas" width="760" height="350"></canvas>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" id="kpi1Lbl">Riflesso TE (Orizz.)</div>
+              <div class="kpi-val" id="kpi1Val" style="color: var(--coral);">7.6%</div>
+              <div class="kpi-sub" id="kpi1Sub">Bloccato da lente vert.</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi2Lbl">Riflesso TM (Vert.)</div>
+              <div class="kpi-val" id="kpi2Val" style="color: var(--emerald);">0.0%</div>
+              <div class="kpi-sub" id="kpi2Sub">Si azzera a θₚ = 53.1°</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi3Lbl">Abbagliamento Lente</div>
+              <div class="kpi-val" id="kpi3Val" style="color: var(--cyan);">0.0%</div>
+              <div class="kpi-sub" id="kpi3Sub">Fondale nitido</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="chartTitle">Curve di Fresnel · Riflettanza R_TE vs R_TM (0°–90°)</div>
+            <span class="pill" id="chartBadge">Legge di Fresnel esatta</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="chartCanvas" width="760" height="235"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLONNA DESTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Controlli Fisici</div>
+            <span class="pill" id="ctrlPill">Aria n₁ = 1.00</span>
+          </div>
+
+          <!-- CONTROLLI BREWSTER -->
+          <div id="brewsterControls">
+            <div class="presets">
+              <button class="preset-btn" data-preset="mare_on" type="button">Mare + Lente ON</button>
+              <button class="preset-btn" data-preset="mare_off" type="button">Ruota Lente 90°</button>
+              <button class="preset-btn" data-preset="vetro" type="button">Vetro (n₂=1.50)</button>
+              <button class="preset-btn" data-preset="diamante" type="button">Diamante (2.42)</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Angolo d'incidenza del Sole θᵢ</span>
+                <span class="control-val" id="valThetaI">53.1°</span>
+              </div>
+              <input type="range" id="slThetaI" min="0" max="88" step="0.1" value="53.1" data-tok="thetai" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Indice superficie n₂ (Acqua → Diamante)</span>
+                <span class="control-val" id="valN2">1.33</span>
+              </div>
+              <input type="range" id="slN2" min="1.20" max="2.45" step="0.01" value="1.33" data-tok="n2" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Rotazione Lente Polarizzata α (0°=Vert.)</span>
+                <span class="control-val" id="valLens">0° (Blocca TE)</span>
+              </div>
+              <input type="range" id="slLens" min="0" max="90" step="1" value="0" data-tok="alpha" />
+            </div>
+
+            <div class="inline-tools">
+              <button class="mini-btn" id="btnSnapBrewster" type="button">Vai a θₚ = arctan(n₂/n₁)</button>
+              <button class="mini-btn" id="btnToggleLens" type="button">Ruota occhiali 0° ↔ 90°</button>
+            </div>
+          </div>
+
+          <!-- CONTROLLI 3D & MALUS -->
+          <div id="pol3dControls" class="hidden">
+            <div class="presets">
+              <button class="preset-btn" data-preset="p_lin" type="button">Lineare (φ=0°)</button>
+              <button class="preset-btn" data-preset="p_rcp" type="button">Circolare DX (λ/4)</button>
+              <button class="preset-btn" data-preset="p_lcp" type="button">Circolare SX</button>
+              <button class="preset-btn" data-preset="p_ell" type="button">Ellittica</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Sfasamento φ tra E_y ed E_x</span>
+                <span class="control-val" id="valPhi">90° (π/2)</span>
+              </div>
+              <input type="range" id="slPhi" min="-180" max="180" step="1" value="90" data-tok="phi" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Ampiezza orizzontale E_x0</span>
+                <span class="control-val" id="valEx">1.00</span>
+              </div>
+              <input type="range" id="slEx" min="0" max="1.0" step="0.05" value="1.0" data-tok="ex" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Ampiezza verticale E_y0</span>
+                <span class="control-val" id="valEy">1.00</span>
+              </div>
+              <input type="range" id="slEy" min="0" max="1.0" step="0.05" value="1.0" data-tok="ey" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Angolo Analizzatore θ (Legge di Malus)</span>
+                <span class="control-val" id="valMalus">0°</span>
+              </div>
+              <input type="range" id="slMalus" min="0" max="180" step="1" value="0" data-tok="malus" />
+            </div>
+          </div>
+        </section>
+
+        <!-- FORMULA VIVA -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Formula Viva</div>
+            <span class="pill" id="formulaTag">Brewster + Malus</span>
+          </div>
+
+          <div class="formula-box" id="formulaBrewster">
+            <div class="formula-line">
+              <span class="tok" data-f="thetai">θᵢ = <b id="fTi">53.1°</b></span>
+              <span>|</span>
+              <span class="tok" data-f="n2">θₚ = arctan(<b id="fN2">1.33</b>/1) = <b id="fTp" style="color:var(--cyan);">53.1°</b></span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span>θᵢ + θₜ = <b id="fSum" style="color:var(--emerald);">90.0°</b></span>
+              <span>|</span>
+              <span class="tok" data-f="alpha">I_TE = I₀·sin²(<b id="fAlpha">0°</b>)</span>
+            </div>
+            <div class="formula-status" id="statusBrewster">
+              <strong>Perfetto Angolo di Brewster!</strong> Raggio riflesso e rifratto sono a 90°: la componente TM sparisce del tutto. Il riflesso sull'acqua è 100% orizzontale (TE) e l'occhiale verticale lo cancella.
+            </div>
+          </div>
+
+          <div class="formula-box hidden" id="formula3D">
+            <div class="formula-line">
+              <span class="tok" data-f="ex">Eₓ = <b id="fEx">1.0</b>·cos(ωt−kz)</span>
+            </div>
+            <div class="formula-line">
+              <span class="tok" data-f="ey">Eᵧ = <b id="fEy">1.0</b>·cos(ωt−kz +</span>
+              <span class="tok" data-f="phi"><b id="fPhi">90°</b></span>
+              <span>)</span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span class="tok" data-f="malus">Malus: I(<b id="fMal">0°</b>) = I₀·cos²θ = <b id="fMalVal" style="color:var(--cyan);">100%</b></span>
+            </div>
+            <div class="formula-status" id="status3D">
+              <strong>Polarizzazione Circolare Destra (RCP):</strong> ampiezze uguali e sfasamento di 90° (es. lamina a quarto d'onda λ/4, usata anche negli occhiali del cinema 3D).
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span><strong>Decodifica (by Sal&amp;Dom)</strong> · "La realtà non è magia: è solo una formula che non hai ancora decodificato."</span>
+      <a href="https://github.com/SalvatorePrevete" target="_blank" rel="noopener">github.com/SalvatorePrevete ↗</a>
+    </footer>
+  </div>
+
+  <!-- MODAL REGIA & EXPORT 9:16 -->
+  <div class="director-modal" id="directorModal">
+    <div class="director-shell">
+      <div class="phone-frame">
+        <canvas id="directorCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="director-panel">
+        <div class="eyebrow"><span class="dot"></span> Regia Faceless 9:16 · 1080×1920 · 60fps</div>
+        <h2>Esporta Video Ep. 02 (60s)</h2>
+
+        <label class="toggle-row">
+          <span><strong>Insert Pulito</strong> (nasconde i sottotitoli per montaggio Notebook)</span>
+          <input type="checkbox" id="chkCleanInsert" />
+        </label>
+
+        <div class="scene-list" id="sceneList">
+          <div class="scene-item" data-sc="0"><span>1. Hook · Riflesso sul mare</span><span>0:00–0:10</span></div>
+          <div class="scene-item" data-sc="1"><span>2. Brewster · θₚ = 53,1° (TM → 0)</span><span>0:10–0:24</span></div>
+          <div class="scene-item" data-sc="2"><span>3. Legge di Malus · Ruota la lente</span><span>0:24–0:36</span></div>
+          <div class="scene-item" data-sc="3"><span>4. Twist 3D · Elica circolare λ/4</span><span>0:36–0:48</span></div>
+          <div class="scene-item" data-sc="4"><span>5. Frase-Marchio Decodifica</span><span>0:48–0:54</span></div>
+          <div class="scene-item" data-sc="5"><span>6. CTA · GitHub Lab</span><span>0:54–1:00</span></div>
+        </div>
+
+        <button class="dir-btn primary" id="btnPreviewDir" type="button">▶ Anteprima Regia (60s)</button>
+        <button class="dir-btn rec" id="btnRecordDir" type="button">⏺ Registra &amp; Scarica Video (.webm)</button>
+        <button class="dir-btn ghost" id="btnStopDir" type="button">⏹ Ferma</button>
+        <button class="dir-btn ghost" id="btnCloseDir" type="button">✕ Chiudi Regia</button>
+        <div class="rec-status" id="recStatus">Pronto. Premi "Registra" per scaricare il 9:16.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // FISICA ESATTA: EQUAZIONI DI FRESNEL, BREWSTER, MALUS E POLARIZZAZIONE 3D
+    // =========================================================================
+    const DEG = Math.PI / 180;
+
+    function fresnelExternal(thetaDeg, n2, n1 = 1.0) {
+      const ti = thetaDeg * DEG;
+      const sinT = Math.min(0.999999, (n1 / n2) * Math.sin(ti));
+      const tt = Math.asin(sinT);
+      const ci = Math.cos(ti), ct = Math.cos(tt);
+      const rTE = (n1 * ci - n2 * ct) / (n1 * ci + n2 * ct);
+      const rTM = (n2 * ci - n1 * ct) / (n2 * ci + n1 * ct);
+      const RTE = rTE * rTE;
+      const RTM = rTM * rTM;
+      const brewsterDeg = Math.atan(n2 / n1) / DEG;
+      return { ti, tt, ttDeg: tt / DEG, RTE, RTM, Rtot: 0.5 * (RTE + RTM), brewsterDeg };
+    }
+
+    function lensGlare(fres, alphaDeg) {
+      // alphaDeg = 0°: asse trasmissione VERTICALE (blocca TE orizzontale, lascia TM)
+      // alphaDeg = 90°: asse trasmissione ORIZZONTALE (lascia passare TE)
+      const a = alphaDeg * DEG;
+      const passTE = fres.RTE * Math.sin(a) * Math.sin(a);
+      const passTM = fres.RTM * Math.cos(a) * Math.cos(a);
+      return 0.5 * (passTE + passTM);
+    }
+
+    function classifyPol(ex, ey, phiDeg) {
+      const p = ((phiDeg % 360) + 360) % 360;
+      const near = (a, b, tol = 4) => Math.abs(a - b) <= tol || Math.abs(a - b - 360) <= tol;
+      if (ex < 0.04 || ey < 0.04 || near(p, 0) || near(p, 180)) return 'Lineare';
+      if (Math.abs(ex - ey) < 0.06 && (near(p, 90) || near(p, 270))) {
+        return near(p, 90) ? 'Circolare Destra (RCP)' : 'Circolare Sinistra (LCP)';
+      }
+      return 'Ellittica';
+    }
+
+    // =========================================================================
+    // STATO APPLICAZIONE
+    // =========================================================================
+    const state = {
+      mode: 'BREWSTER',
+      thetaI: 53.1,
+      n2: 1.33,
+      lensAlpha: 0,
+      phi: 90,
+      ex: 1.0,
+      ey: 1.0,
+      malusDeg: 0,
+      litTimer: null,
+      t: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function highlightToken(tok) {
+      document.querySelectorAll('.tok').forEach(el => el.classList.toggle('lit', el.dataset.f === tok));
+      clearTimeout(state.litTimer);
+      state.litTimer = setTimeout(() => {
+        document.querySelectorAll('.tok').forEach(el => el.classList.remove('lit'));
+      }, 1400);
+    }
+
+    function syncUI() {
+      const isB = state.mode === 'BREWSTER';
+      $('btnModeBrewster').classList.toggle('active', isB);
+      $('btnMode3D').classList.toggle('active', !isB);
+      $('brewsterControls').classList.toggle('hidden', !isB);
+      $('pol3dControls').classList.toggle('hidden', isB);
+      $('formulaBrewster').classList.toggle('hidden', !isB);
+      $('formula3D').classList.toggle('hidden', isB);
+
+      $('slThetaI').value = state.thetaI;
+      $('slN2').value = state.n2;
+      $('slLens').value = state.lensAlpha;
+      $('slPhi').value = state.phi;
+      $('slEx').value = state.ex;
+      $('slEy').value = state.ey;
+      $('slMalus').value = state.malusDeg;
+
+      if (isB) {
+        const f = fresnelExternal(state.thetaI, state.n2);
+        const glare = lensGlare(f, state.lensAlpha);
+        const glareRel = f.Rtot > 1e-5 ? (glare / f.Rtot) * 100 : 0;
+
+        $('mainTitle').textContent = 'Riflessione sul Mare · Angolo di Brewster & Vista Lente';
+        $('chartTitle').textContent = 'Curve di Fresnel · Riflettanza R_TE vs R_TM (0°–90°)';
+        $('chartBadge').textContent = 'Legge di Fresnel esatta';
+        $('ctrlPill').textContent = 'Aria n₁ = 1.00';
+        $('formulaTag').textContent = 'Brewster + Malus';
+
+        const atBrewster = Math.abs(state.thetaI - f.brewsterDeg) < 1.2;
+        $('mainBadge').textContent = atBrewster
+          ? `θₚ = ${f.brewsterDeg.toFixed(1)}° · Riflesso 100% TE`
+          : `θₚ = ${f.brewsterDeg.toFixed(1)}° · θᵢ = ${state.thetaI.toFixed(1)}°`;
+
+        $('valThetaI').textContent = `${state.thetaI.toFixed(1)}°`;
+        $('valN2').textContent = state.n2.toFixed(2);
+        $('valLens').textContent = state.lensAlpha < 10 ? `${state.lensAlpha}° (Vert. · Blocca TE)`
+          : (state.lensAlpha > 80 ? `${state.lensAlpha}° (Orizz. · Lascia TE)` : `${state.lensAlpha}°`);
+
+        $('kpi1Lbl').textContent = 'Riflesso TE (Orizz.)';
+        $('kpi1Val').textContent = `${(f.RTE * 100).toFixed(1)}%`;
+        $('kpi1Val').style.color = 'var(--coral)';
+        $('kpi1Sub').textContent = 'Campo E parallelo all’acqua';
+
+        $('kpi2Lbl').textContent = 'Riflesso TM (Vert.)';
+        $('kpi2Val').textContent = `${(f.RTM * 100).toFixed(1)}%`;
+        $('kpi2Val').style.color = f.RTM < 0.002 ? 'var(--emerald)' : 'var(--cyan)';
+        $('kpi2Sub').textContent = `Zero esatto a θₚ = ${f.brewsterDeg.toFixed(1)}°`;
+
+        $('kpi3Lbl').textContent = 'Riflesso in Occhiale';
+        $('kpi3Val').textContent = `${glareRel.toFixed(0)}%`;
+        $('kpi3Val').style.color = glareRel < 15 ? 'var(--emerald)' : 'var(--amber)';
+        $('kpi3Sub').textContent = glareRel < 15 ? 'Abbagliamento cancellato!' : 'Abbagliamento residuo';
+
+        $('fTi').textContent = `${state.thetaI.toFixed(1)}°`;
+        $('fN2').textContent = state.n2.toFixed(2);
+        $('fTp').textContent = `${f.brewsterDeg.toFixed(1)}°`;
+        $('fSum').textContent = `${(state.thetaI + f.ttDeg).toFixed(1)}°`;
+        $('fAlpha').textContent = `${state.lensAlpha}°`;
+
+        if (atBrewster && state.lensAlpha <= 8) {
+          $('statusBrewster').innerHTML = `<strong>Combo perfetta (Brewster + Filtro verticale):</strong> a ${f.brewsterDeg.toFixed(1)}° raggio riflesso e rifratto sono ortogonali (90°). Il riflesso TM è <b>0%</b> e la lente verticale azzera anche il TE: vedi direttamente il fondale!`;
+        } else if (state.lensAlpha >= 75) {
+          $('statusBrewster').innerHTML = `<strong>Occhiali ruotati di 90°:</strong> ora l'asse della lente è allineato al riflesso orizzontale TE, quindi l'abbagliamento passa quasi intatto e il fondale sparisce sotto il bagliore.`;
+        } else {
+          $('statusBrewster').innerHTML = `<strong>Fuori da Brewster:</strong> porta θᵢ a <b>${f.brewsterDeg.toFixed(1)}°</b> per spegnere la componente TM e ottenere riflessione puramente polarizzata TE.`;
+        }
+
+        drawFresnelChart($('chartCanvas'), state);
+      } else {
+        const polType = classifyPol(state.ex, state.ey, state.phi);
+        const malusFrac = Math.pow(Math.cos(state.malusDeg * DEG), 2);
+
+        $('mainTitle').textContent = 'Onda Elettromagnetica 3D & Traiettoria Frontale (Eₓ, Eᵧ)';
+        $('chartTitle').textContent = 'Legge di Malus · Trasmissione Analizzatore I(θ) = I₀ cos²θ';
+        $('chartBadge').textContent = 'I(θ) = I₀ cos²θ';
+        $('ctrlPill').textContent = `Stato: ${polType}`;
+        $('formulaTag').textContent = 'Stato & Malus';
+        $('mainBadge').textContent = `${polType} · φ = ${state.phi}°`;
+
+        $('valPhi').textContent = `${state.phi}°`;
+        $('valEx').textContent = state.ex.toFixed(2);
+        $('valEy').textContent = state.ey.toFixed(2);
+        $('valMalus').textContent = `${state.malusDeg}°`;
+
+        $('kpi1Lbl').textContent = 'Stato Polarizzazione';
+        $('kpi1Val').textContent = polType.split(' ')[0];
+        $('kpi1Val').style.color = 'var(--cyan)';
+        $('kpi1Sub').textContent = polType;
+
+        $('kpi2Lbl').textContent = 'Sfasamento φ';
+        $('kpi2Val').textContent = `${state.phi}°`;
+        $('kpi2Val').style.color = 'var(--violet)';
+        $('kpi2Sub').textContent = Math.abs(state.phi) === 90 ? 'In quadratura (±π/2)' : 'Ritardo relativo';
+
+        $('kpi3Lbl').textContent = 'Uscita Analizzatore';
+        $('kpi3Val').textContent = `${(malusFrac * 100).toFixed(0)}%`;
+        $('kpi3Val').style.color = malusFrac < 0.05 ? 'var(--coral)' : 'var(--emerald)';
+        $('kpi3Sub').textContent = `cos²(${state.malusDeg}°)`;
+
+        $('fEx').textContent = state.ex.toFixed(2);
+        $('fEy').textContent = state.ey.toFixed(2);
+        $('fPhi').textContent = `${state.phi}°`;
+        $('fMal').textContent = `${state.malusDeg}°`;
+        $('fMalVal').textContent = `${(malusFrac * 100).toFixed(0)}%`;
+
+        if (polType.startsWith('Circolare')) {
+          $('status3D').innerHTML = `<strong>${polType}:</strong> ampiezze uguali e φ = ±90° (ottenuto con una lamina λ/4). Il campo E ruota come un'elica a raggio costante — il principio degli occhiali del cinema 3D!`;
+        } else if (polType === 'Lineare') {
+          $('status3D').innerHTML = `<strong>Polarizzazione Lineare:</strong> la punta del campo E oscilla lungo una retta fissa. Con un analizzatore incrociato a 90° ottieni estinzione totale (I = 0).`;
+        } else {
+          $('status3D').innerHTML = `<strong>Polarizzazione Ellittica:</strong> il caso più generale — il vettore E ruota e cambia modulo disegnando un'ellisse nel piano trasverso.`;
+        }
+
+        drawMalusChart($('chartCanvas'), state);
+      }
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 1: BREWSTER + ANTEPRIMA OCCHIALI SUL MARE
+    // =========================================================================
+    function drawBrewsterScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const splitX = Math.round(W * 0.65);
+      const waterY = Math.round(H * 0.56);
+      const hitX = Math.round(splitX * 0.52);
+
+      // Griglia lato sinistro
+      ctx.strokeStyle = 'rgba(148,163,184,0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < splitX; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(splitX, y); ctx.stroke(); }
+
+      // Regione acqua
+      const wg = ctx.createLinearGradient(0, waterY, 0, H);
+      wg.addColorStop(0, 'rgba(0, 140, 210, 0.28)');
+      wg.addColorStop(1, 'rgba(8, 35, 68, 0.72)');
+      ctx.fillStyle = wg;
+      ctx.fillRect(0, waterY, splitX, H - waterY);
+
+      // Linea interfaccia e normale
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.75)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, waterY); ctx.lineTo(splitX, waterY); ctx.stroke();
+
+      ctx.save();
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(hitX, 24); ctx.lineTo(hitX, H - 18); ctx.stroke();
+      ctx.restore();
+
+      const f = fresnelExternal(cfg.thetaI, cfg.n2);
+      const L = Math.min(splitX * 0.44, waterY - 26);
+
+      // Coordinate raggi
+      const ix = hitX - Math.sin(f.ti) * L;
+      const iy = waterY - Math.cos(f.ti) * L;
+      const rx = hitX + Math.sin(f.ti) * L;
+      const ry = waterY - Math.cos(f.ti) * L;
+      const Lt = Math.min(H - waterY - 18, splitX * 0.36);
+      const tx = hitX + Math.sin(f.tt) * Lt;
+      const ty = waterY + Math.cos(f.tt) * Lt;
+
+      // Raggio Incidente (TE + TM misti)
+      ctx.save();
+      ctx.strokeStyle = '#FDE047';
+      ctx.lineWidth = 3.5;
+      ctx.shadowColor = '#FDE047';
+      ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(hitX, waterY); ctx.stroke();
+      ctx.restore();
+
+      // Simboli TE (pallini corallo) e TM (trattini ciano) sul raggio incidente
+      const phase = (time * 0.55) % 1;
+      for (let k = 0; k < 4; k++) {
+        const u = ((k / 4) + phase) % 1;
+        const px = ix + (hitX - ix) * u;
+        const py = iy + (waterY - iy) * u;
+        // Pallino TE
+        ctx.fillStyle = '#FF5A5F';
+        ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+        // Trattino TM ortogonale al raggio
+        const nx = Math.cos(f.ti) * 11, ny = -Math.sin(f.ti) * 11;
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px - nx, py - ny); ctx.lineTo(px + nx, py + ny); ctx.stroke();
+      }
+
+      // Raggio Rifratto
+      ctx.save();
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#10B981';
+      ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.moveTo(hitX, waterY); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.restore();
+
+      // Raggio Riflesso
+      const refAlpha = Math.min(1, 0.28 + Math.sqrt(f.Rtot) * 1.4);
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 90, 95, ${refAlpha})`;
+      ctx.lineWidth = 2 + Math.sqrt(f.Rtot) * 4.5;
+      ctx.shadowColor = '#FF5A5F';
+      ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.moveTo(hitX, waterY); ctx.lineTo(rx, ry); ctx.stroke();
+      ctx.restore();
+
+      // Simboli polarizzazione sul raggio riflesso
+      for (let k = 0; k < 4; k++) {
+        const u = ((k / 4) + phase) % 1;
+        const px = hitX + (rx - hitX) * u;
+        const py = waterY + (ry - waterY) * u;
+        // TE sempre presente
+        ctx.fillStyle = '#FF5A5F';
+        ctx.beginPath(); ctx.arc(px, py, 3.5 + Math.sqrt(f.RTE) * 4.5, 0, Math.PI * 2); ctx.fill();
+        // TM sparisce a Brewster!
+        const tmLen = Math.sqrt(f.RTM) * 28;
+        if (tmLen > 1.2) {
+          const nx = Math.cos(f.ti) * tmLen, ny = Math.sin(f.ti) * tmLen;
+          ctx.strokeStyle = '#00E5FF';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(px - nx, py - ny); ctx.lineTo(px + nx, py + ny); ctx.stroke();
+        }
+      }
+
+      // Evidenzia angolo retto 90° a Brewster
+      if (Math.abs(cfg.thetaI - f.brewsterDeg) < 1.8) {
+        const uxR = Math.sin(f.ti), uyR = -Math.cos(f.ti);
+        const uxT = Math.sin(f.tt), uyT = Math.cos(f.tt);
+        const s = 18;
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(hitX + uxR * s, waterY + uyR * s);
+        ctx.lineTo(hitX + (uxR + uxT) * s, waterY + (uyR + uyT) * s);
+        ctx.lineTo(hitX + uxT * s, waterY + uyT * s);
+        ctx.stroke();
+        ctx.fillStyle = '#10B981';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillText('90° (BREWSTER)', hitX + 26, waterY + 5);
+      }
+
+      // Etichette lato sinistro
+      ctx.font = '600 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText('ARIA (n₁=1.00)', 14, 24);
+      ctx.fillStyle = '#67E8F9';
+      ctx.fillText(`MEZZO 2 (n₂=${cfg.n2.toFixed(2)})`, 14, waterY + 24);
+      ctx.fillStyle = '#FDE047';
+      ctx.fillText(`θᵢ = ${cfg.thetaI.toFixed(1)}°`, hitX - 72, waterY - 22);
+      ctx.fillStyle = '#FF5A5F';
+      ctx.fillText(f.RTM < 0.002 ? 'SOLO TE (ORIZZ.)' : 'TE + TM', Math.min(splitX - 118, rx - 30), Math.max(24, ry - 10));
+
+      // =======================================================================
+      // LATO DESTRO: VISTA ATTRAVERSO LA LENTE POLARIZZATA (MARE + FONDALE)
+      // =======================================================================
+      ctx.fillStyle = '#0B1220';
+      ctx.fillRect(splitX, 0, W - splitX, H);
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+      const cx = splitX + (W - splitX) / 2;
+      const cy = H * 0.50;
+      const rad = Math.min((W - splitX) * 0.40, H * 0.34);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 12.5px "Space Grotesk", sans-serif';
+      ctx.fillText('VISTA NELLA LENTE', cx, 28);
+
+      const glare = lensGlare(f, cfg.lensAlpha);
+      const glareNorm = f.Rtot > 1e-5 ? Math.min(1, glare / Math.max(0.03, f.Rtot)) : 0;
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.clip();
+
+      // Acqua limpida + fondale visibile
+      const seaG = ctx.createLinearGradient(cx, cy - rad, cx, cy + rad);
+      seaG.addColorStop(0, '#0C4A6E');
+      seaG.addColorStop(0.55, '#075985');
+      seaG.addColorStop(1, '#0F766E');
+      ctx.fillStyle = seaG;
+      ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+
+      // Fondale sabbioso + pesciolino stilizzato (visibile quando il glare scende)
+      ctx.fillStyle = '#14B8A6';
+      ctx.beginPath();
+      ctx.moveTo(cx - rad, cy + rad * 0.55);
+      ctx.quadraticCurveTo(cx, cy + rad * 0.30, cx + rad, cy + rad * 0.62);
+      ctx.lineTo(cx + rad, cy + rad);
+      ctx.lineTo(cx - rad, cy + rad);
+      ctx.fill();
+
+      // Scogli / coralli
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath(); ctx.arc(cx - 28, cy + 44, 18, Math.PI, 0); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 34, cy + 48, 22, Math.PI, 0); ctx.fill();
+
+      // Pesce ciano che nuota
+      const fx = cx + Math.sin(time * 1.4) * 28;
+      const fy = cy + 6 + Math.cos(time * 2.1) * 7;
+      ctx.fillStyle = '#F59E0B';
+      ctx.beginPath(); ctx.ellipse(fx, fy, 15, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(fx - 13, fy); ctx.lineTo(fx - 23, fy - 7); ctx.lineTo(fx - 23, fy + 7); ctx.closePath(); ctx.fill();
+
+      // Strato abbagliamento riflesso (glare) proporzionale a glareNorm!
+      const glGrad = ctx.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
+      glGrad.addColorStop(0, `rgba(255, 252, 235, ${glareNorm * 0.96})`);
+      glGrad.addColorStop(0.5, `rgba(226, 244, 255, ${glareNorm * 0.88})`);
+      glGrad.addColorStop(1, `rgba(255, 245, 210, ${glareNorm * 0.85})`);
+      ctx.fillStyle = glGrad;
+      ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+
+      // Linee griglia del filtro polarizzatore ruotate di lensAlpha
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(cfg.lensAlpha * DEG);
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.25)';
+      ctx.lineWidth = 1.2;
+      for (let gx = -rad; gx <= rad; gx += 14) {
+        ctx.beginPath(); ctx.moveTo(gx, -rad); ctx.lineTo(gx, rad); ctx.stroke();
+      }
+      ctx.restore();
+      ctx.restore();
+
+      // Montatura lente
+      ctx.strokeStyle = glareNorm < 0.2 ? '#10B981' : '#00E5FF';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+
+      // Freccia asse di trasmissione TA
+      const aRad = cfg.lensAlpha * DEG;
+      const ax = Math.sin(aRad) * (rad + 14);
+      const ay = -Math.cos(aRad) * (rad + 14);
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx - ax * 0.35, cy - ay * 0.35); ctx.lineTo(cx + ax * 0.35, cy + ay * 0.35); ctx.stroke();
+
+      ctx.fillStyle = glareNorm < 0.2 ? '#10B981' : '#F59E0B';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText(glareNorm < 0.2 ? '✓ FONDALE NITIDO' : '☀ RIFLESSO ATTIVO', cx, H - 22);
+      ctx.textAlign = 'left';
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 2: ONDA 3D POLARIZZATA + PROIEZIONE FRONTALE (Ex, Ey)
+    // =========================================================================
+    function draw3DPolarization(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const splitX = Math.round(W * 0.65);
+      const phiR = cfg.phi * DEG;
+      const omegaT = time * 3.8;
+
+      // Proiezione isometrica leggera dell'asse z da sinistra-basso a destra-alto
+      const z0x = 58, z0y = H * 0.64;
+      const z1x = splitX - 38, z1y = H * 0.34;
+      const scale = 72;
+
+      function proj(u, exVal, eyVal) {
+        // u in [0, 1] lungo z
+        const bx = z0x + (z1x - z0x) * u;
+        const by = z0y + (z1y - z0y) * u;
+        // x esce verso basso-destra, y va verso l'alto
+        const px = bx + exVal * scale * 0.68;
+        const py = by + exVal * scale * 0.38 - eyVal * scale * 0.95;
+        return [px, py, bx, by];
+      }
+
+      // Asse z
+      ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(z0x, z0y); ctx.lineTo(z1x, z1y); ctx.stroke();
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 12px "JetBrains Mono", monospace';
+      ctx.fillText('Direzione propagazione z →', 18, 26);
+
+      // Componente E_x (corallo) ed E_y (blu/viola)
+      const steps = 110;
+      const kSpan = Math.PI * 5.5;
+
+      // Ombre componenti
+      ctx.strokeStyle = 'rgba(255, 90, 95, 0.45)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const exv = cfg.ex * Math.cos(omegaT - u * kSpan);
+        const [px, py] = proj(u, exv, 0);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(139, 92, 246, 0.52)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const eyv = cfg.ey * Math.cos(omegaT - u * kSpan + phiR);
+        const [px, py] = proj(u, 0, eyv);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Vettori E campionati lungo l'elica
+      for (let i = 0; i <= steps; i += 5) {
+        const u = i / steps;
+        const exv = cfg.ex * Math.cos(omegaT - u * kSpan);
+        const eyv = cfg.ey * Math.cos(omegaT - u * kSpan + phiR);
+        const [px, py, bx, by] = proj(u, exv, eyv);
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.34)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(px, py); ctx.stroke();
+      }
+
+      // Curva 3D risultante E(z,t)
+      ctx.save();
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 3.2;
+      ctx.shadowColor = '#00E5FF';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const exv = cfg.ex * Math.cos(omegaT - u * kSpan);
+        const eyv = cfg.ey * Math.cos(omegaT - u * kSpan + phiR);
+        const [px, py] = proj(u, exv, eyv);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Legenda componenti
+      ctx.fillStyle = '#FF5A5F'; ctx.fillText('● Eₓ', 18, H - 18);
+      ctx.fillStyle = '#A78BFA'; ctx.fillText('● Eᵧ (+φ)', 76, H - 18);
+      ctx.fillStyle = '#00E5FF'; ctx.fillText('● E totale 3D', 176, H - 18);
+
+      // LATO DESTRO: PROIEZIONE FRONTALE (Eₓ, Eᵧ)
+      ctx.fillStyle = '#0B1220';
+      ctx.fillRect(splitX, 0, W - splitX, H);
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+      const cx = splitX + (W - splitX) / 2;
+      const cy = H * 0.52;
+      const R = Math.min((W - splitX) * 0.38, H * 0.32);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 12.5px "Space Grotesk", sans-serif';
+      ctx.fillText('PIANO TRASVERSO (Eₓ, Eᵧ)', cx, 28);
+
+      // Assi + cerchio di riferimento
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - R - 14, cy); ctx.lineTo(cx + R + 14, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy - R - 14); ctx.lineTo(cx, cy + R + 14); ctx.stroke();
+
+      // Asse Analizzatore (Malus)
+      const mRad = cfg.malusDeg * DEG;
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - Math.cos(mRad) * (R + 12), cy + Math.sin(mRad) * (R + 12));
+      ctx.lineTo(cx + Math.cos(mRad) * (R + 12), cy - Math.sin(mRad) * (R + 12));
+      ctx.stroke();
+      ctx.restore();
+
+      // Traiettoria Lissajous completa
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.85)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const a = (i / 120) * Math.PI * 2;
+        const px = cx + cfg.ex * Math.cos(a) * R;
+        const py = cy - cfg.ey * Math.cos(a + phiR) * R;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Vettore E istantaneo che ruota
+      const curX = cx + cfg.ex * Math.cos(omegaT) * R;
+      const curY = cy - cfg.ey * Math.cos(omegaT + phiR) * R;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(curX, curY); ctx.stroke();
+      ctx.fillStyle = '#00E5FF';
+      ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText(classifyPol(cfg.ex, cfg.ey, cfg.phi).toUpperCase(), cx, H - 20);
+      ctx.textAlign = 'left';
+    }
+
+    // =========================================================================
+    // GRAFICO 1: CURVE DI FRESNEL R_TE e R_TM
+    // =========================================================================
+    function drawFresnelChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 48, r: 22, t: 20, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let p = 0; p <= 100; p += 25) {
+        const y = pad.t + ph * (1 - p / 100);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`${p}%`, 8, y + 4);
+      }
+      for (let deg = 0; deg <= 90; deg += 15) {
+        const x = pad.l + (deg / 90) * pw;
+        ctx.fillText(`${deg}°`, x - 8, pad.t + ph + 22);
+      }
+
+      // Curva R_TE (Corallo)
+      ctx.strokeStyle = '#FF5A5F';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      for (let deg = 0; deg <= 90; deg += 0.5) {
+        const f = fresnelExternal(deg, cfg.n2);
+        const x = pad.l + (deg / 90) * pw;
+        const y = pad.t + ph * (1 - f.RTE);
+        if (deg === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Curva R_TM (Ciano)
+      ctx.save();
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#00E5FF';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      for (let deg = 0; deg <= 90; deg += 0.5) {
+        const f = fresnelExternal(deg, cfg.n2);
+        const x = pad.l + (deg / 90) * pw;
+        const y = pad.t + ph * (1 - f.RTM);
+        if (deg === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Marker Angolo di Brewster
+      const cur = fresnelExternal(cfg.thetaI, cfg.n2);
+      const xB = pad.l + (cur.brewsterDeg / 90) * pw;
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(xB, pad.t); ctx.lineTo(xB, pad.t + ph); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#10B981';
+      ctx.beginPath(); ctx.arc(xB, pad.t + ph, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(`θₚ=${cur.brewsterDeg.toFixed(1)}° (R_TM=0)`, xB - 52, pad.t + 14);
+
+      // Cursore θᵢ corrente
+      const xC = pad.l + (cfg.thetaI / 90) * pw;
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath(); ctx.moveTo(xC, pad.t); ctx.lineTo(xC, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#FF5A5F';
+      ctx.beginPath(); ctx.arc(xC, pad.t + ph * (1 - cur.RTE), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#00E5FF';
+      ctx.beginPath(); ctx.arc(xC, pad.t + ph * (1 - cur.RTM), 5, 0, Math.PI * 2); ctx.fill();
+
+      // Legenda
+      ctx.fillStyle = '#FF5A5F'; ctx.fillText('— R_TE (Orizzontale)', pad.l + 10, pad.t + 16);
+      ctx.fillStyle = '#00E5FF'; ctx.fillText('— R_TM (Verticale)', pad.l + 10, pad.t + 34);
+    }
+
+    // =========================================================================
+    // GRAFICO 2: LEGGE DI MALUS cos²(θ)
+    // =========================================================================
+    function drawMalusChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 48, r: 22, t: 20, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let p = 0; p <= 100; p += 25) {
+        const y = pad.t + ph * (1 - p / 100);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`${p}%`, 8, y + 4);
+      }
+      for (let deg = 0; deg <= 180; deg += 30) {
+        const x = pad.l + (deg / 180) * pw;
+        ctx.fillText(`${deg}°`, x - 10, pad.t + ph + 22);
+      }
+
+      ctx.save();
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#10B981';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      for (let deg = 0; deg <= 180; deg += 1) {
+        const val = Math.pow(Math.cos(deg * DEG), 2);
+        const x = pad.l + (deg / 180) * pw;
+        const y = pad.t + ph * (1 - val);
+        if (deg === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      const curVal = Math.pow(Math.cos(cfg.malusDeg * DEG), 2);
+      const xC = pad.l + (cfg.malusDeg / 180) * pw;
+      const yC = pad.t + ph * (1 - curVal);
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(xC, yC, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = '#10B981';
+      ctx.fillText(`I(${cfg.malusDeg}°) = ${(curVal*100).toFixed(0)}%`, Math.min(W - 130, xC + 10), Math.max(pad.t + 16, yC - 10));
+    }
+
+    // =========================================================================
+    // EVENTI UI
+    // =========================================================================
+    $('btnModeBrewster').onclick = () => { state.mode = 'BREWSTER'; syncUI(); };
+    $('btnMode3D').onclick = () => { state.mode = 'POL3D'; syncUI(); };
+
+    ['slThetaI', 'slN2', 'slLens', 'slPhi', 'slEx', 'slEy', 'slMalus'].forEach(id => {
+      $(id).addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (id === 'slThetaI') state.thetaI = v;
+        if (id === 'slN2') state.n2 = v;
+        if (id === 'slLens') state.lensAlpha = v;
+        if (id === 'slPhi') state.phi = v;
+        if (id === 'slEx') state.ex = v;
+        if (id === 'slEy') state.ey = v;
+        if (id === 'slMalus') state.malusDeg = v;
+        highlightToken(e.target.dataset.tok);
+        syncUI();
+      });
+    });
+
+    $('btnSnapBrewster').onclick = () => {
+      state.thetaI = parseFloat((Math.atan(state.n2) / DEG).toFixed(1));
+      highlightToken('thetai');
+      syncUI();
+    };
+
+    $('btnToggleLens').onclick = () => {
+      state.lensAlpha = state.lensAlpha < 45 ? 90 : 0;
+      highlightToken('alpha');
+      syncUI();
+    };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        const p = btn.dataset.preset;
+        if (p === 'mare_on') { state.mode = 'BREWSTER'; state.n2 = 1.33; state.thetaI = 53.1; state.lensAlpha = 0; }
+        if (p === 'mare_off') { state.mode = 'BREWSTER'; state.n2 = 1.33; state.thetaI = 53.1; state.lensAlpha = 90; }
+        if (p === 'vetro') { state.mode = 'BREWSTER'; state.n2 = 1.50; state.thetaI = 56.3; state.lensAlpha = 0; }
+        if (p === 'diamante') { state.mode = 'BREWSTER'; state.n2 = 2.42; state.thetaI = 67.6; state.lensAlpha = 0; }
+        if (p === 'p_lin') { state.mode = 'POL3D'; state.ex = 1; state.ey = 1; state.phi = 0; }
+        if (p === 'p_rcp') { state.mode = 'POL3D'; state.ex = 1; state.ey = 1; state.phi = 90; }
+        if (p === 'p_lcp') { state.mode = 'POL3D'; state.ex = 1; state.ey = 1; state.phi = -90; }
+        if (p === 'p_ell') { state.mode = 'POL3D'; state.ex = 0.6; state.ey = 1; state.phi = 45; }
+        syncUI();
+      };
+    });
+
+    function mainLoop() {
+      state.t += 0.016;
+      if (state.mode === 'BREWSTER') drawBrewsterScene($('mainCanvas'), state, state.t);
+      else draw3DPolarization($('mainCanvas'), state, state.t);
+      requestAnimationFrame(mainLoop);
+    }
+    syncUI();
+    mainLoop();
+
+    // =========================================================================
+    // MOTORE REGIA & EXPORT VIDEO 9:16 (1080×1920 · 60 SECONDI · 60 FPS)
+    // =========================================================================
+    const TOTAL_DUR = 60.0;
+    const dir = { running: false, recording: false, startPerf: 0, raf: null, recorder: null, chunks: [] };
+    const offMain = document.createElement('canvas'); offMain.width = 960; offMain.height = 460;
+    const offChart = document.createElement('canvas'); offChart.width = 960; offChart.height = 310;
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeOut = (x) => { const t = clamp01(x); return 1 - Math.pow(1 - t, 3); };
+    const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+
+    function wrapText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(' ');
+      let line = '', yy = y;
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lineH; }
+        else line = test;
+      }
+      if (line) ctx.fillText(line, x, yy);
+    }
+
+    function drawDirectorFrame(sec) {
+      const cv = $('directorCanvas');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      const cleanInsert = $('chkCleanInsert').checked;
+
+      const bg = ctx.createRadialGradient(W*0.2, H*0.14, 40, W*0.5, H*0.5, H*0.85);
+      bg.addColorStop(0, '#0F2440');
+      bg.addColorStop(0.55, '#0B0F19');
+      bg.addColorStop(1, '#06080F');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('● DECODIFICA · EP. 02 · OPTOELETTRONICA', 60, 86);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(60, 108, W - 120, 6);
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillRect(60, 108, (W - 120) * clamp01(sec / TOTAL_DUR), 6);
+
+      let scIdx = 0;
+      if (sec < 10) scIdx = 0;
+      else if (sec < 24) scIdx = 1;
+      else if (sec < 36) scIdx = 2;
+      else if (sec < 48) scIdx = 3;
+      else if (sec < 54) scIdx = 4;
+      else scIdx = 5;
+      document.querySelectorAll('.scene-item').forEach((el, i) => el.classList.toggle('active', i === scIdx));
+
+      let simCfg = { mode: 'BREWSTER', thetaI: 53.1, n2: 1.33, lensAlpha: 90, phi: 0, ex: 1, ey: 1, malusDeg: 0 };
+      let headline = '', subline = '', formulaTxt = '', formulaLit = '';
+
+      if (sec < 10) {
+        // HOOK
+        const flip = easeOut((sec - 4.5) / 2.2);
+        simCfg.lensAlpha = Math.round(lerp(90, 0, flip));
+        headline = 'PERCHÉ GLI OCCHIALI POLARIZZATI VEDONO NEL MARE?';
+        subline = 'Senza filtro il riflesso del Sole ti acceca. Con una lente polarizzata il bagliore sparisce e riappare il fondale.';
+        formulaTxt = 'Riflesso accecante  →  Spento da 1 solo filtro';
+        formulaLit = 'Acqua di mare (n₂ = 1.33) · θᵢ = 53.1°';
+      } else if (sec < 24) {
+        // BREWSTER
+        const p = easeOut((sec - 10.5) / 8.5);
+        simCfg.thetaI = lerp(15, 53.1, p);
+        simCfg.lensAlpha = 0;
+        const f = fresnelExternal(simCfg.thetaI, 1.33);
+        headline = 'IL SEGRETO È L’ANGOLO DI BREWSTER';
+        subline = 'A 53,1° raggio riflesso e rifratto sono a 90°: la luce verticale (TM) sparisce e rimbalza SOLO quella orizzontale (TE)!';
+        formulaTxt = `tan(θₚ) = n₂/n₁ = 1.33   ⇒   θₚ = 53.1°`;
+        formulaLit = `θᵢ = ${simCfg.thetaI.toFixed(1)}° · R_TM = ${(f.RTM*100).toFixed(1)}% · R_TE = ${(f.RTE*100).toFixed(1)}%`;
+      } else if (sec < 36) {
+        // MALUS
+        const p = clamp01((sec - 25.0) / 9.0);
+        simCfg.thetaI = 53.1;
+        simCfg.lensAlpha = Math.round(Math.sin(p * Math.PI) * 90);
+        const pass = Math.pow(Math.sin(simCfg.lensAlpha * DEG), 2) * 100;
+        headline = 'LA LEGGE DI MALUS SPEGNE IL RIFLESSO';
+        subline = 'La lente ha un filtro verticale: per la Legge di Malus (cos²θ), blocca il riflesso orizzontale TE ma lascia passare il fondale!';
+        formulaTxt = `I(θ) = I₀ · cos²(θ)   |   Lente: ${simCfg.lensAlpha}°`;
+        formulaLit = `Riflesso orizzontale lasciato passare: ${pass.toFixed(0)}%`;
+      } else if (sec < 48) {
+        // TWIST 3D
+        simCfg.mode = 'POL3D';
+        const p = easeOut((sec - 36.8) / 7.5);
+        simCfg.phi = Math.round(lerp(0, 90, p));
+        simCfg.malusDeg = Math.round(lerp(0, 90, clamp01((sec - 42) / 5)));
+        headline = 'E SE SFASI LA LUCE DI 90°? NASCE L’ELICA 3D';
+        subline = 'Con una lamina λ/4 la luce non oscilla più su una retta, ma ruota a elica (polarizzazione circolare): il trucco del cinema 3D!';
+        formulaTxt = `φ = ${simCfg.phi}°   ⇒   ${classifyPol(1, 1, simCfg.phi)}`;
+        formulaLit = 'Eₓ = A·cos(ωt−kz)  |  Eᵧ = A·cos(ωt−kz + π/2)';
+      }
+
+      if (sec < 48) {
+        if (!cleanInsert) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 48px "Space Grotesk", sans-serif';
+          ctx.textAlign = 'left';
+          wrapText(ctx, headline, 60, 200, W - 120, 56);
+        }
+
+        const topY = cleanInsert ? 210 : 325;
+        if (simCfg.mode === 'BREWSTER') {
+          drawBrewsterScene(offMain, simCfg, sec * 1.4);
+          drawFresnelChart(offChart, simCfg);
+        } else {
+          draw3DPolarization(offMain, simCfg, sec * 1.5);
+          drawMalusChart(offChart, simCfg);
+        }
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(0,229,255,0.38)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, topY, 960, 460, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offMain, 60, topY);
+        ctx.restore();
+
+        const chartY = topY + 495;
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, chartY, 960, 310, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offChart, 60, chartY);
+        ctx.restore();
+
+        const formY = chartY + 345;
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.90)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(60, formY, 960, 195, 22); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('FORMULA VIVA', 94, formY + 46);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 36px "JetBrains Mono", monospace';
+        ctx.fillText(formulaTxt, 94, formY + 106);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 25px "Inter", sans-serif';
+        ctx.fillText(formulaLit, 94, formY + 158);
+
+        if (!cleanInsert) {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(60, 1405, 960, 260, 22); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 37px "Inter", sans-serif';
+          wrapText(ctx, subline, 96, 1478, 888, 52);
+        }
+      } else if (sec < 54) {
+        // FRASE-MARCHIO UFFICIALE
+        const p = easeOut((sec - 48) / 1.4);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let x = 60; x <= W - 60; x += 8) {
+          const y = 700 + Math.sin(x * 0.015 - sec * 3.2) * 44;
+          if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText('DECODIFICA · BY SAL&DOM', W / 2, 790);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 62px "Space Grotesk", sans-serif';
+        wrapText(ctx, '“La realtà non è magia:', W / 2, 910, 920, 78);
+        ctx.fillStyle = '#00E5FF';
+        wrapText(ctx, 'è solo una formula che non hai ancora decodificato.”', W / 2, 1005, 920, 78);
+        ctx.restore();
+      } else {
+        // CTA GITHUB
+        const p = easeOut((sec - 54) / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = 'rgba(17, 24, 39, 0.9)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(90, 560, W - 180, 720, 34); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = '700 28px "JetBrains Mono", monospace';
+        ctx.fillText('LAB INTERATTIVO 3D GRATUITO', W / 2, 665);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 58px "Space Grotesk", sans-serif';
+        wrapText(ctx, 'Tocca con mano la formula', W / 2, 775, 800, 72);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '500 34px "Inter", sans-serif';
+        wrapText(ctx, 'Inclina il Sole sul mare, ruota gli occhiali e crea la luce 3D dal vivo sul nostro GitHub:', W / 2, 895, 780, 48);
+
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(150, 1065, W - 300, 108, 20); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText('github.com/SalvatorePrevete', W / 2, 1132);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 28px "Inter", sans-serif';
+        ctx.fillText('Link in bio · Salva per il ripasso', W / 2, 1230);
+        ctx.restore();
+      }
+
+      // Watermark fisso
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+      ctx.font = '600 26px "JetBrains Mono", monospace';
+      ctx.fillText('Decodifica · by Sal&Dom  |  github.com/SalvatorePrevete', W / 2, H - 62);
+    }
+
+    function stopDirector() {
+      dir.running = false;
+      cancelAnimationFrame(dir.raf);
+      if (dir.recording && dir.recorder && dir.recorder.state !== 'inactive') dir.recorder.stop();
+      dir.recording = false;
+    }
+
+    function startDirector(recordMode) {
+      stopDirector();
+      dir.running = true;
+      dir.recording = recordMode;
+      dir.startPerf = performance.now();
+      dir.chunks = [];
+
+      if (recordMode) {
+        try {
+          const stream = $('directorCanvas').captureStream(60);
+          const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+          dir.recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+          dir.recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) dir.chunks.push(e.data); };
+          dir.recorder.onstop = () => {
+            if (!dir.chunks.length) return;
+            const blob = new Blob(dir.chunks, { type: mime || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'decodifica-ep02-brewster-malus-9x16.webm';
+            a.click();
+            $('recStatus').textContent = '✓ Video scaricato (decodifica-ep02-brewster-malus-9x16.webm)!';
+          };
+          dir.recorder.start();
+          $('recStatus').textContent = '⏺ Registrazione 9:16 in corso (0 / 60s)...';
+        } catch (err) {
+          dir.recording = false;
+          $('recStatus').textContent = 'Avvio anteprima (usa Chrome/Edge in locale per scaricare).';
+        }
+      } else {
+        $('recStatus').textContent = '▶ Anteprima Regia in riproduzione...';
+      }
+
+      function tick(now) {
+        if (!dir.running) return;
+        const sec = (now - dir.startPerf) / 1000;
+        drawDirectorFrame(Math.min(sec, TOTAL_DUR));
+        if (dir.recording) $('recStatus').textContent = `⏺ Registrazione 9:16: ${sec.toFixed(1)}s / ${TOTAL_DUR}s`;
+        if (sec >= TOTAL_DUR) {
+          stopDirector();
+          if (!recordMode) $('recStatus').textContent = '✓ Anteprima terminata.';
+          return;
+        }
+        dir.raf = requestAnimationFrame(tick);
+      }
+      dir.raf = requestAnimationFrame(tick);
+    }
+
+    $('openDirectorBtn').onclick = () => { $('directorModal').classList.add('open'); drawDirectorFrame(0); };
+    $('btnPreviewDir').onclick = () => startDirector(false);
+    $('btnRecordDir').onclick = () => startDirector(true);
+    $('btnStopDir').onclick = () => { stopDirector(); $('recStatus').textContent = '⏹ Regia fermata.'; };
+    $('btnCloseDir').onclick = () => { stopDirector(); $('directorModal').classList.remove('open'); };
+  </script>
+</body>
+</html>

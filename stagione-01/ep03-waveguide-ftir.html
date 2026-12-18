@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ep. 03 · Waveguide &amp; Optical Tunneling Sandbox | Decodifica by Sal&amp;Dom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --cyan: #00E5FF;
+      --blue: #3B82F6;
+      --coral: #FF5A5F;
+      --emerald: #10B981;
+      --violet: #8B5CF6;
+      --amber: #F59E0B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.09), transparent 38%),
+        radial-gradient(circle at 86% 84%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 34px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 2.5vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(59, 130, 246, 0.28));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-director {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(59, 130, 246, 0.26));
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-director:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.6);
+      color: var(--cyan);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #070B13;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .mode-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chip-mode {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.10);
+      color: #6EE7B7;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-mode:hover, .chip-mode.active {
+      background: rgba(16, 185, 129, 0.28);
+      color: #fff;
+      border-color: #10B981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .control { margin-bottom: 14px; }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .control-name { font-weight: 600; color: var(--text); }
+    .control-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #0B0F19;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
+      cursor: pointer;
+    }
+
+    .inline-tools { display: flex; gap: 8px; margin-top: 8px; }
+
+    .mini-btn {
+      flex: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover { background: rgba(0, 229, 255, 0.18); }
+
+    .formula-box {
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.85), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 13px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .formula-line {
+      font-size: 14px;
+      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tok {
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tok.lit {
+      background: rgba(0, 229, 255, 0.24);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+      border: 1px solid rgba(0, 229, 255, 0.65);
+    }
+
+    .formula-status {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .formula-status strong { color: var(--text); }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* DIRECTOR 9:16 MODAL */
+    .director-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .director-modal.open { display: flex; }
+
+    .director-shell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      max-width: 980px;
+      width: 100%;
+    }
+
+    .phone-frame {
+      height: min(86vh, 760px);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.16);
+      background: #0B0F19;
+    }
+
+    #directorCanvas { width: 100%; height: 100%; display: block; }
+
+    .director-panel {
+      width: 350px;
+      max-width: 100%;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .director-panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .scene-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+
+    .scene-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .scene-item.active {
+      color: #fff;
+      background: rgba(0, 229, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    .dir-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .dir-btn.primary { background: linear-gradient(135deg, #00E5FF, #3B82F6); color: #05101F; }
+    .dir-btn.rec { background: linear-gradient(135deg, #FF5A5F, #E11D48); color: #fff; }
+    .dir-btn.ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
+
+    .rec-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--cyan);
+      min-height: 18px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="eyebrow"><span class="dot"></span> Decodifica (by Sal&amp;Dom) · Stagione 01 · Optoelettronica · Ep. 03</div>
+        <h1>Waveguide &amp; Optical Tunneling Sandbox — Modi Guidati &amp; FTIR</h1>
+      </div>
+      <div class="actions">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn active" id="btnModeWG" type="button">Guida Piana &amp; Modi θₘ</button>
+          <button class="mode-btn" id="btnModeFTIR" type="button">Tunneling FTIR &amp; Beam Splitter</button>
+        </div>
+        <button class="btn-director" id="openDirectorBtn" type="button">🎬 Regia &amp; Esporta 9:16</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- COLONNA SINISTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="mainTitle">Guida d'Onda Piana Simmetrica · TIR, Modi Discreti &amp; Onda Evanescente</div>
+            <span class="pill" id="mainBadge">MODO GUIDATO m = 0</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mainCanvas" width="760" height="350"></canvas>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" id="kpi1Lbl">Angolo Critico θ_c</div>
+              <div class="kpi-val" id="kpi1Val" style="color: var(--amber);">65.0°</div>
+              <div class="kpi-sub" id="kpi1Sub">arcsin(n₂ / n₁)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi2Lbl">Stato Propagazione</div>
+              <div class="kpi-val" id="kpi2Val" style="color: var(--emerald);">MODO m=0</div>
+              <div class="kpi-sub" id="kpi2Sub">Interferenza costruttiva</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" id="kpi3Lbl">Penetrazione Evanesc. δ</div>
+              <div class="kpi-val" id="kpi3Val" style="color: var(--cyan);">0.21 μm</div>
+              <div class="kpi-sub" id="kpi3Sub">Coda exp(−α₂·y) nel cladding</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title" id="chartTitle">Equazione di Guida · Solo gli Angoli Discreti θₘ Sopravvivono</div>
+            <span class="pill" id="chartBadge">2πn₁(2a cosθ)/λ − φ = mπ</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="chartCanvas" width="760" height="235"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLONNA DESTRA -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Parametri Fisici</div>
+            <span class="pill" id="ctrlPill">Silicon Photonics · TE</span>
+          </div>
+
+          <!-- CONTROLLI GUIDA PIANA -->
+          <div id="wgControls">
+            <div class="presets">
+              <button class="preset-btn" data-preset="wg_m0" type="button">Modo m=0 (Stabile)</button>
+              <button class="preset-btn" data-preset="wg_selfdest" type="button">Autodistruzione!</button>
+              <button class="preset-btn" data-preset="wg_escape" type="button">Fuga (θ &lt; θ_c)</button>
+              <button class="preset-btn" data-preset="wg_single" type="button">Guida Monomodale</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Angolo d'incidenza nel core θ</span>
+                <span class="control-val" id="valThetaWG">83.3°</span>
+              </div>
+              <input type="range" id="slThetaWG" min="52" max="89.2" step="0.1" value="83.3" data-tok="theta" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Spessore del core d = 2a</span>
+                <span class="control-val" id="valCoreD">2.00 μm</span>
+              </div>
+              <input type="range" id="slCoreD" min="0.50" max="3.20" step="0.05" value="2.00" data-tok="core" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Indice del core n₁ (Cladding n₂ = 1.45)</span>
+                <span class="control-val" id="valN1WG">1.60</span>
+              </div>
+              <input type="range" id="slN1WG" min="1.50" max="1.95" step="0.01" value="1.60" data-tok="n1" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Lunghezza d'onda λ₀</span>
+                <span class="control-val" id="valLamWG">0.85 μm</span>
+              </div>
+              <input type="range" id="slLamWG" min="0.55" max="1.55" step="0.05" value="0.85" data-tok="lam" />
+            </div>
+
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">Aggancia istantaneamente un modo consentito:</div>
+            <div class="mode-chips" id="modeChips"></div>
+          </div>
+
+          <!-- CONTROLLI FTIR -->
+          <div id="ftirControls" class="hidden">
+            <div class="presets">
+              <button class="preset-btn" data-preset="ftir_tir" type="button">TIR Pura (100% Rifl.)</button>
+              <button class="preset-btn" data-preset="ftir_5050" type="button">Beam Splitter 50/50</button>
+              <button class="preset-btn" data-preset="ftir_9010" type="button">Splitter 90/10</button>
+              <button class="preset-btn" data-preset="ftir_contact" type="button">Contatto (T=100%)</button>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Spessore barriera d (film aria n₂=1.00)</span>
+                <span class="control-val" id="valGapD">162 nm</span>
+              </div>
+              <input type="range" id="slGapD" min="0" max="1100" step="2" value="162" data-tok="gapd" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Angolo sul prisma θᵢ (θ_c = 41.8°)</span>
+                <span class="control-val" id="valThetaFT">45.0°</span>
+              </div>
+              <input type="range" id="slThetaFT" min="42.2" max="68.0" step="0.2" value="45.0" data-tok="thetaft" />
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <span class="control-name">Lunghezza d'onda laser λ₀</span>
+                <span class="control-val" id="valLamFT">633 nm</span>
+              </div>
+              <input type="range" id="slLamFT" min="450" max="900" step="5" value="633" data-tok="lamft" />
+            </div>
+
+            <div class="inline-tools">
+              <button class="mini-btn" id="btnSnap5050" type="button">Calibra 50% / 50%</button>
+              <button class="mini-btn" id="btnSnapTIR" type="button">Allontana prisma (TIR)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FORMULA VIVA -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">Formula Viva</div>
+            <span class="pill" id="formulaTag">Condizione di Guida</span>
+          </div>
+
+          <div class="formula-box" id="formulaWG">
+            <div class="formula-line">
+              <span>(2π·</span>
+              <span class="tok" data-f="n1">n₁=<b id="fN1">1.60</b></span>
+              <span>/</span>
+              <span class="tok" data-f="lam">λ=<b id="fLam">0.85</b></span>
+              <span>)·</span>
+              <span class="tok" data-f="core">2a=<b id="fCore">2.00</b></span>
+              <span>·cos(</span>
+              <span class="tok" data-f="theta"><b id="fTh">83.3°</b></span>
+              <span>) − φ = <b id="fLHS" style="color:var(--cyan);">0.00 π</b></span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span>Onda evanescente: δ = λ₀ / (2π√(n₁²sin²θ − n₂²)) = <b id="fDelta" style="color:var(--violet);">0.21 μm</b></span>
+            </div>
+            <div class="formula-status" id="statusWG">
+              <strong>Modo guidato stabile!</strong> Dopo due riflessioni l'onda torna esattamente in fase (multiplo intero di π) e si propaga nel chip senza autodistruggersi.
+            </div>
+          </div>
+
+          <div class="formula-box hidden" id="formulaFTIR">
+            <div class="formula-line">
+              <span>I_trasm ∝ exp(−2·α₂·</span>
+              <span class="tok" data-f="gapd">d=<b id="fGapD">162</b> nm</span>
+              <span>)</span>
+              <span>|</span>
+              <span>δ = <b id="fDeltaFT" style="color:var(--violet);">285 nm</b></span>
+            </div>
+            <div class="formula-line" style="margin-top:4px;">
+              <span class="tok" data-f="thetaft">θᵢ=<b id="fThFT">45.0°</b> &gt; 41.8°</span>
+              <span>⇒</span>
+              <span style="color:var(--emerald);">T = <b id="fTFT">50.0%</b></span>
+              <span>·</span>
+              <span style="color:var(--coral);">R = <b id="fRFT">50.0%</b></span>
+            </div>
+            <div class="formula-status" id="statusFTIR">
+              <strong>Tunneling Ottico (FTIR):</strong> la barriera d è più sottile della profondità di penetrazione δ. La coda evanescente "salta" nel secondo prisma riaccendendo un raggio reale (Beam Splitter 50/50)!
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span><strong>Decodifica (by Sal&amp;Dom)</strong> · "La realtà non è magia: è solo una formula che non hai ancora decodificato."</span>
+      <a href="https://github.com/SalvatorePrevete" target="_blank" rel="noopener">github.com/SalvatorePrevete ↗</a>
+    </footer>
+  </div>
+
+  <!-- MODAL REGIA & EXPORT 9:16 -->
+  <div class="director-modal" id="directorModal">
+    <div class="director-shell">
+      <div class="phone-frame">
+        <canvas id="directorCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="director-panel">
+        <div class="eyebrow"><span class="dot"></span> Regia Faceless 9:16 · 1080×1920 · 60fps</div>
+        <h2>Esporta Video Ep. 03 (60s)</h2>
+
+        <label class="toggle-row">
+          <span><strong>Insert Pulito</strong> (nasconde i sottotitoli per montaggio Notebook)</span>
+          <input type="checkbox" id="chkCleanInsert" />
+        </label>
+
+        <div class="scene-list" id="sceneList">
+          <div class="scene-item" data-sc="0"><span>1. Hook · Chip fotonici &amp; TIR</span><span>0:00–0:10</span></div>
+          <div class="scene-item" data-sc="1"><span>2. Rischio Autodistruzione &amp; Modi θₘ</span><span>0:10–0:24</span></div>
+          <div class="scene-item" data-sc="2"><span>3. Onda Evanescente nel Cladding</span><span>0:24–0:35</span></div>
+          <div class="scene-item" data-sc="3"><span>4. Twist · Tunneling FTIR 50/50</span><span>0:35–0:48</span></div>
+          <div class="scene-item" data-sc="4"><span>5. Frase-Marchio Decodifica</span><span>0:48–0:54</span></div>
+          <div class="scene-item" data-sc="5"><span>6. CTA · GitHub Lab</span><span>0:54–1:00</span></div>
+        </div>
+
+        <button class="dir-btn primary" id="btnPreviewDir" type="button">▶ Anteprima Regia (60s)</button>
+        <button class="dir-btn rec" id="btnRecordDir" type="button">⏺ Registra &amp; Scarica Video (.webm)</button>
+        <button class="dir-btn ghost" id="btnStopDir" type="button">⏹ Ferma</button>
+        <button class="dir-btn ghost" id="btnCloseDir" type="button">✕ Chiudi Regia</button>
+        <div class="rec-status" id="recStatus">Pronto. Premi "Registra" per scaricare il 9:16.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // MOTORE FISICO ESATTO: EQUAZIONE DI GUIDA TE + ONDA EVANESCENTE + FTIR
+    // =========================================================================
+    const DEG = Math.PI / 180;
+
+    function tirPhaseTE(thetaDeg, n1, n2) {
+      const th = thetaDeg * DEG;
+      const nRel = n2 / n1;
+      const diff = Math.sin(th) * Math.sin(th) - nRel * nRel;
+      if (diff <= 0) return 0;
+      return 2 * Math.atan(Math.sqrt(diff) / Math.max(1e-6, Math.cos(th)));
+    }
+
+    function penetrationDepthUm(thetaDeg, n1, n2, lamUm) {
+      const th = thetaDeg * DEG;
+      const rad = n1 * n1 * Math.sin(th) * Math.sin(th) - n2 * n2;
+      if (rad <= 1e-6) return Infinity;
+      return lamUm / (2 * Math.PI * Math.sqrt(rad));
+    }
+
+    // F(theta) in multipli di pi: F(theta) = [k1*(2a*cos(theta)) - phi_TE(theta)] / pi
+    function guideValuePi(thetaDeg, n1, n2, coreDUm, lamUm) {
+      const th = thetaDeg * DEG;
+      const prop = (2 * Math.PI * n1 / lamUm) * coreDUm * Math.cos(th);
+      const phi = tirPhaseTE(thetaDeg, n1, n2);
+      return (prop - phi) / Math.PI;
+    }
+
+    function findGuidedModes(n1, n2, coreDUm, lamUm) {
+      const thC = Math.asin(n2 / n1) / DEG;
+      const maxVal = guideValuePi(thC + 0.001, n1, n2, coreDUm, lamUm);
+      const modes = [];
+      const maxM = Math.floor(maxVal);
+      for (let m = 0; m <= maxM; m++) {
+        let lo = thC + 0.001, hi = 89.999;
+        for (let iter = 0; iter < 42; iter++) {
+          const mid = 0.5 * (lo + hi);
+          const v = guideValuePi(mid, n1, n2, coreDUm, lamUm);
+          if (v > m) lo = mid; else hi = mid;
+        }
+        modes.push({ m, thetaDeg: 0.5 * (lo + hi) });
+      }
+      return { thC, modes };
+    }
+
+    // Trasmittanza esatta FTIR (barriera simmetrica n1 | n2 (spessore d) | n1, polarizzazione TE)
+    function calcFTIR(gapNm, thetaDeg, lamNm, n1 = 1.50, n2 = 1.00) {
+      const th = thetaDeg * DEG;
+      const thC = Math.asin(n2 / n1) / DEG;
+      const rad = n1 * n1 * Math.sin(th) * Math.sin(th) - n2 * n2;
+      if (rad <= 1e-6) return { thC, deltaNm: Infinity, T: 1, R: 0, alpha: 0 };
+      const k0 = (2 * Math.PI) / lamNm;
+      const alpha = k0 * Math.sqrt(rad);
+      const deltaNm = 1 / alpha;
+      const k1y = k0 * n1 * Math.cos(th);
+      const factor = (k1y * k1y + alpha * alpha) / (2 * k1y * alpha);
+      const sh = Math.sinh(Math.min(40, alpha * gapNm));
+      const T = 1 / (1 + factor * factor * sh * sh);
+      return { thC, deltaNm, T, R: 1 - T, alpha };
+    }
+
+    function findGap5050(thetaDeg, lamNm, n1 = 1.50, n2 = 1.00) {
+      let lo = 0, hi = 1200;
+      for (let i = 0; i < 36; i++) {
+        const mid = 0.5 * (lo + hi);
+        if (calcFTIR(mid, thetaDeg, lamNm, n1, n2).T > 0.5) lo = mid; else hi = mid;
+      }
+      return Math.round(0.5 * (lo + hi));
+    }
+
+    // =========================================================================
+    // STATO APPLICAZIONE
+    // =========================================================================
+    const state = {
+      mode: 'WG',
+      // Guida piana
+      n1WG: 1.60,
+      n2WG: 1.45,
+      coreD: 2.00,
+      lamWG: 0.85,
+      thetaWG: 83.3,
+      // FTIR
+      gapD: 162,
+      thetaFT: 45.0,
+      lamFT: 633,
+      n1FT: 1.50,
+      n2FT: 1.00,
+      litTimer: null,
+      t: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function highlightToken(tok) {
+      document.querySelectorAll('.tok').forEach(el => el.classList.toggle('lit', el.dataset.f === tok));
+      clearTimeout(state.litTimer);
+      state.litTimer = setTimeout(() => {
+        document.querySelectorAll('.tok').forEach(el => el.classList.remove('lit'));
+      }, 1400);
+    }
+
+    function getWGStatus(cfg) {
+      const { thC, modes } = findGuidedModes(cfg.n1WG, cfg.n2WG, cfg.coreD, cfg.lamWG);
+      if (cfg.thetaWG <= thC) {
+        return { kind: 'ESCAPE', thC, modes, nearest: null, errDeg: 99, valPi: 0, delta: Infinity };
+      }
+      const valPi = guideValuePi(cfg.thetaWG, cfg.n1WG, cfg.n2WG, cfg.coreD, cfg.lamWG);
+      const delta = penetrationDepthUm(cfg.thetaWG, cfg.n1WG, cfg.n2WG, cfg.lamWG);
+      let nearest = null, errDeg = 999;
+      for (const md of modes) {
+        const d = Math.abs(md.thetaDeg - cfg.thetaWG);
+        if (d < errDeg) { errDeg = d; nearest = md; }
+      }
+      const nearInt = Math.abs(valPi - Math.round(valPi));
+      const guided = nearest && (errDeg < 0.75 || nearInt < 0.08);
+      return { kind: guided ? 'GUIDED' : 'DESTRUCT', thC, modes, nearest, errDeg, valPi, delta };
+    }
+
+    function syncUI() {
+      const isWG = state.mode === 'WG';
+      $('btnModeWG').classList.toggle('active', isWG);
+      $('btnModeFTIR').classList.toggle('active', !isWG);
+      $('wgControls').classList.toggle('hidden', !isWG);
+      $('ftirControls').classList.toggle('hidden', isWG);
+      $('formulaWG').classList.toggle('hidden', !isWG);
+      $('formulaFTIR').classList.toggle('hidden', isWG);
+
+      $('slThetaWG').value = state.thetaWG;
+      $('slCoreD').value = state.coreD;
+      $('slN1WG').value = state.n1WG;
+      $('slLamWG').value = state.lamWG;
+      $('slGapD').value = state.gapD;
+      $('slThetaFT').value = state.thetaFT;
+      $('slLamFT').value = state.lamFT;
+
+      if (isWG) {
+        const info = getWGStatus(state);
+        $('mainTitle').textContent = 'Guida d’Onda Piana Simmetrica · TIR, Modi Discreti & Onda Evanescente';
+        $('chartTitle').textContent = 'Equazione di Guida · Intersezioni Esatte dei Modi Consentiti θₘ';
+        $('chartBadge').textContent = 'k₁(2a cosθ) − φ = mπ';
+        $('ctrlPill').textContent = `${info.modes.length} modi supportati`;
+        $('formulaTag').textContent = 'Condizione di Guida';
+
+        $('valThetaWG').textContent = `${state.thetaWG.toFixed(1)}°`;
+        $('valCoreD').textContent = `${state.coreD.toFixed(2)} μm`;
+        $('valN1WG').textContent = state.n1WG.toFixed(2);
+        $('valLamWG').textContent = `${state.lamWG.toFixed(2)} μm`;
+
+        $('kpi1Lbl').textContent = 'Angolo Critico θ_c';
+        $('kpi1Val').textContent = `${info.thC.toFixed(1)}°`;
+        $('kpi1Val').style.color = 'var(--amber)';
+        $('kpi1Sub').textContent = `arcsin(${state.n2WG}/${state.n1WG.toFixed(2)})`;
+
+        $('kpi2Lbl').textContent = 'Stato Onda';
+        if (info.kind === 'ESCAPE') {
+          $('kpi2Val').textContent = 'FUGA!';
+          $('kpi2Val').style.color = 'var(--coral)';
+          $('kpi2Sub').textContent = 'θ < θ_c · Rifrazione fuori';
+          $('mainBadge').textContent = 'FUGA NEL CLADDING (θ < θ_c)';
+        } else if (info.kind === 'GUIDED') {
+          $('kpi2Val').textContent = `MODO m=${info.nearest.m}`;
+          $('kpi2Val').style.color = 'var(--emerald)';
+          $('kpi2Sub').textContent = `θ_${info.nearest.m} = ${info.nearest.thetaDeg.toFixed(1)}° · In fase`;
+          $('mainBadge').textContent = `✓ MODO GUIDATO m = ${info.nearest.m}`;
+        } else {
+          $('kpi2Val').textContent = 'DISTRUTTA';
+          $('kpi2Val').style.color = 'var(--coral)';
+          $('kpi2Sub').textContent = 'TIR OK ma fuori fase!';
+          $('mainBadge').textContent = '✕ AUTODISTRUZIONE (FUORI FASE)';
+        }
+
+        $('kpi3Lbl').textContent = 'Penetrazione δ';
+        $('kpi3Val').textContent = isFinite(info.delta) ? `${info.delta.toFixed(2)} μm` : '∞ (Fuga)';
+        $('kpi3Val').style.color = 'var(--violet)';
+        $('kpi3Sub').textContent = 'Coda exp(−α₂y) nel cladding';
+
+        // Aggiorna chips modi consentiti
+        const chipsEl = $('modeChips');
+        chipsEl.innerHTML = '';
+        info.modes.forEach(md => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip-mode' + (info.kind === 'GUIDED' && info.nearest.m === md.m ? ' active' : '');
+          b.textContent = `m=${md.m} (${md.thetaDeg.toFixed(1)}°)`;
+          b.onclick = () => {
+            state.thetaWG = parseFloat(md.thetaDeg.toFixed(1));
+            highlightToken('theta');
+            syncUI();
+          };
+          chipsEl.appendChild(b);
+        });
+
+        $('fN1').textContent = state.n1WG.toFixed(2);
+        $('fLam').textContent = state.lamWG.toFixed(2);
+        $('fCore').textContent = state.coreD.toFixed(2);
+        $('fTh').textContent = `${state.thetaWG.toFixed(1)}°`;
+        $('fLHS').textContent = info.kind === 'ESCAPE' ? '—' : `${info.valPi.toFixed(2)} π`;
+        $('fDelta').textContent = isFinite(info.delta) ? `${info.delta.toFixed(2)} μm` : '∞';
+
+        if (info.kind === 'ESCAPE') {
+          $('statusWG').innerHTML = `<strong>Nessun confinamento:</strong> l'angolo θ (${state.thetaWG.toFixed(1)}°) è inferiore a θ_c (${info.thC.toFixed(1)}°). La luce scappa per rifrazione fuori dal core!`;
+        } else if (info.kind === 'GUIDED') {
+          $('statusWG').innerHTML = `<strong>Modo guidato m = ${info.nearest.m}:</strong> oltre a superare θ_c, il cammino AB+BC = 2d·cosθ meno gli sfasamenti TIR è multiplo intero di 2π. L'onda si auto-sostiene nel chip!`;
+        } else {
+          $('statusWG').innerHTML = `<strong>Trappola d'esame (Autodistruzione!):</strong> anche se θ &gt; θ_c (TIR attiva), l'onda non rientra in fase dopo due rimbalzi e si cancella da sola. Clicca un modo verde sopra per riaccenderla.`;
+        }
+
+        drawGuideChart($('chartCanvas'), state);
+      } else {
+        const ft = calcFTIR(state.gapD, state.thetaFT, state.lamFT, state.n1FT, state.n2FT);
+        $('mainTitle').textContent = 'Tunneling Ottico (FTIR) · Beam Splitter Cube a Film Sottile';
+        $('chartTitle').textContent = 'Curva Esponenziale FTIR · Trasmittanza T(d) e Riflettanza R(d)';
+        $('chartBadge').textContent = 'I_trasm ∝ exp(−2α₂d)';
+        $('ctrlPill').textContent = 'Vetro n₁=1.50 | Aria n₂=1.00';
+        $('formulaTag').textContent = 'Tunneling Ottico';
+
+        $('valGapD').textContent = `${state.gapD} nm`;
+        $('valThetaFT').textContent = `${state.thetaFT.toFixed(1)}°`;
+        $('valLamFT').textContent = `${state.lamFT} nm`;
+
+        $('mainBadge').textContent = ft.T > 0.01
+          ? `FTIR ATTIVA · T = ${(ft.T*100).toFixed(1)}% / R = ${(ft.R*100).toFixed(1)}%`
+          : 'TIR PURA · 100% RIFLESSA';
+
+        $('kpi1Lbl').textContent = 'Tunneling Trasmesso T';
+        $('kpi1Val').textContent = `${(ft.T * 100).toFixed(1)}%`;
+        $('kpi1Val').style.color = 'var(--emerald)';
+        $('kpi1Sub').textContent = 'Salta la barriera proibita';
+
+        $('kpi2Lbl').textContent = 'Riflessa a 90° (R)';
+        $('kpi2Val').textContent = `${(ft.R * 100).toFixed(1)}%`;
+        $('kpi2Val').style.color = 'var(--coral)';
+        $('kpi2Sub').textContent = 'Conservazione R + T = 1';
+
+        $('kpi3Lbl').textContent = 'Profondità δ (1/α₂)';
+        $('kpi3Val').textContent = `${Math.round(ft.deltaNm)} nm`;
+        $('kpi3Val').style.color = 'var(--violet)';
+        $('kpi3Sub').textContent = `Rapporto d/δ = ${(state.gapD / ft.deltaNm).toFixed(2)}`;
+
+        $('fGapD').textContent = state.gapD;
+        $('fDeltaFT').textContent = `${Math.round(ft.deltaNm)} nm`;
+        $('fThFT').textContent = `${state.thetaFT.toFixed(1)}°`;
+        $('fTFT').textContent = `${(ft.T * 100).toFixed(1)}%`;
+        $('fRFT').textContent = `${(ft.R * 100).toFixed(1)}%`;
+
+        if (ft.T < 0.015) {
+          $('statusFTIR').innerHTML = `<strong>Regime TIR classico (d ≫ δ):</strong> il secondo prisma è troppo lontano; l'onda evanescente muore prima di raggiungerlo e il 100% della luce rimbalza a 90°.`;
+        } else if (Math.abs(ft.T - 0.5) < 0.06) {
+          $('statusFTIR').innerHTML = `<strong>Beam Splitter 50/50 calibrato!</strong> A d ≈ ${state.gapD} nm (frazione di δ) esattamente metà della luce fa effetto tunnel dritto e metà rimbalza a 90°.`;
+        } else {
+          $('statusFTIR').innerHTML = `<strong>Effetto Tunnel Ottico attivo (d ≈ δ):</strong> l'equazione di Helmholtz nella barriera è identica a quella di Schrödinger in meccanica quantistica: la coda evanescente riaccende l'onda nel prisma C!`;
+        }
+
+        drawFTIRChart($('chartCanvas'), state);
+      }
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 1: GUIDA PIANA SIMMETRICA + PROFILO EVANESCENTE
+    // =========================================================================
+    function drawWaveguideScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const splitX = Math.round(W * 0.72);
+      const info = getWGStatus(cfg);
+      const cy = H * 0.50;
+      const corePx = Math.max(54, Math.min(156, (cfg.coreD / 3.2) * 144 + 28));
+      const yTop = cy - corePx / 2;
+      const yBot = cy + corePx / 2;
+
+      // Cladding & Core
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+      ctx.fillRect(0, 0, splitX, H);
+
+      const coreG = ctx.createLinearGradient(0, yTop, 0, yBot);
+      coreG.addColorStop(0, 'rgba(0, 229, 255, 0.16)');
+      coreG.addColorStop(0.5, 'rgba(59, 130, 246, 0.22)');
+      coreG.addColorStop(1, 'rgba(0, 229, 255, 0.16)');
+      ctx.fillStyle = coreG;
+      ctx.fillRect(0, yTop, splitX, corePx);
+
+      // Bordi core
+      ctx.strokeStyle = info.kind === 'GUIDED' ? 'rgba(0, 229, 255, 0.8)' : 'rgba(255, 90, 95, 0.65)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, yTop); ctx.lineTo(splitX, yTop); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, yBot); ctx.lineTo(splitX, yBot); ctx.stroke();
+
+      // Onda evanescente che scorre lungo i bordi (solo se TIR)
+      if (info.kind !== 'ESCAPE') {
+        const penPx = Math.min(yTop - 16, Math.max(12, (info.delta / cfg.coreD) * corePx * 1.15));
+        const evCol = info.kind === 'GUIDED' ? '139, 92, 246' : '255, 90, 95';
+        const gTop = ctx.createLinearGradient(0, yTop, 0, yTop - penPx);
+        gTop.addColorStop(0, `rgba(${evCol}, 0.45)`);
+        gTop.addColorStop(1, `rgba(${evCol}, 0)`);
+        ctx.fillStyle = gTop;
+        ctx.fillRect(0, yTop - penPx, splitX, penPx);
+
+        const gBot = ctx.createLinearGradient(0, yBot, 0, yBot + penPx);
+        gBot.addColorStop(0, `rgba(${evCol}, 0.45)`);
+        gBot.addColorStop(1, `rgba(${evCol}, 0)`);
+        ctx.fillStyle = gBot;
+        ctx.fillRect(0, yBot, splitX, penPx);
+
+        // Creste evanescenti che scorrono lungo z
+        ctx.strokeStyle = `rgba(${evCol}, 0.55)`;
+        ctx.lineWidth = 1.6;
+        const shift = (time * 55) % 28;
+        for (let x = shift; x < splitX; x += 28) {
+          ctx.beginPath(); ctx.moveTo(x, yTop); ctx.lineTo(x, yTop - penPx * 0.72); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x, yBot); ctx.lineTo(x, yBot + penPx * 0.72); ctx.stroke();
+        }
+      }
+
+      // Percorso a zig-zag del raggio nel core
+      const th = cfg.thetaWG * DEG;
+      const dxBounce = corePx * Math.tan(th);
+      const stepX = Math.max(36, Math.min(260, dxBounce));
+
+      if (info.kind === 'ESCAPE') {
+        // Entra e scappa fuori dal core!
+        const xHit = 110;
+        ctx.strokeStyle = '#FDE047';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(16, yBot - 10); ctx.lineTo(xHit, yTop); ctx.stroke();
+
+        // Raggio rifratto che scappa nel cladding superiore
+        const sinT = Math.min(0.98, (cfg.n1WG / cfg.n2WG) * Math.sin(th));
+        const tt = Math.asin(sinT);
+        ctx.save();
+        ctx.strokeStyle = '#FF5A5F';
+        ctx.lineWidth = 3.2;
+        ctx.shadowColor = '#FF5A5F';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(xHit, yTop);
+        ctx.lineTo(xHit + Math.sin(tt) * 180, yTop - Math.cos(tt) * 180);
+        ctx.stroke();
+        ctx.restore();
+
+        // Riflesso debole
+        ctx.strokeStyle = 'rgba(255, 90, 95, 0.35)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(xHit, yTop); ctx.lineTo(xHit + stepX, yBot); ctx.stroke();
+
+        ctx.fillStyle = '#FF5A5F';
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.fillText('✕ FUGA PER RIFRAZIONE (θ < θ_c)', xHit + 24, yTop - 44);
+      } else {
+        // Rimbalzi TIR
+        let x = 20, y = yBot, dir = -1, bounces = 0;
+        const pts = [[x, y]];
+        while (x < splitX && bounces < 14) {
+          const nextX = x + stepX;
+          const nextY = dir === -1 ? yTop : yBot;
+          pts.push([nextX, nextY]);
+          x = nextX; y = nextY; dir = -dir; bounces++;
+        }
+
+        // Disegna segmenti (se autodistruzione, si attenuano rapidamente in rosso!)
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+          const alpha = info.kind === 'GUIDED' ? 0.96 : Math.max(0.08, Math.exp(-i * 0.58));
+          ctx.save();
+          ctx.strokeStyle = info.kind === 'GUIDED' ? `rgba(0, 229, 255, ${alpha})` : `rgba(255, 90, 95, ${alpha})`;
+          ctx.lineWidth = info.kind === 'GUIDED' ? 3.2 : 2.6;
+          if (info.kind === 'GUIDED') { ctx.shadowColor = '#00E5FF'; ctx.shadowBlur = 12; }
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(Math.min(splitX, x2), y1 + (y2 - y1) * Math.min(1, (splitX - x1) / (x2 - x1))); ctx.stroke();
+          ctx.restore();
+
+          // Impulso fotone che scorre sul raggio
+          if (info.kind === 'GUIDED') {
+            const p = ((time * 1.15 - i * 0.35) % 1 + 1) % 1;
+            const px = x1 + (x2 - x1) * p;
+            const py = y1 + (y2 - y1) * p;
+            if (px < splitX) {
+              ctx.fillStyle = '#FFFFFF';
+              ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        }
+
+        if (info.kind === 'DESTRUCT') {
+          ctx.fillStyle = '#FF5A5F';
+          ctx.font = '700 13px "JetBrains Mono", monospace';
+          ctx.fillText('✕ FUORI FASE → L’ONDA SI AUTODISTRUGGE', 24, cy + 5);
+        }
+      }
+
+      // Etichette mezzi
+      ctx.font = '600 11.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText(`CLADDING (n₂ = ${cfg.n2WG.toFixed(2)}) · Onda Evanescente`, 14, 22);
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillText(`CORE (n₁ = ${cfg.n1WG.toFixed(2)}, 2a = ${cfg.coreD.toFixed(2)} μm)`, 14, yTop + 18);
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText(`CLADDING (n₂ = ${cfg.n2WG.toFixed(2)})`, 14, H - 12);
+
+      // LATO DESTRO: PROFILO TRASVERSO DEL CAMPO E(y)
+      ctx.fillStyle = '#0B1220';
+      ctx.fillRect(splitX, 0, W - splitX, H);
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+      // Linee core nel pannello profilo
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.35)';
+      ctx.beginPath(); ctx.moveTo(splitX, yTop); ctx.lineTo(W, yTop); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(splitX, yBot); ctx.lineTo(W, yBot); ctx.stroke();
+      ctx.restore();
+
+      const axisX = splitX + (W - splitX) * 0.48;
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+      ctx.beginPath(); ctx.moveTo(axisX, 34); ctx.lineTo(axisX, H - 24); ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 12px "Space Grotesk", sans-serif';
+      ctx.fillText('CAMPO E(y)', axisX, 22);
+
+      if (info.kind === 'GUIDED') {
+        const m = info.nearest.m;
+        const amp = (W - splitX) * 0.36;
+        const penPx = Math.max(10, (info.delta / cfg.coreD) * corePx * 1.15);
+        const halfH = corePx / 2;
+        const phi = tirPhaseTE(info.nearest.thetaDeg, cfg.n1WG, cfg.n2WG);
+        const kx = (m * Math.PI + phi) / corePx; // costante trasversa nel core
+
+        ctx.save();
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 3;
+        ctx.shadowColor = '#10B981';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        for (let py = 36; py <= H - 24; py += 2) {
+          const dy = py - cy;
+          let val = 0;
+          if (Math.abs(dy) <= halfH) {
+            val = (m % 2 === 0) ? Math.cos(kx * dy) : Math.sin(kx * dy);
+          } else {
+            const edgeVal = (m % 2 === 0) ? Math.cos(kx * halfH) : Math.sin(kx * halfH) * Math.sign(dy);
+            const dist = Math.abs(dy) - halfH;
+            val = edgeVal * Math.exp(-dist / penPx);
+          }
+          const px = axisX + val * amp * Math.cos(time * 3.0);
+          if (py === 36) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = '700 11.5px "JetBrains Mono", monospace';
+        ctx.fillText(`Modo TE_${m}`, axisX, H - 10);
+      } else {
+        ctx.fillStyle = '#FF5A5F';
+        ctx.font = '700 11.5px "JetBrains Mono", monospace';
+        ctx.fillText(info.kind === 'ESCAPE' ? 'NO CONFINE' : 'CAMPO = 0', axisX, cy);
+      }
+      ctx.textAlign = 'left';
+    }
+
+    // =========================================================================
+    // DISEGNO SCENA 2: TUNNELING OTTICO FTIR & BEAM SPLITTER CUBE
+    // =========================================================================
+    function drawFTIRScene(canvas, cfg, time) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const ft = calcFTIR(cfg.gapD, cfg.thetaFT, cfg.lamFT, cfg.n1FT, cfg.n2FT);
+      const gapPx = Math.max(3, Math.min(76, (cfg.gapD / 1100) * 74));
+      const yMid = H * 0.48;
+      const y1 = yMid + gapPx / 2; // Interfaccia A-B (basso)
+      const y2 = yMid - gapPx / 2; // Interfaccia B-C (alto)
+      const hitX = W * 0.46;
+
+      // Mezzo A (Vetro n1 inferiore) e Mezzo C (Vetro n1 superiore)
+      ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+      ctx.fillRect(0, y1, W, H - y1);
+      ctx.fillRect(0, 0, W, y2);
+
+      // Barriera B (Aria n2)
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+      ctx.fillRect(0, y2, W, gapPx);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.75)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(0, y1); ctx.lineTo(W, y1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, y2); ctx.lineTo(W, y2); ctx.stroke();
+
+      // Normale
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+      ctx.beginPath(); ctx.moveTo(hitX, 24); ctx.lineTo(hitX, H - 18); ctx.stroke();
+      ctx.restore();
+
+      const th = cfg.thetaFT * DEG;
+      const L = 190;
+      const ix = hitX - Math.sin(th) * L;
+      const iy = y1 + Math.cos(th) * L;
+      const rx = hitX + Math.sin(th) * L;
+      const ry = y1 + Math.cos(th) * L;
+      const tx = hitX + Math.sin(th) * L;
+      const ty = y2 - Math.cos(th) * L;
+
+      // Onda evanescente nella barriera B (decadimento visivo da y1 verso y2)
+      const decayPx = Math.max(8, (ft.deltaNm / 1100) * 74);
+      const evG = ctx.createLinearGradient(0, y1, 0, y2);
+      evG.addColorStop(0, 'rgba(139, 92, 246, 0.75)');
+      const topAlpha = Math.max(0.03, Math.exp(-gapPx / decayPx) * 0.75);
+      evG.addColorStop(1, `rgba(139, 92, 246, ${topAlpha})`);
+      ctx.fillStyle = evG;
+      ctx.fillRect(hitX - 42, y2, 110, gapPx);
+
+      // Onda sinusoidale evanescente dentro la barriera
+      ctx.strokeStyle = 'rgba(196, 181, 253, 0.85)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let s = 0; s <= 95; s += 3) {
+        const px = hitX - 24 + s;
+        const amp = Math.min(gapPx * 0.35, 10);
+        const py = y1 - Math.min(gapPx * 0.45, decayPx * 0.35) + Math.sin(s * 0.25 - time * 5.5) * amp;
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // 1. Fascio Incidente (Blu/Ciano)
+      ctx.save();
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 4;
+      ctx.shadowColor = '#00E5FF';
+      ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(hitX, y1); ctx.stroke();
+      ctx.restore();
+
+      // 2. Fascio Riflesso (Corallo, spessore proporzionale a sqrt(R))
+      if (ft.R > 0.005) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 90, 95, ${0.25 + 0.75 * Math.sqrt(ft.R)})`;
+        ctx.lineWidth = 1.5 + 4.2 * Math.sqrt(ft.R);
+        ctx.shadowColor = '#FF5A5F';
+        ctx.shadowBlur = 12 * Math.sqrt(ft.R);
+        ctx.beginPath(); ctx.moveTo(hitX, y1); ctx.lineTo(rx, ry); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Fascio Trasmesso via Tunneling (Smeraldo, proporzionale a sqrt(T))
+      if (ft.T > 0.005) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(16, 185, 129, ${0.25 + 0.75 * Math.sqrt(ft.T)})`;
+        ctx.lineWidth = 1.5 + 4.2 * Math.sqrt(ft.T);
+        ctx.shadowColor = '#10B981';
+        ctx.shadowBlur = 14 * Math.sqrt(ft.T);
+        ctx.beginPath(); ctx.moveTo(hitX, y2); ctx.lineTo(tx, ty); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Fotoni animati sui raggi
+      const p = (time * 0.9) % 1;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(ix + (hitX - ix) * p, iy + (y1 - iy) * p, 4, 0, Math.PI * 2); ctx.fill();
+      if (ft.R > 0.02) {
+        ctx.fillStyle = '#FF5A5F';
+        ctx.beginPath(); ctx.arc(hitX + (rx - hitX) * p, y1 + (ry - y1) * p, 3.8, 0, Math.PI * 2); ctx.fill();
+      }
+      if (ft.T > 0.02) {
+        ctx.fillStyle = '#10B981';
+        ctx.beginPath(); ctx.arc(hitX + (tx - hitX) * p, y2 + (ty - y2) * p, 3.8, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Etichette chiare
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#93C5FD';
+      ctx.fillText(`PRISMA C (Vetro n₁ = ${cfg.n1FT.toFixed(2)})`, 16, 24);
+      ctx.fillStyle = '#FCD34D';
+      ctx.fillText(`BARRIERA B (Aria n₂=1.00) · d = ${cfg.gapD} nm  (δ = ${Math.round(ft.deltaNm)} nm)`, 16, yMid + 4);
+      ctx.fillStyle = '#93C5FD';
+      ctx.fillText(`PRISMA A (Vetro n₁ = ${cfg.n1FT.toFixed(2)}) · θᵢ = ${cfg.thetaFT.toFixed(1)}° > θ_c (41.8°)`, 16, H - 14);
+
+      ctx.fillStyle = '#10B981';
+      ctx.fillText(`TUNNELING T = ${(ft.T*100).toFixed(1)}% ↗`, Math.min(W - 210, tx - 30), Math.max(46, ty + 16));
+      ctx.fillStyle = '#FF5A5F';
+      ctx.fillText(`RIFLESSA R = ${(ft.R*100).toFixed(1)}% ↘`, Math.min(W - 210, rx - 30), Math.min(H - 36, ry - 12));
+    }
+
+    // =========================================================================
+    // GRAFICO 1: EQUAZIONE DI GUIDA (SOLUZIONI DISCRETE θₘ)
+    // =========================================================================
+    function drawGuideChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 50, r: 22, t: 20, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      const { thC, modes } = findGuidedModes(cfg.n1WG, cfg.n2WG, cfg.coreD, cfg.lamWG);
+      const minDeg = Math.max(45, Math.floor(thC - 4));
+      const maxDeg = 90;
+      const maxM = Math.max(3, Math.ceil(guideValuePi(thC + 0.05, cfg.n1WG, cfg.n2WG, cfg.coreD, cfg.lamWG)) + 0.5);
+
+      const xOf = (deg) => pad.l + ((deg - minDeg) / (maxDeg - minDeg)) * pw;
+      const yOf = (valPi) => pad.t + ph * (1 - (valPi + 1) / (maxM + 1));
+
+      // Zona proibita θ < θ_c
+      const xCrit = xOf(thC);
+      ctx.fillStyle = 'rgba(255, 90, 95, 0.12)';
+      ctx.fillRect(pad.l, pad.t, Math.max(0, xCrit - pad.l), ph);
+      ctx.strokeStyle = '#F59E0B';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(xCrit, pad.t); ctx.lineTo(xCrit, pad.t + ph); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Linee orizzontali m = 0, 1, 2...
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let m = 0; m <= Math.floor(maxM); m++) {
+        const y = yOf(m);
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.25)';
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillStyle = '#6EE7B7';
+        ctx.fillText(`m=${m}`, 8, y + 4);
+      }
+
+      // Tick asse X
+      ctx.fillStyle = '#94A3B8';
+      for (let deg = Math.ceil(minDeg / 5) * 5; deg <= 90; deg += 5) {
+        ctx.fillText(`${deg}°`, xOf(deg) - 10, pad.t + ph + 22);
+      }
+
+      // Curva F(θ)/π
+      ctx.save();
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#00E5FF';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      let started = false;
+      for (let deg = thC + 0.05; deg <= 89.8; deg += 0.25) {
+        const v = guideValuePi(deg, cfg.n1WG, cfg.n2WG, cfg.coreD, cfg.lamWG);
+        const x = xOf(deg), y = yOf(v);
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Pallini verdi sui modi esatti
+      modes.forEach(md => {
+        const x = xOf(md.thetaDeg), y = yOf(md.m);
+        ctx.fillStyle = '#10B981';
+        ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#070B13'; ctx.lineWidth = 2; ctx.stroke();
+      });
+
+      // Cursore angolo corrente
+      const curX = xOf(Math.max(minDeg, Math.min(90, cfg.thetaWG)));
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(curX, pad.t); ctx.lineTo(curX, pad.t + ph); ctx.stroke();
+      if (cfg.thetaWG > thC) {
+        const curY = yOf(guideValuePi(cfg.thetaWG, cfg.n1WG, cfg.n2WG, cfg.coreD, cfg.lamWG));
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillText(`θ_c=${thC.toFixed(1)}°`, xCrit + 6, pad.t + 14);
+    }
+
+    // =========================================================================
+    // GRAFICO 2: TRASMITTANZA FTIR T(d) vs R(d)
+    // =========================================================================
+    function drawFTIRChart(canvas, cfg) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 48, r: 22, t: 20, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070B13';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      for (let p = 0; p <= 100; p += 25) {
+        const y = pad.t + ph * (1 - p / 100);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(`${p}%`, 8, y + 4);
+      }
+      for (let d = 0; d <= 1100; d += 200) {
+        const x = pad.l + (d / 1100) * pw;
+        ctx.fillText(`${d}nm`, x - 14, pad.t + ph + 22);
+      }
+
+      // Curva T(d) Smeraldo
+      ctx.save();
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#10B981';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      for (let d = 0; d <= 1100; d += 8) {
+        const ft = calcFTIR(d, cfg.thetaFT, cfg.lamFT, cfg.n1FT, cfg.n2FT);
+        const x = pad.l + (d / 1100) * pw;
+        const y = pad.t + ph * (1 - ft.T);
+        if (d === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Curva R(d) Corallo
+      ctx.strokeStyle = '#FF5A5F';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let d = 0; d <= 1100; d += 8) {
+        const ft = calcFTIR(d, cfg.thetaFT, cfg.lamFT, cfg.n1FT, cfg.n2FT);
+        const x = pad.l + (d / 1100) * pw;
+        const y = pad.t + ph * (1 - ft.R);
+        if (d === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Cursore d corrente
+      const cur = calcFTIR(cfg.gapD, cfg.thetaFT, cfg.lamFT, cfg.n1FT, cfg.n2FT);
+      const xC = pad.l + (cfg.gapD / 1100) * pw;
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath(); ctx.moveTo(xC, pad.t); ctx.lineTo(xC, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#10B981';
+      ctx.beginPath(); ctx.arc(xC, pad.t + ph * (1 - cur.T), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FF5A5F';
+      ctx.beginPath(); ctx.arc(xC, pad.t + ph * (1 - cur.R), 5.5, 0, Math.PI * 2); ctx.fill();
+
+      // Marker delta
+      if (cur.deltaNm < 1050) {
+        const xDel = pad.l + (cur.deltaNm / 1100) * pw;
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#8B5CF6';
+        ctx.beginPath(); ctx.moveTo(xDel, pad.t); ctx.lineTo(xDel, pad.t + ph); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#C4B5FD';
+        ctx.fillText(`d = δ (${Math.round(cur.deltaNm)} nm)`, xDel + 6, pad.t + 16);
+      }
+
+      ctx.fillStyle = '#10B981'; ctx.fillText('— T(d) Tunneling', W - 150, pad.t + 16);
+      ctx.fillStyle = '#FF5A5F'; ctx.fillText('— R(d) Riflessa', W - 150, pad.t + 34);
+    }
+
+    // =========================================================================
+    // EVENTI UI
+    // =========================================================================
+    $('btnModeWG').onclick = () => { state.mode = 'WG'; syncUI(); };
+    $('btnModeFTIR').onclick = () => { state.mode = 'FTIR'; syncUI(); };
+
+    ['slThetaWG', 'slCoreD', 'slN1WG', 'slLamWG', 'slGapD', 'slThetaFT', 'slLamFT'].forEach(id => {
+      $(id).addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (id === 'slThetaWG') state.thetaWG = v;
+        if (id === 'slCoreD') state.coreD = v;
+        if (id === 'slN1WG') state.n1WG = v;
+        if (id === 'slLamWG') state.lamWG = v;
+        if (id === 'slGapD') state.gapD = v;
+        if (id === 'slThetaFT') state.thetaFT = v;
+        if (id === 'slLamFT') state.lamFT = v;
+        highlightToken(e.target.dataset.tok);
+        syncUI();
+      });
+    });
+
+    $('btnSnap5050').onclick = () => {
+      state.gapD = findGap5050(state.thetaFT, state.lamFT, state.n1FT, state.n2FT);
+      highlightToken('gapd');
+      syncUI();
+    };
+
+    $('btnSnapTIR').onclick = () => {
+      state.gapD = 950;
+      highlightToken('gapd');
+      syncUI();
+    };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        const p = btn.dataset.preset;
+        if (p === 'wg_m0') {
+          state.mode = 'WG'; state.n1WG = 1.60; state.coreD = 2.00; state.lamWG = 0.85;
+          const { modes } = findGuidedModes(state.n1WG, state.n2WG, state.coreD, state.lamWG);
+          state.thetaWG = parseFloat(modes[0].thetaDeg.toFixed(1));
+        }
+        if (p === 'wg_selfdest') { state.mode = 'WG'; state.n1WG = 1.60; state.coreD = 2.00; state.lamWG = 0.85; state.thetaWG = 75.5; }
+        if (p === 'wg_escape') { state.mode = 'WG'; state.n1WG = 1.60; state.coreD = 2.00; state.lamWG = 0.85; state.thetaWG = 58.0; }
+        if (p === 'wg_single') {
+          state.mode = 'WG'; state.n1WG = 1.60; state.coreD = 0.65; state.lamWG = 0.85;
+          const { modes } = findGuidedModes(state.n1WG, state.n2WG, state.coreD, state.lamWG);
+          state.thetaWG = parseFloat(modes[0].thetaDeg.toFixed(1));
+        }
+        if (p === 'ftir_tir') { state.mode = 'FTIR'; state.thetaFT = 45.0; state.lamFT = 633; state.gapD = 950; }
+        if (p === 'ftir_5050') { state.mode = 'FTIR'; state.thetaFT = 45.0; state.lamFT = 633; state.gapD = findGap5050(45.0, 633); }
+        if (p === 'ftir_9010') { state.mode = 'FTIR'; state.thetaFT = 45.0; state.lamFT = 633; state.gapD = 435; }
+        if (p === 'ftir_contact') { state.mode = 'FTIR'; state.thetaFT = 45.0; state.lamFT = 633; state.gapD = 0; }
+        syncUI();
+      };
+    });
+
+    // Inizializza su modo esatto m=0
+    (function initExactM0() {
+      const { modes } = findGuidedModes(state.n1WG, state.n2WG, state.coreD, state.lamWG);
+      if (modes.length) state.thetaWG = parseFloat(modes[0].thetaDeg.toFixed(1));
+    })();
+
+    function mainLoop() {
+      state.t += 0.016;
+      if (state.mode === 'WG') drawWaveguideScene($('mainCanvas'), state, state.t);
+      else drawFTIRScene($('mainCanvas'), state, state.t);
+      requestAnimationFrame(mainLoop);
+    }
+    syncUI();
+    mainLoop();
+
+    // =========================================================================
+    // MOTORE REGIA & EXPORT VIDEO 9:16 (1080×1920 · 60 SECONDI · 60 FPS)
+    // =========================================================================
+    const TOTAL_DUR = 60.0;
+    const dir = { running: false, recording: false, startPerf: 0, raf: null, recorder: null, chunks: [] };
+    const offMain = document.createElement('canvas'); offMain.width = 960; offMain.height = 460;
+    const offChart = document.createElement('canvas'); offChart.width = 960; offChart.height = 310;
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeOut = (x) => { const t = clamp01(x); return 1 - Math.pow(1 - t, 3); };
+    const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+
+    function wrapText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(' ');
+      let line = '', yy = y;
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lineH; }
+        else line = test;
+      }
+      if (line) ctx.fillText(line, x, yy);
+    }
+
+    const demoModes = findGuidedModes(1.60, 1.45, 2.00, 0.85).modes;
+
+    function drawDirectorFrame(sec) {
+      const cv = $('directorCanvas');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      const cleanInsert = $('chkCleanInsert').checked;
+
+      const bg = ctx.createRadialGradient(W*0.2, H*0.14, 40, W*0.5, H*0.5, H*0.85);
+      bg.addColorStop(0, '#0F2440');
+      bg.addColorStop(0.55, '#0B0F19');
+      bg.addColorStop(1, '#06080F');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('● DECODIFICA · EP. 03 · OPTOELETTRONICA', 60, 86);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(60, 108, W - 120, 6);
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillRect(60, 108, (W - 120) * clamp01(sec / TOTAL_DUR), 6);
+
+      let scIdx = 0;
+      if (sec < 10) scIdx = 0;
+      else if (sec < 24) scIdx = 1;
+      else if (sec < 35) scIdx = 2;
+      else if (sec < 48) scIdx = 3;
+      else if (sec < 54) scIdx = 4;
+      else scIdx = 5;
+      document.querySelectorAll('.scene-item').forEach((el, i) => el.classList.toggle('active', i === scIdx));
+
+      let simCfg = {
+        mode: 'WG', n1WG: 1.60, n2WG: 1.45, coreD: 2.00, lamWG: 0.85, thetaWG: 58.0,
+        gapD: 950, thetaFT: 45.0, lamFT: 633, n1FT: 1.50, n2FT: 1.00
+      };
+      let headline = '', subline = '', formulaTxt = '', formulaLit = '';
+
+      if (sec < 10) {
+        // SCENA 1: HOOK CHIP FOTONICI & TIR
+        const p = easeOut((sec - 3.0) / 5.0);
+        simCfg.thetaWG = lerp(57.0, 74.5, p);
+        headline = 'INTRAPPOLARE LA LUCE IN UN CHIP NON BASTA';
+        subline = 'Sotto l’angolo critico θ_c la luce scappa. Ma anche quando superi θ_c… può autodistruggersi!';
+        formulaTxt = `θ = ${simCfg.thetaWG.toFixed(1)}°   |   θ_c = arcsin(n₂/n₁) = 65.0°`;
+        formulaLit = simCfg.thetaWG < 65 ? 'Fuga per rifrazione' : 'TIR attiva… MA l’onda è fuori fase!';
+      } else if (sec < 24) {
+        // SCENA 2: MODI DISCRETI θₘ
+        const m0 = demoModes[0].thetaDeg;
+        const m1 = demoModes[1] ? demoModes[1].thetaDeg : m0;
+        if (sec < 16.5) {
+          simCfg.thetaWG = lerp(75.5, m0, easeOut((sec - 10.5) / 3.8));
+        } else {
+          simCfg.thetaWG = lerp(m0, m1, easeOut((sec - 17.5) / 3.5));
+        }
+        const st = getWGStatus(simCfg);
+        headline = 'SOLO POCHI ANGOLI DISCRETI SOPRAVVIVONO';
+        subline = 'Dopo due rimbalzi l’onda deve tornare in fase (multiplo di 2π): nascono i modi guidati discreti θₘ!';
+        formulaTxt = 'k₁·(2a·cos θₘ) − φₘ = m·π';
+        formulaLit = st.kind === 'GUIDED' ? `✓ MODO GUIDATO m = ${st.nearest.m} (θ = ${simCfg.thetaWG.toFixed(1)}°)` : `✕ Fuori fase (${st.valPi.toFixed(2)}π) → Autodistruzione`;
+      } else if (sec < 35) {
+        // SCENA 3: ONDA EVANESCENTE NEL CLADDING
+        const m0 = demoModes[0].thetaDeg;
+        const mLast = demoModes[demoModes.length - 1].thetaDeg;
+        simCfg.thetaWG = lerp(m0, mLast, easeOut((sec - 25.0) / 6.5));
+        const dlt = penetrationDepthUm(simCfg.thetaWG, 1.60, 1.45, 0.85);
+        headline = 'LA LUCE “SBORDA” FUORI DAL CORE';
+        subline = 'Anche col 100% di riflessione, nel cladding nasce un’onda evanescente che decade esponenzialmente.';
+        formulaTxt = `E(y) = A·exp(−y / δ)   |   δ = ${dlt.toFixed(2)} μm`;
+        formulaLit = 'Più ti avvicini a θ_c, più la coda evanescente penetra a fondo!';
+      } else if (sec < 48) {
+        // SCENA 4: TUNNELING OTTICO FTIR & BEAM SPLITTER
+        simCfg.mode = 'FTIR';
+        const p = easeOut((sec - 36.2) / 8.5);
+        simCfg.gapD = Math.round(lerp(950, 162, p));
+        const ft = calcFTIR(simCfg.gapD, 45.0, 633);
+        headline = 'EFFETTO TUNNEL OTTICO: IL BEAM SPLITTER';
+        subline = 'Se avvicini un secondo prisma fino a d ≤ δ, la coda evanescente “salta” la barriera e riaccende il fascio!';
+        formulaTxt = `d = ${simCfg.gapD} nm   ⇒   T = ${(ft.T*100).toFixed(1)}% · R = ${(ft.R*100).toFixed(1)}%`;
+        formulaLit = 'I_trasm ∝ exp(−2α₂d) · Stessa matematica del tunnel quantistico!';
+      }
+
+      if (sec < 48) {
+        if (!cleanInsert) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 48px "Space Grotesk", sans-serif';
+          ctx.textAlign = 'left';
+          wrapText(ctx, headline, 60, 200, W - 120, 56);
+        }
+
+        const topY = cleanInsert ? 210 : 325;
+        if (simCfg.mode === 'WG') {
+          drawWaveguideScene(offMain, simCfg, sec * 1.35);
+          drawGuideChart(offChart, simCfg);
+        } else {
+          drawFTIRScene(offMain, simCfg, sec * 1.45);
+          drawFTIRChart(offChart, simCfg);
+        }
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(0,229,255,0.38)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, topY, 960, 460, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offMain, 60, topY);
+        ctx.restore();
+
+        const chartY = topY + 495;
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,24,39,0.85)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60, chartY, 960, 310, 24); ctx.fill(); ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(offChart, 60, chartY);
+        ctx.restore();
+
+        const formY = chartY + 345;
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.90)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(60, formY, 960, 195, 22); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('FORMULA VIVA', 94, formY + 46);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 35px "JetBrains Mono", monospace';
+        ctx.fillText(formulaTxt, 94, formY + 106);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 25px "Inter", sans-serif';
+        ctx.fillText(formulaLit, 94, formY + 158);
+
+        if (!cleanInsert) {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(60, 1405, 960, 260, 22); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 37px "Inter", sans-serif';
+          wrapText(ctx, subline, 96, 1478, 888, 52);
+        }
+      } else if (sec < 54) {
+        // SCENA 5: FRASE-MARCHIO UFFICIALE
+        const p = easeOut((sec - 48) / 1.4);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let x = 60; x <= W - 60; x += 8) {
+          const y = 700 + Math.sin(x * 0.015 - sec * 3.2) * 44;
+          if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText('DECODIFICA · BY SAL&DOM', W / 2, 790);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 62px "Space Grotesk", sans-serif';
+        wrapText(ctx, '“La realtà non è magia:', W / 2, 910, 920, 78);
+        ctx.fillStyle = '#00E5FF';
+        wrapText(ctx, 'è solo una formula che non hai ancora decodificato.”', W / 2, 1005, 920, 78);
+        ctx.restore();
+      } else {
+        // SCENA 6: CTA GITHUB
+        const p = easeOut((sec - 54) / 1.0);
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = 'rgba(17, 24, 39, 0.9)';
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(90, 560, W - 180, 720, 34); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = '700 28px "JetBrains Mono", monospace';
+        ctx.fillText('LAB INTERATTIVO GRATUITO', W / 2, 665);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 58px "Space Grotesk", sans-serif';
+        wrapText(ctx, 'Tocca con mano la formula', W / 2, 775, 800, 72);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '500 34px "Inter", sans-serif';
+        wrapText(ctx, 'Trova i modi guidati nel chip e calibra il tuo Beam Splitter 50/50 dal vivo sul nostro GitHub:', W / 2, 895, 780, 48);
+
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(150, 1065, W - 300, 108, 20); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = '700 34px "JetBrains Mono", monospace';
+        ctx.fillText('github.com/SalvatorePrevete', W / 2, 1132);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 28px "Inter", sans-serif';
+        ctx.fillText('Link in bio · Salva per il ripasso', W / 2, 1230);
+        ctx.restore();
+      }
+
+      // Watermark fisso
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+      ctx.font = '600 26px "JetBrains Mono", monospace';
+      ctx.fillText('Decodifica · by Sal&Dom  |  github.com/SalvatorePrevete', W / 2, H - 62);
+    }
+
+    function stopDirector() {
+      dir.running = false;
+      cancelAnimationFrame(dir.raf);
+      if (dir.recording && dir.recorder && dir.recorder.state !== 'inactive') dir.recorder.stop();
+      dir.recording = false;
+    }
+
+    function startDirector(recordMode) {
+      stopDirector();
+      dir.running = true;
+      dir.recording = recordMode;
+      dir.startPerf = performance.now();
+      dir.chunks = [];
+
+      if (recordMode) {
+        try {
+          const stream = $('directorCanvas').captureStream(60);
+          const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+          dir.recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+          dir.recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) dir.chunks.push(e.data); };
+          dir.recorder.onstop = () => {
+            if (!dir.chunks.length) return;
+            const blob = new Blob(dir.chunks, { type: mime || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'decodifica-ep03-waveguide-ftir-9x16.webm';
+            a.click();
+            $('recStatus').textContent = '✓ Video scaricato (decodifica-ep03-waveguide-ftir-9x16.webm)!';
+          };
+          dir.recorder.start();
+          $('recStatus').textContent = '⏺ Registrazione 9:16 in corso (0 / 60s)...';
+        } catch (err) {
+          dir.recording = false;
+          $('recStatus').textContent = 'Avvio anteprima (usa Chrome/Edge in locale per scaricare).';
+        }
+      } else {
+        $('recStatus').textContent = '▶ Anteprima Regia in riproduzione...';
+      }
+
+      function tick(now) {
+        if (!dir.running) return;
+        const sec = (now - dir.startPerf) / 1000;
+        drawDirectorFrame(Math.min(sec, TOTAL_DUR));
+        if (dir.recording) $('recStatus').textContent = `⏺ Registrazione 9:16: ${sec.toFixed(1)}s / ${TOTAL_DUR}s`;
+        if (sec >= TOTAL_DUR) {
+          stopDirector();
+          if (!recordMode) $('recStatus').textContent = '✓ Anteprima terminata.';
+          return;
+        }
+        dir.raf = requestAnimationFrame(tick);
+      }
+      dir.raf = requestAnimationFrame(tick);
+    }
+
+    $('openDirectorBtn').onclick = () => { $('directorModal').classList.add('open'); drawDirectorFrame(0); };
+    $('btnPreviewDir').onclick = () => startDirector(false);
+    $('btnRecordDir').onclick = () => startDirector(true);
+    $('btnStopDir').onclick = () => { stopDirector(); $('recStatus').textContent = '⏹ Regia fermata.'; };
+    $('btnCloseDir').onclick = () => { stopDirector(); $('directorModal').classList.remove('open'); };
+  </script>
+</body>
+</html>
